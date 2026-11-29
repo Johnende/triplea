@@ -31,6 +31,12 @@ class CameraDiceRandomSourceTest {
   }
 
   @Test
+  void withGroupShowsTheGroupAsSecondBoldLineAndEscapesHtml() {
+    assertThat(CameraDiceRandomSource.withGroup("A <x> & B", "Wurf 1 von 2: 1× armour"))
+        .isEqualTo("<html>A &lt;x&gt; &amp; B<br><b>Wurf 1 von 2: 1× armour</b></html>");
+  }
+
+  @Test
   void parseFaceValuesRejectsNonNumbers() {
     assertThat(CameraDiceRandomSource.parseFaceValues("1, x", 6)).isEmpty();
   }

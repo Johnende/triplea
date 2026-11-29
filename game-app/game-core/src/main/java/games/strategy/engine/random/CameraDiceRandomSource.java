@@ -47,15 +47,46 @@ public class CameraDiceRandomSource implements IRandomSource {
     this.camera = camera;
   }
 
+  /**
+   * Opens the dice dialog. If the engine split the dice into groups ({@link DiceRollGroups}), one
+   * dialog per group is shown, strongest group first, like rolling on the board.
+   */
   @Override
   public int[] getRandom(final int max, final int count, final String annotation) {
+    final List<int[]> rolls =
+        DiceRollGroups.current(count)
+            .map(
+                groups ->
+                    groups.stream()
+                        .map(
+                            group ->
+                                rollInDialog(
+                                    max, group.count(), withGroup(annotation, group.description())))
+                        .toList())
+            .orElseGet(() -> List.of(rollInDialog(max, count, annotation)));
+    return toZeroBased(rolls.stream().flatMapToInt(IntStream::of).toArray());
+  }
+
+  private int[] rollInDialog(final int max, final int count, final String annotation) {
     final Supplier<int[]> action =
         () -> new CameraDiceDialog(PbemDiceRoller.getFocusedFrame(), max, count, annotation).roll();
-    final int[] faceValues =
-        Interruptibles.awaitResult(() -> SwingAction.invokeAndWaitResult(action))
-            .result
-            .orElseThrow(() -> new RuntimeException("Dice roll interrupted before completing"));
-    return toZeroBased(faceValues);
+    return Interruptibles.awaitResult(() -> SwingAction.invokeAndWaitResult(action))
+        .result
+        .orElseThrow(() -> new RuntimeException("Dice roll interrupted before completing"));
+  }
+
+  /** Two lines in the dialog header: the engine's annotation and, in bold, the current group. */
+  @VisibleForTesting
+  static String withGroup(final String annotation, final String groupDescription) {
+    return "<html>"
+        + escapeHtml(annotation)
+        + "<br><b>"
+        + escapeHtml(groupDescription)
+        + "</b></html>";
+  }
+
+  private static String escapeHtml(final String text) {
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
   }
 
   @Override
