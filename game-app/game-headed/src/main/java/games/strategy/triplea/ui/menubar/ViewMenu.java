@@ -4,6 +4,7 @@ import games.strategy.engine.data.properties.ColorProperty;
 import games.strategy.engine.data.properties.IEditableProperty;
 import games.strategy.engine.data.properties.NumberProperty;
 import games.strategy.engine.data.properties.PropertiesUi;
+import games.strategy.engine.framework.ui.FullScreen;
 import games.strategy.triplea.image.MapImage;
 import games.strategy.triplea.image.TileImageFactory;
 import games.strategy.triplea.settings.ClientSetting;
@@ -56,6 +57,7 @@ final class ViewMenu {
   public static JMenu get(final TripleAFrame frame) {
     final MapData mapData = frame.getUiContext().getMapData();
     return new JMenuBuilder("View", TripleAMenuBar.Mnemonic.VIEW.getMnemonicCode())
+        .addMenuItem(getFullScreenMenu(frame))
         .addMenuItem(getZoomMenu(frame))
         .addMenuItem(getUnitSizeMenu(frame))
         .addMenuItem(getLockMap())
@@ -74,6 +76,13 @@ final class ViewMenu {
         .addSeparator()
         .addMenuItem(getFindTerritory(frame))
         .build();
+  }
+
+  /** F11 is bound by {@link FullScreen} itself; an accelerator here would toggle twice. */
+  private static JMenuItem getFullScreenMenu(final TripleAFrame frame) {
+    final JMenuItem fullScreen = new JMenuItem("Vollbild an/aus (F11)");
+    fullScreen.addActionListener(e -> FullScreen.toggle(frame));
+    return fullScreen;
   }
 
   private static JMenuItem getZoomMenu(final TripleAFrame frame) {

@@ -35,6 +35,7 @@ import games.strategy.engine.framework.ServerGame;
 import games.strategy.engine.framework.lookandfeel.LookAndFeelSwingFrameListener;
 import games.strategy.engine.framework.startup.ui.InGameLobbyWatcherWrapper;
 import games.strategy.engine.framework.startup.ui.panels.main.game.selector.GameFileSelector;
+import games.strategy.engine.framework.ui.FullScreen;
 import games.strategy.engine.history.HistoryNode;
 import games.strategy.engine.history.Round;
 import games.strategy.engine.history.Step;
@@ -289,6 +290,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     LookAndFeelSwingFrameListener.register(this);
     setSize(700, 400);
     setExtendedState(Frame.MAXIMIZED_BOTH);
+    FullScreen.install(this);
 
     this.clientLeftGame = clientLeftGame;
 

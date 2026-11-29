@@ -119,6 +119,10 @@ public abstract class ClientSetting<T> implements GameSetting<T> {
   public static final ClientSetting<Integer> uiScalePercent =
       new IntegerClientSetting("UI_SCALE_PERCENT", 100);
 
+  /** Windows fill the whole screen without title bar and taskbar (toggle with F11). */
+  public static final ClientSetting<Boolean> fullScreen =
+      new BooleanClientSetting("FULL_SCREEN", true);
+
   /** Zero-based index of the camera used for real dice, remembered between rolls. */
   public static final ClientSetting<Integer> cameraDiceIndex =
       new IntegerClientSetting("CAMERA_DICE_INDEX", 0);

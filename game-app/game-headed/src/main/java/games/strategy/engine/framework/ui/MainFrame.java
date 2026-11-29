@@ -71,7 +71,8 @@ public class MainFrame {
         new ComponentAdapter() {
           @Override
           public void componentResized(final ComponentEvent e) {
-            if ((mainJFrame.getExtendedState() & Frame.MAXIMIZED_BOTH) != 0) {
+            if ((mainJFrame.getExtendedState() & Frame.MAXIMIZED_BOTH) != 0
+                || FullScreen.isFullScreen(mainJFrame)) {
               return;
             }
             // Only a size the user picked is remembered, so an untouched window keeps adapting
@@ -81,6 +82,7 @@ public class MainFrame {
             ClientSetting.launchWindowHeight.setValue(isDefault ? null : mainJFrame.getHeight());
           }
         });
+    FullScreen.install(mainJFrame);
 
     headedServerSetupModel.setUi(mainJFrame);
   }
@@ -107,7 +109,9 @@ public class MainFrame {
         () -> {
           instance.mainJFrame.requestFocus();
           instance.mainJFrame.toFront();
-          instance.mainJFrame.setLocationRelativeTo(null); // center on screen
+          if (!FullScreen.isFullScreen(instance.mainJFrame)) {
+            instance.mainJFrame.setLocationRelativeTo(null); // center on screen
+          }
           instance.mainJFrame.setVisible(true);
         });
   }
