@@ -1,0 +1,31 @@
+TripleA mit echten Wuerfeln per Kamera
+======================================
+
+Starten:  Doppelklick auf TripleA.exe
+          (Java ist im Ordner "runtime" enthalten, nichts installieren.)
+
+Karten:   Beim ersten Start unter "Download Maps" eine Karte herunterladen
+          (z.B. "The Pact of Steel").
+
+Echte Wuerfel:
+  1. Handy per USB als Webcam anschliessen:
+     - Android 14+: Kabel anstecken, in der USB-Benachrichtigung "Webcam" waehlen
+     - sonst: App "DroidCam" oder "Iriun" auf Handy und PC installieren
+     (eine normale Webcam geht natuerlich auch)
+  2. Singleplayer -> Spiel waehlen -> Haken bei "Echte Wuerfel per Kamera" -> Play
+  3. Bei jedem Wurf oeffnet sich ein Fenster mit dem Kamerabild.
+     Oben rechts die richtige Kamera waehlen (meist "Kamera 2" fuers Handy,
+     wird gemerkt).
+  4. Wuerfeln, warten bis die Wuerfel still liegen,
+     "Erkannte uebernehmen" klicken, dann OK.
+     Bei vielen Wuerfeln mehrmals wuerfeln und jeweils uebernehmen.
+     Werte koennen im Feld auch korrigiert oder eingetippt werden.
+
+Tipps fuer gute Erkennung:
+  - helle Wuerfel mit dunklen Augen
+  - dunkler, einfarbiger Untergrund (Holz geht auch)
+  - Kamera senkrecht von oben, gleichmaessiges Licht
+
+Windows-Warnung "Der Computer wurde durch Windows geschuetzt":
+  "Weitere Informationen" -> "Trotzdem ausfuehren"
+  (kommt, weil die .exe nicht signiert ist).
