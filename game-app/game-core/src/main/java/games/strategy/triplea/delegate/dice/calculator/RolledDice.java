@@ -23,6 +23,7 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 
 /**
  * Calculates the hits using rolled dice
@@ -120,7 +121,7 @@ public class RolledDice {
                 Collectors.counting()))
         .entrySet()
         .stream()
-        .map(entry -> entry.getValue() + "× " + entry.getKey())
+        .map(entry -> entry.getValue() + "× " + Texts.t(entry.getKey()))
         .collect(Collectors.joining(" · "));
   }
 

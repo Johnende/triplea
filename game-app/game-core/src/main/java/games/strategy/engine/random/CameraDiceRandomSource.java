@@ -35,6 +35,7 @@ import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.swing.SwingAction;
 
@@ -44,7 +45,7 @@ import org.triplea.swing.SwingAction;
  */
 public class CameraDiceRandomSource implements IRandomSource {
   private static final int CAMERA_CHOICES = 5;
-  private static final String CAMERA_STARTING = "Kamera wird gestartet ...";
+  private static final String CAMERA_STARTING = "Starting camera ...";
 
   private final DiceCamera camera;
   private final IRandomSource fallback = new PlainRandomSource();
@@ -93,12 +94,12 @@ public class CameraDiceRandomSource implements IRandomSource {
   @VisibleForTesting
   static String hitText(final int strength, final int max) {
     if (strength <= 0) {
-      return "trifft nie";
+      return Texts.t("hits never");
     }
     if (strength >= max) {
-      return "trifft immer";
+      return Texts.t("hits always");
     }
-    return strength == 1 ? "trifft 1" : "trifft 1–" + strength;
+    return strength == 1 ? Texts.t("hits 1") : Texts.t("hits 1–{0}", strength);
   }
 
   @Override
@@ -143,11 +144,11 @@ public class CameraDiceRandomSource implements IRandomSource {
 
     private final int max;
     private final int count;
-    private final JLabel imageLabel = new JLabel(CAMERA_STARTING, SwingConstants.CENTER);
+    private final JLabel imageLabel = new JLabel(Texts.t(CAMERA_STARTING), SwingConstants.CENTER);
     private final JLabel detectedLabel = new JLabel(" ");
     private final JLabel progressLabel = new JLabel(" ");
     private final JTextField valuesField = new JTextField(30);
-    private final JButton takeButton = new JButton("Erkannte übernehmen");
+    private final JButton takeButton = new JButton(Texts.t("Take detected"));
     private final JButton okButton = new JButton("OK");
     private final Timer pollTimer = new Timer(100, e -> poll());
     private List<Integer> detected = List.of();
@@ -159,7 +160,7 @@ public class CameraDiceRandomSource implements IRandomSource {
     private boolean settingValues;
 
     CameraDiceDialog(@Nullable final Frame owner, final Roll roll) {
-      super(owner, "Echte Würfel", true);
+      super(owner, Texts.t("Real dice"), true);
       this.max = roll.max();
       this.count = roll.count();
       setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
@@ -167,14 +168,14 @@ public class CameraDiceRandomSource implements IRandomSource {
       final JComboBox<String> cameraChooser =
           new JComboBox<>(
               IntStream.rangeClosed(1, CAMERA_CHOICES)
-                  .mapToObj(i -> "Kamera " + i)
+                  .mapToObj(i -> Texts.t("Camera {0}", i))
                   .toArray(String[]::new));
       cameraChooser.setSelectedIndex(selectedCameraIndex());
       cameraChooser.addActionListener(
           e -> {
             ClientSetting.cameraDiceIndex.setValueAndFlush(cameraChooser.getSelectedIndex());
             imageLabel.setIcon(null);
-            imageLabel.setText(CAMERA_STARTING);
+            imageLabel.setText(Texts.t(CAMERA_STARTING));
             camera.start(cameraChooser.getSelectedIndex());
           });
 
@@ -183,12 +184,12 @@ public class CameraDiceRandomSource implements IRandomSource {
       imageLabel.setPreferredSize(new Dimension(640, 480));
 
       final JPanel values = new JPanel(new FlowLayout(FlowLayout.LEFT));
-      values.add(new JLabel("Werte:"));
+      values.add(new JLabel(Texts.t("Values:")));
       values.add(valuesField);
       values.add(progressLabel);
 
       final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-      final JButton randomButton = new JButton("Rest per Computer");
+      final JButton randomButton = new JButton(Texts.t("Rest by computer"));
       buttons.add(takeButton);
       buttons.add(randomButton);
       buttons.add(okButton);
@@ -260,7 +261,7 @@ public class CameraDiceRandomSource implements IRandomSource {
       final JPanel center = new JPanel();
       center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
       center.setOpaque(false);
-      final JLabel dice = new JLabel(count + " Würfel");
+      final JLabel dice = new JLabel(Texts.t("{0} dice", count));
       dice.setFont(dice.getFont().deriveFont(Font.BOLD, 30f));
       center.add(dice);
       final JLabel units =
@@ -323,7 +324,7 @@ public class CameraDiceRandomSource implements IRandomSource {
     private void updateState() {
       final Optional<List<Integer>> parsed = parseFaceValues(valuesField.getText(), max);
       progressLabel.setText(
-          parsed.map(values -> values.size() + " / " + count).orElse("nur 1–" + max));
+          parsed.map(values -> values.size() + " / " + count).orElse(Texts.t("only 1–{0}", max)));
       okButton.setEnabled(isValidInput());
       takeButton.setEnabled(
           !detected.isEmpty() && parsed.isPresent() && parsed.get().size() < count);
@@ -398,16 +399,15 @@ public class CameraDiceRandomSource implements IRandomSource {
         detected = List.of();
         imageLabel.setIcon(null);
         imageLabel.setText(snapshot.error());
-        detectedLabel.setText("Werte können auch eingetippt werden.");
+        detectedLabel.setText(Texts.t("Values can also be typed in."));
         updateState();
         return;
       }
       detected = snapshot.stable() ? List.copyOf(snapshot.dice()) : List.of();
       autoFillDetected();
       detectedLabel.setText(
-          "Erkannt: "
-              + (snapshot.dice().isEmpty() ? "-" : snapshot.dice())
-              + (snapshot.stable() ? "" : " (Würfel liegen noch nicht still)"));
+          Texts.t("Detected: {0}", snapshot.dice().isEmpty() ? "-" : snapshot.dice())
+              + (snapshot.stable() ? "" : " " + Texts.t("(dice not lying still yet)")));
       if (snapshot.frame() != null) {
         showImage(snapshot.frame());
       }

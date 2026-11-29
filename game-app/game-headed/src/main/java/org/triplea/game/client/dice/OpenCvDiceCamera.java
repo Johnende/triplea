@@ -13,6 +13,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.opencv.core.Mat;
 import org.opencv.videoio.VideoCapture;
 import org.opencv.videoio.Videoio;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 
 /**
@@ -66,7 +67,7 @@ public final class OpenCvDiceCamera implements DiceCamera {
       DiceDetector.loadNativeLibrary();
     } catch (final RuntimeException | LinkageError e) {
       log.error("Could not load OpenCV", e);
-      latest = Snapshot.error("Bilderkennung (OpenCV) konnte nicht geladen werden.");
+      latest = Snapshot.error(Texts.t("Image recognition (OpenCV) could not be loaded."));
       return;
     }
 
@@ -85,9 +86,9 @@ public final class OpenCvDiceCamera implements DiceCamera {
           if (capture == null) {
             latest =
                 Snapshot.error(
-                    "Kamera "
-                        + (openIndex + 1)
-                        + " nicht gefunden. Andere Kamera oben rechts wählen.");
+                    Texts.t(
+                        "Camera {0} not found. Choose another camera at the top right.",
+                        openIndex + 1));
             Interruptibles.sleep(1000);
             continue;
           }
@@ -97,7 +98,7 @@ public final class OpenCvDiceCamera implements DiceCamera {
         } else {
           capture.release();
           capture = null;
-          latest = Snapshot.error("Kamera " + (openIndex + 1) + " liefert kein Bild.");
+          latest = Snapshot.error(Texts.t("Camera {0} delivers no picture.", openIndex + 1));
           Interruptibles.sleep(1000);
         }
       }

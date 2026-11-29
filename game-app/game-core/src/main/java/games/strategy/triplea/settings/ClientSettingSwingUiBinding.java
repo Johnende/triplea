@@ -19,6 +19,7 @@ import javax.swing.JComponent;
 import javax.swing.UIManager;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 
 /**
  * Binds a {@code ClientSetting} to a UI component. This is done by adding an enum element. As part
@@ -147,6 +148,33 @@ When set to false, the confirm casualty button has to always be clicked.""") {
     @Override
     public SelectionComponent<JComponent> newSelectionComponent() {
       return booleanRadioButtons(ClientSetting.showPotentialScrambleWarning);
+    }
+  },
+
+  LANGUAGE_BINDING(
+      "Sprache / Language",
+      SettingType.LOOK_AND_FEEL,
+"""
+Language of the user interface. Takes effect after restarting TripleA.
+More languages: add a column to a CSV file in the folder 'sprachen' of your TripleA user folder.""") {
+    @Override
+    public SelectionComponent<JComponent> newSelectionComponent() {
+      final List<Texts.Language> languages = Texts.availableLanguages();
+      return selectionBox(
+          ClientSetting.language,
+          Texts.Language.class,
+          languages,
+          code ->
+              languages.stream()
+                  .filter(language -> language.code().equals(code))
+                  .findAny()
+                  .or(
+                      () ->
+                          languages.stream()
+                              .filter(language -> language.code().equals(Texts.currentLanguage()))
+                              .findAny()),
+          Texts.Language::code,
+          Texts.Language::name);
     }
   },
 

@@ -119,6 +119,9 @@ public abstract class ClientSetting<T> implements GameSetting<T> {
   public static final ClientSetting<Integer> uiScalePercent =
       new IntegerClientSetting("UI_SCALE_PERCENT", 100);
 
+  /** Language code of the user interface (e.g. "de"); empty means the system language. */
+  public static final ClientSetting<String> language = new StringClientSetting("LANGUAGE", "");
+
   /** Windows fill the whole screen without title bar and taskbar (toggle with F11). */
   public static final ClientSetting<Boolean> fullScreen =
       new BooleanClientSetting("FULL_SCREEN", true);

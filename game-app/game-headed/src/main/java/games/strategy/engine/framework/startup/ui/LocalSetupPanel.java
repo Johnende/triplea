@@ -19,6 +19,7 @@ import javax.swing.Action;
 import javax.swing.JCheckBox;
 import org.triplea.game.client.dice.OpenCvDiceCamera;
 import org.triplea.game.startup.SetupModel;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 
 /** Setup panel when hosting a local game. */
@@ -30,12 +31,12 @@ public class LocalSetupPanel extends SetupPanel implements Observer {
 
   private final GameSelectorModel gameSelectorModel;
   private final List<PlayerSelectorRow> playerTypes = new ArrayList<>();
-  private final JCheckBox cameraDiceCheckBox = new JCheckBox("Echte Würfel per Kamera");
+  private final JCheckBox cameraDiceCheckBox = new JCheckBox(Texts.t("Real dice via camera"));
 
   public LocalSetupPanel(final GameSelectorModel model) {
     gameSelectorModel = model;
     cameraDiceCheckBox.setToolTipText(
-        "Würfe mit echten Würfeln, erkannt per Webcam oder als Webcam angeschlossenem Handy");
+        Texts.t("Roll real dice, recognized by a webcam or a phone connected as webcam"));
     layoutComponents();
     setupListeners();
   }

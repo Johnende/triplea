@@ -1,6 +1,5 @@
 package games.strategy.engine.framework;
 
-import java.text.Collator;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -8,6 +7,7 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.Set;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 
 /**
  * This is the main i18n (internationalization) class to retrieve language dependent outputs. The
@@ -18,11 +18,10 @@ public abstract class I18nResourceBundle {
 
   private final ResourceBundle bundle;
   private static final HashMap<Locale, Double> mapSupportedLocales = getNewMapSupportedLocales();
-  private static final Locale locale =
-      Locale.lookup(getSupportedLanguageRange(), Arrays.asList(Collator.getAvailableLocales()));
 
   protected I18nResourceBundle() {
-    bundle = ResourceBundle.getBundle(getResourcePath(), locale);
+    // the English texts; the language chosen by the player comes from org.triplea.i18n.Texts
+    bundle = ResourceBundle.getBundle(getResourcePath(), Locale.ENGLISH);
   }
 
   /**
@@ -112,6 +111,14 @@ public abstract class I18nResourceBundle {
    * @return Language dependent text
    */
   public String getText(final String key) {
+    return Texts.t(bundle.getString(key));
+  }
+
+  /**
+   * The English text, for texts that also serve as identifiers (e.g. player type labels stored in
+   * saves and sent over the network). Translate those only where they are displayed.
+   */
+  public String getEnglishText(final String key) {
     return bundle.getString(key);
   }
 }

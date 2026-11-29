@@ -1,0 +1,89 @@
+en;de
+# Startbildschirm (aus den bisherigen ui_*.properties)
+Back;Zurück
+Network...;Netzwerk...
+Play;Spielen
+Start your game!;Spiel starten!
+Quit;Beenden
+Close TripleA.;TripleA schließen.
+Play By Forum;Spiel per Forum
+Click to play %s;Klicken, um %s zu spielen
+Click to release %s;Klicken, um %s freizugeben
+Human;Mensch
+Easy (AI);Leicht (KI)
+Fast (AI);Schnell (KI)
+Hard (AI);Schwer (KI)
+Does Nothing (AI);Tut nichts (KI)
+Address:;Adresse:
+Alliance;Allianz
+Bonus Income;Bonuseinkommen
+Select Local Players and AI's;Lokale Spieler und KIs wählen
+Income;Einkommen
+Local;Lokal
+No game selected!;Kein Spiel ausgewählt!
+Load a game file first;Zuerst eine Spieldatei laden
+Played By;Gespielt von
+Don't Play;Nicht spielen
+Resource Modifiers;Ressourcen-Modifikatoren
+Default;Standard
+Set All To:;Alle setzen auf:
+Type;Typ
+Name;Name
+Connect to Networked Game;Mit Netzwerkspiel verbinden
+Download Maps;Karten herunterladen
+Engine Preferences;Einstellungen
+Configure certain options related to the engine.;Einstellungen des Spiels anpassen.
+Host Networked Game;Netzwerkspiel hosten
+Map Creator Tools;Werkzeuge für Kartenersteller
+Multiplayer;Mehrspieler
+Play against other people:<br/>online in the lobby, by email, by forum, or over a direct network connection.;Gegen andere Menschen spielen:<br/>online in der Lobby, per E-Mail, per Forum oder über eine direkte Netzwerkverbindung.
+Play By Email;Spiel per E-Mail
+Starts a game which will be emailed back and forth between all players.;Startet ein Spiel, das per E-Mail zwischen allen Spielern hin- und hergeschickt wird.
+Starts a game which will be posted to an online forum or a message board.;Startet ein Spiel, das in einem Online-Forum gepostet wird.
+Play Online;Online spielen
+Hosts a network game, which people can connect to.;Hostet ein Netzwerkspiel, mit dem sich andere verbinden können.
+Find Games Online on the Lobby Server.;Spiele online auf dem Lobby-Server finden.
+Singleplayer;Einzelspieler
+User Guide & Help;Anleitung & Hilfe
+Port:;Port:
+Use;Nutzen
+# Eigene Funktionen
+Real dice via camera;Echte Würfel per Kamera
+Roll real dice, recognized by a webcam or a phone connected as webcam;Mit echten Würfeln würfeln, erkannt per Webcam oder als Webcam angeschlossenem Handy
+Real dice;Echte Würfel
+Starting camera ...;Kamera wird gestartet ...
+Take detected;Erkannte übernehmen
+Rest by computer;Rest per Computer
+Values:;Werte:
+{0} dice;{0} Würfel
+Roll {0} of {1};Wurf {0} von {1}
+hits never;trifft nie
+hits always;trifft immer
+hits 1;trifft 1
+hits 1–{0};trifft 1–{0}
+only 1–{0};nur 1–{0}
+Detected: {0};Erkannt: {0}
+(dice not lying still yet);(Würfel liegen noch nicht still)
+Values can also be typed in.;Werte können auch eingetippt werden.
+Camera {0};Kamera {0}
+Camera {0} not found. Choose another camera at the top right.;Kamera {0} nicht gefunden. Andere Kamera oben rechts wählen.
+Camera {0} delivers no picture.;Kamera {0} liefert kein Bild.
+Image recognition (OpenCV) could not be loaded.;Bilderkennung (OpenCV) konnte nicht geladen werden.
+Full screen on/off (F11);Vollbild an/aus (F11)
+Sprache / Language;Sprache / Language
+# Allgemeine Knöpfe
+OK;OK
+Cancel;Abbrechen
+Close;Schließen
+Yes;Ja
+No;Nein
+Done;Fertig
+Help;Hilfe
+Save;Speichern
+Load;Laden
+Exit;Beenden
+Options;Optionen
+Settings;Einstellungen
+Error;Fehler
+Warning;Warnung
+Confirm;Bestätigen

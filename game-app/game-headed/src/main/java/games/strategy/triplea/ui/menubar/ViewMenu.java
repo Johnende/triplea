@@ -43,6 +43,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ThreadRunner;
 import org.triplea.swing.JMenuBuilder;
 import org.triplea.swing.JMenuItemBuilder;
@@ -80,7 +81,7 @@ final class ViewMenu {
 
   /** F11 is bound by {@link FullScreen} itself; an accelerator here would toggle twice. */
   private static JMenuItem getFullScreenMenu(final TripleAFrame frame) {
-    final JMenuItem fullScreen = new JMenuItem("Vollbild an/aus (F11)");
+    final JMenuItem fullScreen = new JMenuItem(Texts.t("Full screen on/off (F11)"));
     fullScreen.addActionListener(e -> FullScreen.toggle(frame));
     return fullScreen;
   }

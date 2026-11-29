@@ -44,10 +44,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Arrays;
 import java.util.Locale;
+import javax.swing.JComponent;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.config.product.ProductVersionReader;
 import org.triplea.debug.ErrorMessage;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.map.description.file.MapDescriptionYamlGeneratorRunner;
@@ -78,6 +80,11 @@ public final class HeadedGameRunner {
       Locale.setDefault(Locale.US);
     }
     ClientSetting.initialize();
+    // Swing's own texts (Yes/No/Cancel, file chooser) in the chosen language; number and date
+    // formats stay untouched so files and saves do not change
+    final Locale uiLocale = Texts.currentLocale();
+    Locale.setDefault(Locale.Category.DISPLAY, uiLocale);
+    JComponent.setDefaultLocale(uiLocale);
   }
 
   public static void initializeLookAndFeel() {

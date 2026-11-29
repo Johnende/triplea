@@ -17,6 +17,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import org.triplea.i18n.TranslatingListCellRenderer;
 
 /**
  * Represents a player selection row worth of data, during initial setup this is a row where a
@@ -74,6 +75,8 @@ public class PlayerSelectorRow implements PlayerCountrySelection {
     enabledCheckBox.setEnabled(playersThatMayBeDisabled.contains(playerName));
 
     this.playerTypes = new JComboBox<>(this.playerTypesProvider.getAvailablePlayerLabels());
+    // the labels identify the player type, so only their display is translated
+    this.playerTypes.setRenderer(new TranslatingListCellRenderer());
     String previousSelection = reloadSelections.get(playerName);
     if (previousSelection.equalsIgnoreCase(PlayerTypes.PLAYER_TYPE_DEFAULT_LABEL)) {
       previousSelection = HeadedPlayerTypes.HUMAN_PLAYER.getLabel();

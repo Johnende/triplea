@@ -18,30 +18,36 @@ public class PlayerTypes {
 
   public static final String DOES_NOTHING_PLAYER_LABEL = "Does Nothing (AI)";
   public static final Type WEAK_AI =
-      new Type(I18nEngineFramework.get().getText("startup.PlayerTypes.PLAYER_TYPE_AI_EASY_LABEL")) {
+      new Type(
+          I18nEngineFramework.get()
+              .getEnglishText("startup.PlayerTypes.PLAYER_TYPE_AI_EASY_LABEL")) {
         @Override
         public Player newPlayerWithName(final String name) {
           return new WeakAi(name, getLabel());
         }
       };
   public static final Type FAST_AI =
-      new Type(I18nEngineFramework.get().getText("startup.PlayerTypes.PLAYER_TYPE_AI_FAST_LABEL")) {
+      new Type(
+          I18nEngineFramework.get()
+              .getEnglishText("startup.PlayerTypes.PLAYER_TYPE_AI_FAST_LABEL")) {
         @Override
         public Player newPlayerWithName(final String name) {
           return new FastAi(name, getLabel());
         }
       };
   public static final Type PRO_AI =
-      new Type(I18nEngineFramework.get().getText("startup.PlayerTypes.PLAYER_TYPE_AI_HARD_LABEL")) {
+      new Type(
+          I18nEngineFramework.get()
+              .getEnglishText("startup.PlayerTypes.PLAYER_TYPE_AI_HARD_LABEL")) {
         @Override
         public Player newPlayerWithName(final String name) {
           return new ProAi(name, getLabel());
         }
       };
   public static final String PLAYER_TYPE_DEFAULT_LABEL =
-      I18nEngineFramework.get().getText("startup.PlayerTypes.PLAYER_TYPE_DEFAULT_LABEL");
+      I18nEngineFramework.get().getEnglishText("startup.PlayerTypes.PLAYER_TYPE_DEFAULT_LABEL");
   public static final String PLAYER_TYPE_HUMAN_LABEL =
-      I18nEngineFramework.get().getText("startup.PlayerTypes.PLAYER_TYPE_HUMAN_LABEL");
+      I18nEngineFramework.get().getEnglishText("startup.PlayerTypes.PLAYER_TYPE_HUMAN_LABEL");
 
   Collection<Type> playerTypes;
 
