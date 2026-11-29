@@ -13,6 +13,7 @@ import lombok.Builder;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.http.client.lobby.game.lobby.watcher.LobbyGameListing;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.java.concurrency.AsyncRunner;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JDialogBuilder;
@@ -34,7 +35,7 @@ public class ShowPlayersAction {
 
   public Action buildSwingAction() {
     return SwingAction.of(
-        "Show Players",
+        Texts.t("Show Players"),
         () ->
             AsyncRunner.runAsync(() -> showPlayersInGame(gameIdSelection.get()))
                 .exceptionally(e -> log.info("Failed to fetch players in game", e)));
@@ -48,7 +49,8 @@ public class ShowPlayersAction {
         () ->
             new JDialogBuilder()
                 .parent(parentWindow)
-                .title("Players In Game: " + lobbyGameListing.getLobbyGame().getHostName())
+                .title(
+                    Texts.t("Players In Game: {0}", lobbyGameListing.getLobbyGame().getHostName()))
                 .size(300, 275)
                 .add(dialog -> buildDialogContents(dialog, playersInGame))
                 .escapeKeyCloses()
@@ -60,7 +62,7 @@ public class ShowPlayersAction {
     return new JPanelBuilder()
         .borderLayout()
         .addCenter(SwingComponents.newJScrollPane(buildTextArea(dialog, playersInGame)))
-        .addSouth(new JButtonBuilder("Close").actionListener(dialog::dispose).build())
+        .addSouth(new JButtonBuilder(Texts.t("Close")).actionListener(dialog::dispose).build())
         .build();
   }
 

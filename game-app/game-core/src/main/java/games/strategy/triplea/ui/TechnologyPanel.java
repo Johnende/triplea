@@ -32,6 +32,7 @@ import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
+import org.triplea.i18n.Texts;
 
 class TechnologyPanel extends JPanel implements GameDataChangeListener {
 
@@ -183,7 +184,7 @@ class TechnologyPanel extends JPanel implements GameDataChangeListener {
       int row = 0;
       if (useToken) {
         rowMap.put("Tokens", row);
-        dataTable[row][0] = "Tokens";
+        dataTable[row][0] = Texts.t("Tokens");
         row++;
       }
       final List<TechAdvance> techAdvances =
@@ -253,7 +254,7 @@ class TechnologyPanel extends JPanel implements GameDataChangeListener {
     @Override
     public String getColumnName(final int col) {
       if (col == 0) {
-        return "Technology";
+        return Texts.t("Technology");
       }
       return colList[col - 1];
     }

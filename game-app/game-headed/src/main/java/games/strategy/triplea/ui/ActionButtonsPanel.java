@@ -132,8 +132,9 @@ public class ActionButtonsPanel extends JPanel {
     if (movePanel != null) {
       movePanel.setNonCombat(nonCombat);
       final boolean airBorne = stepName.endsWith("AirborneCombatMove");
-      final String displayText = (airBorne ? " Airborne" : (nonCombat ? " Non" : ""));
-      movePanel.setDisplayText(displayText + " Combat Move");
+      final String displayText =
+          airBorne ? "Airborne Combat Move" : (nonCombat ? "Non Combat Move" : "Combat Move");
+      movePanel.setDisplayText(displayText);
       movePanel.setMoveType(airBorne ? MoveType.SPECIAL : MoveType.DEFAULT);
     }
     changeTo(gamePlayer, movePanel);

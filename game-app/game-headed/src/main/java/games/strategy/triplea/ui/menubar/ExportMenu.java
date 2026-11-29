@@ -30,6 +30,7 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.map.data.elements.Game;
 import org.triplea.map.xml.writer.GameXmlWriter;
 import org.triplea.swing.FileChooser;
@@ -47,31 +48,32 @@ final class ExportMenu {
   private static final String DATE_TIME_FORMAT_FILE_NAME = "yyyy_MM_dd";
 
   public static JMenu get(final TripleAFrame frame) {
-    return new JMenuBuilder("Export", TripleAMenuBar.Mnemonic.EXPORT.getMnemonicCode())
+    return new JMenuBuilder(Texts.t("Export"), TripleAMenuBar.Mnemonic.EXPORT.getMnemonicCode())
         .addMenuItem(
             // TODO: create a second menu option for parsing current attachments
             new JMenuItemBuilder(
-                    "Export game.xml File (Beta)", Mnemonic.EXPORT_XML.getMnemonicCode())
+                    Texts.t("Export game.xml File (Beta)"), Mnemonic.EXPORT_XML.getMnemonicCode())
                 .actionListener(() -> exportXmlFile(frame)))
         .addMenuItem(
             new JMenuItemBuilder(
-                    "Export Short Game Stats", Mnemonic.EXPORT_STATS_SHORT.getMnemonicCode())
+                    Texts.t("Export Short Game Stats"),
+                    Mnemonic.EXPORT_STATS_SHORT.getMnemonicCode())
                 .actionListener(() -> createAndSaveStats(frame, false)))
         .addMenuItem(
             new JMenuItemBuilder(
-                    "Export Full Game Stats", Mnemonic.EXPORT_STATS_FULL.getMnemonicCode())
+                    Texts.t("Export Full Game Stats"), Mnemonic.EXPORT_STATS_FULL.getMnemonicCode())
                 .actionListener(() -> createAndSaveStats(frame, true)))
         .addMenuItem(
             new JMenuItemBuilder(
-                    "Export Setup Charts", Mnemonic.EXPORT_CHARTS_SETUP.getMnemonicCode())
+                    Texts.t("Export Setup Charts"), Mnemonic.EXPORT_CHARTS_SETUP.getMnemonicCode())
                 .actionListener(() -> exportSetupCharts(frame)))
         .addMenuItem(
             new JMenuItemBuilder(
-                    "Export Unit Charts", Mnemonic.EXPORT_CHARTS_UNIT.getMnemonicCode())
+                    Texts.t("Export Unit Charts"), Mnemonic.EXPORT_CHARTS_UNIT.getMnemonicCode())
                 .actionListener(() -> exportUnitCharts(frame)))
         .addMenuItem(
             new JMenuItemBuilder(
-                    "Export Gameboard Picture", Mnemonic.EXPORT_PICTURE.getMnemonicCode())
+                    Texts.t("Export Gameboard Picture"), Mnemonic.EXPORT_PICTURE.getMnemonicCode())
                 .actionListener(() -> saveScreenshot(frame)))
         .build();
   }
@@ -82,7 +84,7 @@ final class ExportMenu {
     final Path gameXmlPath =
         gameData.getGameXmlPath(frame.getUiContext().getMapLocation()).orElse(null);
     if (gameXmlPath == null) {
-      JOptionPane.showMessageDialog(frame, "Error: Existing XML file not found.");
+      JOptionPane.showMessageDialog(frame, Texts.t("Error: Existing XML file not found."));
       return;
     }
     final String defaultFileName =
@@ -177,7 +179,7 @@ final class ExportMenu {
 
   private static void exportSetupCharts(final TripleAFrame frame) {
     JFrameBuilder.builder()
-        .title("Export Setup Charts")
+        .title(Texts.t("Export Setup Charts"))
         .locateRelativeTo(frame)
         .iconImage(EngineImageLoader.loadFrameIcon())
         .pack()

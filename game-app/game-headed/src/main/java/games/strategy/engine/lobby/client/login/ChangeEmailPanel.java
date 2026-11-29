@@ -14,6 +14,7 @@ import javax.swing.JTextField;
 import org.triplea.domain.data.PlayerEmailValidation;
 import org.triplea.http.client.lobby.LobbyConstants;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.DialogBuilder;
 import org.triplea.swing.DocumentListenerBuilder;
 import org.triplea.swing.JButtonBuilder;
@@ -48,7 +49,7 @@ public final class ChangeEmailPanel {
                     .border(BorderFactory.createEmptyBorder(10, 10, 10, 10))
                     .gridBagLayout()
                     .add(
-                        new JLabel("Email:"),
+                        new JLabel(Texts.t("Email:")),
                         new GridBagConstraintsBuilder(0, 0).insets(5, 0, 0, 0).build())
                     .add(
                         emailField,
@@ -68,7 +69,7 @@ public final class ChangeEmailPanel {
                     .add(okButton)
                     .add(
                         new JButtonBuilder()
-                            .title("Cancel")
+                            .title(Texts.t("Cancel"))
                             .actionListener(dialog::dispose)
                             .build())
                     .build())
@@ -113,8 +114,8 @@ public final class ChangeEmailPanel {
           playerToLobbyConnection.changeEmail(newEmail);
           DialogBuilder.builder()
               .parent(parent)
-              .title("Success")
-              .infoMessage("Email updated to: " + newEmail)
+              .title(Texts.t("Success"))
+              .infoMessage(Texts.t("Email updated to: {0}", newEmail))
               .showDialog();
         };
 

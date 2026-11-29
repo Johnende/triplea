@@ -37,6 +37,7 @@ import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EtchedBorder;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.SwingAction;
@@ -54,7 +55,7 @@ class ProductionRepairPanel extends JPanel {
   private boolean bid;
   private Collection<GamePlayer> allowedPlayersToRepair;
   private GameData data;
-  final Action doneAction = SwingAction.of("Done", e -> dialog.setVisible(false));
+  final Action doneAction = SwingAction.of(Texts.t("Done"), e -> dialog.setVisible(false));
   private final ScrollableTextFieldListener listener = stf -> calculateLimits();
 
   ProductionRepairPanel(final UiContext uiContext) {
@@ -116,7 +117,7 @@ class ProductionRepairPanel extends JPanel {
   }
 
   private void initDialog(final JFrame root) {
-    dialog = new JDialog(root, "Repair", true);
+    dialog = new JDialog(root, Texts.t("Repair"), true);
     dialog.getContentPane().add(this);
     SwingKeyBinding.addKeyBinding(dialog, KeyCode.ESCAPE, () -> dialog.setVisible(false));
   }
@@ -166,7 +167,7 @@ class ProductionRepairPanel extends JPanel {
     final Insets nullInsets = new Insets(0, 0, 0, 0);
     this.removeAll();
     this.setLayout(new GridBagLayout());
-    final JLabel legendLabel = new JLabel("Repair Units");
+    final JLabel legendLabel = new JLabel(Texts.t("Repair Units"));
     add(
         legendLabel,
         new GridBagConstraints(
@@ -231,7 +232,7 @@ class ProductionRepairPanel extends JPanel {
 
   protected void setLeft(final ResourceCollection left) {
     final ResourceCollection total = getResources();
-    this.left.setText("<html>You have " + left + " left.<br>Out of " + total + "</html>");
+    this.left.setText(Texts.t("<html>You have {0} left.<br>Out of {1}</html>", left, total));
   }
 
   protected void calculateLimits() {
@@ -308,7 +309,7 @@ class ProductionRepairPanel extends JPanel {
       final JLabel label = new JLabel(text, icon, SwingConstants.LEFT);
       final JLabel info = new JLabel(territoryUnitIsIn.getName());
       maxRepairAmount = repairUnit.getHowMuchCanThisUnitBeRepaired(territoryUnitIsIn);
-      final JLabel remaining = new JLabel("Damage left to repair: " + maxRepairAmount);
+      final JLabel remaining = new JLabel(Texts.t("Damage left to repair: {0}", maxRepairAmount));
       final int space = 8;
       this.add(
           new JLabel(type.getName()),

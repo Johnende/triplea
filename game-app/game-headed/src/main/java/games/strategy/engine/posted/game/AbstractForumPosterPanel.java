@@ -12,6 +12,7 @@ import games.strategy.triplea.ui.ActionPanel;
 import games.strategy.triplea.ui.TripleAFrame;
 import games.strategy.triplea.ui.panels.map.MapPanel;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 
 abstract class AbstractForumPosterPanel extends ActionPanel {
   private static final long serialVersionUID = -5084680807785728744L;
@@ -40,7 +41,8 @@ abstract class AbstractForumPosterPanel extends ActionPanel {
   @Override
   public void display(final GamePlayer gamePlayer) {
     super.display(gamePlayer);
-    SwingUtilities.invokeLater(() -> actionLabel.setText(gamePlayer.getName() + " " + getTitle()));
+    SwingUtilities.invokeLater(
+        () -> actionLabel.setText(gamePlayer.getName() + " " + Texts.t(getTitle())));
   }
 
   protected abstract boolean includeDetailsAndSummary();

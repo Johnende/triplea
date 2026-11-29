@@ -7,6 +7,7 @@ import javax.swing.SwingUtilities;
 import lombok.experimental.UtilityClass;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JDialogBuilder;
 import org.triplea.swing.JTabbedPaneBuilder;
@@ -21,7 +22,7 @@ class PlayerInformationPopup {
         () ->
             new JDialogBuilder()
                 .parent(parent)
-                .title("Player: " + playerName.getValue())
+                .title(Texts.t("Player: {0}", playerName.getValue()))
                 .add(dialog -> PlayerInformationPopup.buildContentPanel(dialog, playerSummary))
                 .escapeKeyCloses()
                 .buildAndShow());
@@ -48,7 +49,7 @@ class PlayerInformationPopup {
         .borderLayout()
         .addNorth(PlayerInfoSummaryTextArea.buildPlayerInfoSummary(dialog, playerSummary))
         .addCenter(tabbedPaneBuilder.build())
-        .addSouth(new JButtonBuilder("Close").actionListener(dialog::dispose).build())
+        .addSouth(new JButtonBuilder(Texts.t("Close")).actionListener(dialog::dispose).build())
         .build();
   }
 }

@@ -1,0 +1,132 @@
+en;de
+Email:;E-Mail:
+Success;Erfolg
+Email updated to: {0};E-Mail geändert auf: {0}
+Remember Password;Passwort merken
+Password:;Passwort:
+Confirm Password:;Passwort bestätigen:
+Passwords must match;Die Passwörter müssen übereinstimmen
+Password is too short;Das Passwort ist zu kurz
+Username:;Benutzername:
+Click to create an account and login;Klicken, um ein Konto zu erstellen und dich anzumelden
+Email must be valid;Die E-Mail-Adresse ist ungültig
+You must enter an email;Du musst eine E-Mail-Adresse eingeben
+You must enter a password;Du musst ein Passwort eingeben
+Passwords must be at least %s characters long;Das Passwort muss mindestens %s Zeichen lang sein
+Email: ;E-Mail: 
+Invalid name;Ungültiger Name
+Invalid email;Ungültige E-Mail
+Password successfully updated!;Passwort erfolgreich geändert!
+Password Not Updated;Passwort nicht geändert
+"Password not updated, your temporary password is expired.
+Use the account menu to reset your password.";"Das Passwort wurde nicht geändert, dein vorläufiges Passwort ist abgelaufen.
+Setze dein Passwort über das Konto-Menü zurück."
+Error: {0};Fehler: {0}
+Login Failed;Anmeldung fehlgeschlagen
+Account Creation Failed;Konto konnte nicht erstellt werden
+Creating account...;Konto wird erstellt ...
+Sending forgot password request...;Passwort-Anfrage wird gesendet ...
+Server Response;Antwort des Servers
+Failed to generate a temporary password: {0};Vorläufiges Passwort konnte nicht erstellt werden: {0}
+Login Without An Account;Ohne Konto anmelden
+Create Account;Konto erstellen
+Forgot Password;Passwort vergessen
+Login;Anmelden
+Invalid Username;Ungültiger Benutzername
+No Password;Kein Passwort
+Invalid Password;Ungültiges Passwort
+Question;Frage
+Select Timespan;Zeitraum wählen
+Select duration to {0};Dauer wählen zum {0}
+ban;Sperren
+mute;Stummschalten
+Ban Player;Spieler sperren
+Confirm Ban;Sperre bestätigen
+Are you sure you want to ban {0} for {1};Möchtest du {0} wirklich für {1} sperren?
+{0} banned;{0} gesperrt
+{0} was banned for {1};{0} wurde für {1} gesperrt
+Disconnect {0};{0} rauswerfen
+Mute Player;Spieler stummschalten
+Confirm Mute;Stummschaltung bestätigen
+Are you sure you want to mute {0} for {1};Möchtest du {0} wirklich für {1} stummschalten?
+Aliases ({0});Aliasse ({0})
+Last Date Used;Zuletzt verwendet
+IP;IP
+System ID;System-ID
+Bans ({0});Sperren ({0})
+Date Banned;Gesperrt am
+Ban Expiry;Sperre bis
+In Games ({0});In Spielen ({0})
+Player: {0};Spieler: {0}
+Not registered;Nicht registriert
+Registered on: {0};Registriert am: {0}
+IP: {0};IP: {0}
+System ID: {0};System-ID: {0}
+Show Player Info;Spielerinfo anzeigen
+Show Players;Spieler anzeigen
+Players In Game: {0};Spieler im Spiel: {0}
+Disconnect & Exit;Trennen und beenden
+Reconnecting to Lobby;Verbindung zur Lobby wird wiederhergestellt
+Lost connection to lobby. Reconnecting… (attempt {0});Verbindung zur Lobby verloren. Verbinde neu … (Versuch {0})
+TripleA Lobby;TripleA-Lobby
+Host Game;Spiel hosten
+Join Game;Spiel beitreten
+Boot Game;Spiel entfernen
+Shutdown;Herunterfahren
+This game is still starting up. Try joining again in a moment.;Dieses Spiel startet noch. Versuche es gleich noch einmal.
+Game Starting;Spiel startet
+Remove the selected game's listing? The game keeps running, and its host re-lists it within seconds if still online.;Eintrag des gewählten Spiels entfernen? Das Spiel läuft weiter, der Host listet es innerhalb weniger Sekunden erneut, wenn er noch online ist.
+Remove Game From Lobby;Spiel aus der Lobby entfernen
+The selected game's listing has been removed.;Der Eintrag des gewählten Spiels wurde entfernt.
+Shut down the selected game? It will close for all players in it.;Gewähltes Spiel herunterfahren? Es wird für alle Spieler darin geschlossen.
+Shut Down Game;Spiel herunterfahren
+The selected game will shut down shortly.;Das gewählte Spiel wird gleich heruntergefahren.
+Host;Host
+Round;Runde
+Players;Spieler
+P;P
+Status;Status
+Comments;Kommentare
+Started;Gestartet
+Available;Frei
+Access Log;Zugriffsprotokoll
+Bad Words;Verbotene Wörter
+Banned Names;Gesperrte Namen
+Banned Users;Gesperrte Nutzer
+Event Log;Ereignisprotokoll
+Moderators;Moderatoren
+Maps;Karten
+Moderator Toolbox;Moderatoren-Werkzeuge
+Ban Player From Game;Spieler aus dem Spiel sperren
+No remote players;Keine entfernten Spieler
+No Remote Players;Keine entfernten Spieler
+Select player to ban;Spieler zum Sperren wählen
+Remove Player;Spieler rauswerfen
+Select player to remove;Spieler zum Rauswerfen wählen
+Game Options;Spieloptionen
+No available games;Keine Spiele verfügbar
+Change Game To: ;Spiel wechseln zu: 
+Set Game Password;Spielpasswort festlegen
+Enter Password, (Leave blank for no password).;Passwort eingeben (leer lassen für kein Passwort).
+Enter Password;Passwort eingeben
+Enter a password to join the game;Gib das Passwort ein, um dem Spiel beizutreten
+Set Status Message...;Statusnachricht festlegen ...
+Enter Status Text (leave blank for no status);Statustext eingeben (leer lassen für keinen Status)
+Moderator Promoted: {0};Zum Moderator befördert: {0}
+Send;Senden
+You were slapped by {0};{0} hat dich geohrfeigt
+MESSAGE LIMIT EXCEEDED, TRY AGAIN LATER;NACHRICHTENLIMIT ÜBERSCHRITTEN, VERSUCH ES SPÄTER NOCH EINMAL
+Stop Ignoring;Nicht mehr ignorieren
+Ignore;Ignorieren
+Slap {0};{0} ohrfeigen
+Disconnect {0}?;{0} rauswerfen?
+Confirm Disconnect;Rauswurf bestätigen
+Ban {0};{0} sperren
+Ban {0}?;{0} sperren?
+{0} has joined;{0} ist beigetreten
+{0} has left;{0} hat den Chat verlassen
+Minutes;Minuten
+Hours;Stunden
+Days;Tage
+Weeks;Wochen
+Months;Monate

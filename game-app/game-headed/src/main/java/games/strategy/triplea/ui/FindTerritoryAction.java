@@ -4,6 +4,7 @@ import static com.google.common.base.Preconditions.checkNotNull;
 
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
+import org.triplea.i18n.Texts;
 
 /**
  * A UI action that shows the Find Territory dialog. This dialog allows the user to search for a
@@ -15,7 +16,7 @@ public final class FindTerritoryAction extends AbstractAction {
   private final TripleAFrame frame;
 
   public FindTerritoryAction(final TripleAFrame frame) {
-    super("Find Territory...");
+    super(Texts.t("Find Territory..."));
 
     this.frame = checkNotNull(frame);
   }

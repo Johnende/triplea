@@ -37,6 +37,7 @@ import javax.swing.text.StyleConstants;
 import javax.swing.tree.TreeNode;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ThreadRunner;
 import org.triplea.swing.SwingAction;
 
@@ -58,7 +59,7 @@ class CommentPanel extends JPanel {
   private final SimpleAttributeSet normal = new SimpleAttributeSet();
   private final Action saveAction =
       SwingAction.of(
-          "Add Comment",
+          Texts.t("Add Comment"),
           e -> {
             if (nextMessage.getText().trim().isEmpty()) {
               return;
@@ -232,7 +233,7 @@ class CommentPanel extends JPanel {
             final IEditDelegate delegate = frame.getEditDelegate();
             final String error;
             if (delegate == null) {
-              error = "You can only add comments during your turn";
+              error = Texts.t("You can only add comments during your turn");
             } else {
               error = delegate.addComment(message);
             }

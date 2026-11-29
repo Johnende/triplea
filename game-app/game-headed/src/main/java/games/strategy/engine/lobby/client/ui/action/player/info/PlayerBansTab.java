@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import lombok.AllArgsConstructor;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
 import org.triplea.http.client.lobby.moderator.PlayerSummary.BanInformation;
+import org.triplea.i18n.Texts;
 import org.triplea.java.DateTimeFormatterUtil;
 import org.triplea.swing.JTableBuilder;
 import org.triplea.swing.SwingComponents;
@@ -16,13 +17,18 @@ class PlayerBansTab {
   private final PlayerSummary playerSummary;
 
   String getTabTitle() {
-    return "Bans (" + playerSummary.getBans().size() + ")";
+    return Texts.t("Bans ({0})", playerSummary.getBans().size());
   }
 
   Component getTabContents() {
     return SwingComponents.newJScrollPane(
         new JTableBuilder<BanInformation>()
-            .columnNames("Name", "Date Banned", "Ban Expiry", "IP", "System ID")
+            .columnNames(
+                Texts.t("Name"),
+                Texts.t("Date Banned"),
+                Texts.t("Ban Expiry"),
+                Texts.t("IP"),
+                Texts.t("System ID"))
             .rowData(
                 playerSummary.getBans().stream()
                     .sorted(Comparator.comparing(BanInformation::getEpochMilliStartDate))

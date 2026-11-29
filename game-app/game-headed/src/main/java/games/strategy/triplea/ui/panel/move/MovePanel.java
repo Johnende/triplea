@@ -41,7 +41,6 @@ import java.awt.Point;
 import java.awt.event.MouseEvent;
 import java.io.Serial;
 import java.math.BigDecimal;
-import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -67,6 +66,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import lombok.Getter;
 import lombok.Setter;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ObjectUtils;
 import org.triplea.java.PredicateBuilder;
 import org.triplea.java.collections.CollectionUtils;
@@ -340,8 +340,9 @@ public class MovePanel extends AbstractMovePanel {
                   getMap().getUiContext(),
                   transportsToLoadMatch);
           chooser.setAllButtonVisible(false);
-          chooser.setTitle("Select air transports to load");
-          if (notConfirmedUnitChooserDialog(chooser, "What transports do you want to load")) {
+          chooser.setTitle(Texts.t("Select air transports to load"));
+          if (notConfirmedUnitChooserDialog(
+              chooser, Texts.t("What transports do you want to load"))) {
             return List.of();
           }
           return chooser.getSelected(true);
@@ -421,8 +422,8 @@ public class MovePanel extends AbstractMovePanel {
                   getMap().getUiContext(),
                   unitsToLoadMatch);
           chooser.setAllButtonVisible(false);
-          chooser.setTitle("Load air transports");
-          if (notConfirmedUnitChooserDialog(chooser, "What units do you want to load")) {
+          chooser.setTitle(Texts.t("Load air transports"));
+          if (notConfirmedUnitChooserDialog(chooser, Texts.t("What units do you want to load"))) {
             return List.of();
           }
           return chooser.getSelected(true);
@@ -880,7 +881,7 @@ public class MovePanel extends AbstractMovePanel {
                   getMap().getUiContext(),
                   seaTransportsToLoadMatch);
           chooser.setAllButtonVisible(false);
-          if (notConfirmedUnitChooserDialog(chooser, "Select transports to load")) {
+          if (notConfirmedUnitChooserDialog(chooser, Texts.t("Select transports to load"))) {
             return List.of();
           }
           return chooser.getSelected(false);
@@ -929,19 +930,20 @@ public class MovePanel extends AbstractMovePanel {
                   getMap().getUiContext(),
                   SimpleUnitPanel.Style.SMALL_ICONS_WRAPPED_WITH_LABEL_WHEN_EMPTY);
           unitPanel.setUnits(possibleScramblers);
-          final String message = "Warning: Units may scramble from nearby territories to defend:";
+          final String message =
+              Texts.t("Warning: Units may scramble from nearby territories to defend:");
           final JPanel panel =
               new JPanelBuilder()
                   .borderLayout()
                   .addNorth(JLabelBuilder.builder().text(message).build())
                   .addCenter(unitPanel)
-                  .addSouth(JLabelBuilder.builder().text("Confirm move?").build())
+                  .addSouth(JLabelBuilder.builder().text(Texts.t("Confirm move?")).build())
                   .build();
           // The following is needed to help the unitPanel compute its initial height with
           // multiple units present. Without it, an extra row is added based on a too narrow
           // width initially.
           panel.setSize(new Dimension(400, 100));
-          JCheckBox doNotWarnAgain = new JCheckBox("Don't show this warning again");
+          JCheckBox doNotWarnAgain = new JCheckBox(Texts.t("Don't show this warning again"));
           doNotWarnAgain.setBorder(BorderFactory.createEmptyBorder(20, 0, 0, 0));
           JPanel outer =
               new JPanelBuilder().borderLayout().addCenter(panel).addSouth(doNotWarnAgain).build();
@@ -949,7 +951,7 @@ public class MovePanel extends AbstractMovePanel {
               JOptionPane.showConfirmDialog(
                   JOptionPane.getFrameForComponent(MovePanel.this),
                   outer,
-                  "Scramble Warning",
+                  Texts.t("Scramble Warning"),
                   JOptionPane.OK_CANCEL_OPTION,
                   JOptionPane.WARNING_MESSAGE);
           if (doNotWarnAgain.isSelected()) {
@@ -1208,7 +1210,7 @@ public class MovePanel extends AbstractMovePanel {
             getMap().getUiContext(),
             transportsToUnloadMatch);
     chooser.setAllButtonVisible(false);
-    if (notConfirmedUnitChooserDialog(chooser, "Select transports to unload")) {
+    if (notConfirmedUnitChooserDialog(chooser, Texts.t("Select transports to unload"))) {
       return List.of();
     }
     final Collection<Unit> chosenTransports =
@@ -1281,7 +1283,7 @@ public class MovePanel extends AbstractMovePanel {
   public boolean notConfirmedUnitChooserDialog(
       final UnitChooser chooser, final Territory territory) {
     return notConfirmedUnitChooserDialog(
-        chooser, MessageFormat.format("Select units to move from {0}", territory.getName()));
+        chooser, Texts.t("Select units to move from {0}", territory.getName()));
   }
 
   public boolean notConfirmedUnitChooserDialog(final UnitChooser chooser, final String title) {
@@ -1458,7 +1460,7 @@ public class MovePanel extends AbstractMovePanel {
           clearStatusMessage();
           currentCursorImage = null;
         } else {
-          setStatusWarningMessage("Not all units can move there");
+          setStatusWarningMessage(Texts.t("Not all units can move there"));
           currentCursorImage = warningImage;
         }
         break;

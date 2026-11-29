@@ -1,7 +1,5 @@
 package games.strategy.triplea.ui;
 
-import static java.text.MessageFormat.format;
-
 import games.strategy.engine.data.Change;
 import games.strategy.engine.data.GameData;
 import games.strategy.engine.data.GameDataEvent;
@@ -37,6 +35,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.SwingComponents;
 
@@ -95,7 +94,7 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
                   production.getErrorMessage(),
-                  "Cannot produce units",
+                  Texts.t("Cannot produce units"),
                   JOptionPane.INFORMATION_MESSAGE);
             }
             return production;
@@ -123,7 +122,7 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
               JOptionPane.showOptionDialog(
                   getTopLevelAncestor(),
                   scroll,
-                  format("Place units in {0}", territory.getName()),
+                  Texts.t("Place units in {0}", territory.getName()),
                   JOptionPane.OK_CANCEL_OPTION,
                   JOptionPane.PLAIN_MESSAGE,
                   null,
@@ -176,7 +175,7 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
     undoableMovesPanel = new UndoablePlacementsPanel(this);
     unitsToPlacePanel = new SimpleUnitPanel(map.getUiContext());
     getData().addGameDataEventListener(GameDataEvent.GAME_STEP_CHANGED, this::updateStep);
-    leftToPlaceLabel.setText(LBL_UNITS_LEFT_TO_PLACE);
+    leftToPlaceLabel.setText(Texts.t(LBL_UNITS_LEFT_TO_PLACE));
   }
 
   private void updateStep() {
@@ -265,8 +264,8 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
         () ->
             actionLabel.setText(
                 bid
-                    ? format("{0} place for bid", getCurrentPlayer().getName())
-                    : format("{0} place", getCurrentPlayer().getName())));
+                    ? Texts.t("{0} place for bid", getCurrentPlayer().getName())
+                    : Texts.t("{0} place", getCurrentPlayer().getName())));
   }
 
   PlaceData waitForPlace(final boolean bid, final PlayerBridge playerBridge) {
@@ -291,7 +290,7 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
 
   @Override
   protected final void undoMoveSpecific() {
-    leftToPlaceLabel.setText(LBL_UNITS_LEFT_TO_PLACE);
+    leftToPlaceLabel.setText(Texts.t(LBL_UNITS_LEFT_TO_PLACE));
     updateUnits();
   }
 
@@ -311,8 +310,9 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
       final int option =
           JOptionPane.showConfirmDialog(
               getTopLevelAncestor(),
-              "You have not placed all your units yet.  Are you sure you want to end your turn?",
-              "Confirm End Turn",
+              Texts.t(
+                  "You have not placed all your units yet.  Are you sure you want to end your turn?"),
+              Texts.t("Confirm End Turn"),
               JOptionPane.YES_NO_OPTION,
               JOptionPane.PLAIN_MESSAGE);
       if (option != JOptionPane.YES_OPTION) {

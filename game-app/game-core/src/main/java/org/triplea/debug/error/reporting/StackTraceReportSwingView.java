@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import org.triplea.http.client.error.report.ErrorReportClient;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JFrameBuilder;
 import org.triplea.swing.JLabelBuilder;
@@ -18,15 +19,17 @@ import org.triplea.swing.jpanel.JPanelBuilder;
 
 class StackTraceReportSwingView implements StackTraceReportView {
 
-  private static final String HELP_TEXT =
-      "<html>Any data entered is optional, please use<br/>"
-          + "this form to help TripleA support know<br/>"
-          + "precisely where and how the error occurred.<br/><br/>"
-          + "Uploaded data will be used to create a publicly visible bug report";
+  private static String helpText() {
+    return Texts.t(
+        "<html>Any data entered is optional, please use<br/>"
+            + "this form to help TripleA support know<br/>"
+            + "precisely where and how the error occurred.<br/><br/>"
+            + "Uploaded data will be used to create a publicly visible bug report");
+  }
 
   private final JFrame window =
       JFrameBuilder.builder()
-          .title("Upload Error Report to TripleA Support")
+          .title(Texts.t("Upload Error Report to TripleA Support"))
           .iconImage(EngineImageLoader.loadFrameIcon())
           .size(600, 450)
           .minSize(300, 350)
@@ -34,20 +37,23 @@ class StackTraceReportSwingView implements StackTraceReportView {
           .build();
 
   private final JTextArea userDescriptionField =
-      JTextAreaBuilder.builder().toolTip(HELP_TEXT).build();
+      JTextAreaBuilder.builder().toolTip(helpText()).build();
 
   private final JButton submitButton =
       new JButtonBuilder()
-          .title("Upload")
+          .title(Texts.t("Upload"))
           .biggerFont()
-          .toolTip("Uploads error report to TripleA support")
+          .toolTip(Texts.t("Uploads error report to TripleA support"))
           .build();
 
   private final JButton previewButton =
-      new JButtonBuilder().title("Preview").toolTip("Shows a preview of the error report").build();
+      new JButtonBuilder()
+          .title(Texts.t("Preview"))
+          .toolTip(Texts.t("Shows a preview of the error report"))
+          .build();
 
   private final JButton cancelButton =
-      new JButtonBuilder().title("Cancel").toolTip("Closes this window").build();
+      new JButtonBuilder().title(Texts.t("Cancel")).toolTip(Texts.t("Closes this window")).build();
 
   StackTraceReportSwingView(@Nullable final Component parentWindow) {
     window.setLocationRelativeTo(parentWindow);
@@ -63,11 +69,12 @@ class StackTraceReportSwingView implements StackTraceReportView {
                             JLabelBuilder.builder()
                                 .border(5)
                                 .html(
-                                    "You may submit up to "
-                                        + ErrorReportClient.MAX_REPORTS_PER_DAY
-                                        + " error reports per day.<br/>"
-                                        + "Please describe the error, where and how it happened:")
-                                .toolTip(HELP_TEXT)
+                                    Texts.t(
+                                        "You may submit up to {0} error reports per day.<br/>"
+                                            + "Please describe the error, where and how it"
+                                            + " happened:",
+                                        ErrorReportClient.MAX_REPORTS_PER_DAY))
+                                .toolTip(helpText())
                                 .build())
                         .addEast(
                             new JPanelBuilder()
@@ -75,7 +82,7 @@ class StackTraceReportSwingView implements StackTraceReportView {
                                     new JButtonBuilder()
                                         .title("(?)")
                                         .actionListener(
-                                            () -> JOptionPane.showMessageDialog(window, HELP_TEXT))
+                                            () -> JOptionPane.showMessageDialog(window, helpText()))
                                         .build())
                                 .build())
                         .build())

@@ -26,6 +26,7 @@ import javax.swing.text.StyleConstants;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.domain.data.UserName;
+import org.triplea.i18n.Texts;
 import org.triplea.java.DateTimeUtil;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.StringUtils;
@@ -60,12 +61,12 @@ public class ChatMessagePanel extends JPanel implements ChatMessageListener {
   private final SimpleAttributeSet normal = new SimpleAttributeSet();
   private final Action setStatusAction =
       SwingAction.of(
-          "Set Status Message...",
+          Texts.t("Set Status Message..."),
           e -> {
             final String status =
                 JOptionPane.showInputDialog(
                     JOptionPane.getFrameForComponent(ChatMessagePanel.this),
-                    "Enter Status Text (leave blank for no status)",
+                    Texts.t("Enter Status Text (leave blank for no status)"),
                     "");
             if (status != null) {
               chat.updateStatus(status.trim());
@@ -90,7 +91,8 @@ public class ChatMessagePanel extends JPanel implements ChatMessageListener {
     chat.addMessengersListener(
         (msg, from) -> {
           if (msg instanceof ModeratorPromoted msgModeratorPromoted) {
-            addGenericMessage("Moderator Promoted: " + msgModeratorPromoted.getPlayerName());
+            addGenericMessage(
+                Texts.t("Moderator Promoted: {0}", msgModeratorPromoted.getPlayerName()));
           }
         });
   }
@@ -174,7 +176,7 @@ public class ChatMessagePanel extends JPanel implements ChatMessageListener {
     // when enter is pressed, send the message
     setStatus = new JButton(setStatusAction);
     final Insets inset = new Insets(3, 3, 3, 3);
-    send = new JButton(SwingAction.of("Send", e -> sendMessage()));
+    send = new JButton(SwingAction.of(Texts.t("Send"), e -> sendMessage()));
     send.setMargin(inset);
     send.setFocusable(false);
   }
@@ -226,7 +228,7 @@ public class ChatMessagePanel extends JPanel implements ChatMessageListener {
 
   @Override
   public void slapped(final UserName from) {
-    final String message = "You were slapped by " + from;
+    final String message = Texts.t("You were slapped by {0}", from);
     addMessageWithSound(message, from, SoundPath.CLIP_CHAT_SLAP);
   }
 
@@ -240,7 +242,8 @@ public class ChatMessagePanel extends JPanel implements ChatMessageListener {
           if (!floodControl.allow(from, System.currentTimeMillis())) {
             if (from.equals(chat.getLocalUserName())) {
               addChatMessage(
-                  "MESSAGE LIMIT EXCEEDED, TRY AGAIN LATER", UserName.of("ADMIN_FLOOD_CONTROL"));
+                  Texts.t("MESSAGE LIMIT EXCEEDED, TRY AGAIN LATER"),
+                  UserName.of("ADMIN_FLOOD_CONTROL"));
             }
             return;
           }

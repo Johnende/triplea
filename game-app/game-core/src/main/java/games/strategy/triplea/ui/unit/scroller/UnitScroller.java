@@ -30,6 +30,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.java.PredicateBuilder;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.CollapsiblePanel;
@@ -154,7 +155,7 @@ public class UnitScroller {
               movesLeft = movesLeft();
               SwingUtilities.invokeLater(
                   () -> {
-                    panel.setTitle("Active Units: " + movesLeft);
+                    panel.setTitle(Texts.t("Active Units: {0}", movesLeft));
 
                     if (movesLeft == 0) {
                       clearUnitAvatarArea();
@@ -245,21 +246,21 @@ public class UnitScroller {
     panel.add(Box.createVerticalStrut(2));
 
     final JButton prevUnit = new JButton(UnitScrollerIcon.LEFT_ARROW.get());
-    prevUnit.setToolTipText(PREVIOUS_UNITS_TOOLTIP);
+    prevUnit.setToolTipText(Texts.t(PREVIOUS_UNITS_TOOLTIP));
     prevUnit.setAlignmentX(Component.CENTER_ALIGNMENT);
     prevUnit.addActionListener(e -> centerOnPreviousMovableUnit());
 
     final JButton skipButton = new JButton(UnitScrollerIcon.SKIP.get());
-    skipButton.setToolTipText(SKIP_UNITS_TOOLTIP);
+    skipButton.setToolTipText(Texts.t(SKIP_UNITS_TOOLTIP));
     skipButton.addActionListener(e -> skipCurrentUnits());
 
     final JButton wakeAllButton = new JButton(UnitScrollerIcon.WAKE_ALL.get());
-    wakeAllButton.setToolTipText(WAKE_ALL_TOOLTIP);
+    wakeAllButton.setToolTipText(Texts.t(WAKE_ALL_TOOLTIP));
     wakeAllButton.addActionListener(e -> wakeAllUnits());
     wakeAllButton.setFocusable(false);
 
     final JButton nextUnit = new JButton(UnitScrollerIcon.RIGHT_ARROW.get());
-    nextUnit.setToolTipText(NEXT_UNITS_TOOLTIP);
+    nextUnit.setToolTipText(Texts.t(NEXT_UNITS_TOOLTIP));
     nextUnit.addActionListener(e -> centerOnNextMovableUnit());
 
     final JPanel skipAndSleepPanel =
@@ -334,20 +335,21 @@ public class UnitScroller {
     final int result =
         JOptionPane.showOptionDialog(
             mapPanel,
-            "All units have moved",
-            "All units moved",
+            Texts.t("All units have moved"),
+            Texts.t("All units moved"),
             JOptionPane.YES_NO_OPTION,
             JOptionPane.PLAIN_MESSAGE,
             null,
-            new String[] {"OK", "Do not show again"},
-            "OK");
+            new String[] {Texts.t("OK"), Texts.t("Do not show again")},
+            Texts.t("OK"));
     final boolean doNotShowAgainClicked = (result == 1);
     if (doNotShowAgainClicked) {
       ClientSetting.notifyAllUnitsMoved.setValueAndFlush(false);
       DialogBuilder.builder()
           .parent(mapPanel)
-          .title("All units moved confirmation turned off")
-          .infoMessage("Will not show this message again.\nIt can be turned on from game settings.")
+          .title(Texts.t("All units moved confirmation turned off"))
+          .infoMessage(
+              Texts.t("Will not show this message again.\nIt can be turned on from game settings."))
           .showDialog();
     }
   }

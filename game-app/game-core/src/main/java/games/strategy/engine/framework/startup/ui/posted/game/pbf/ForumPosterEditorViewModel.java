@@ -22,6 +22,7 @@ import java.util.function.Supplier;
 import javax.swing.SwingUtilities;
 import lombok.Getter;
 import lombok.Setter;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.Postconditions;
 import org.triplea.java.StringUtils;
@@ -108,7 +109,7 @@ class ForumPosterEditorViewModel {
             ? Interruptibles.awaitResult(
                     () ->
                         BackgroundTaskRunner.runInBackgroundAndReturn(
-                            "Logging in...", this::renewToken))
+                            Texts.t("Logging in..."), this::renewToken))
                 .result
             : Optional.of(renewToken());
 
@@ -206,8 +207,8 @@ class ForumPosterEditorViewModel {
 
   String getForumProviderHelpText() {
     return forumSelection.equals(NodeBbForumPoster.TRIPLEA_FORUM_DISPLAY_NAME)
-        ? HelpTexts.TRIPLEA_FORUM
-        : HelpTexts.AXIS_AND_ALLIES_DOT_ORG_FORUM;
+        ? Texts.t(HelpTexts.TRIPLEA_FORUM)
+        : Texts.t(HelpTexts.AXIS_AND_ALLIES_DOT_ORG_FORUM);
   }
 
   boolean isForumPasswordValid() {

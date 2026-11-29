@@ -23,6 +23,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.jpanel.JPanelBuilder;
 import org.triplea.util.Triple;
 
@@ -180,11 +181,10 @@ public class PoliticalStateOverview extends JPanel {
               (RelationshipType)
                   JOptionPane.showInputDialog(
                       PoliticalStateOverview.this,
-                      "Change Current Relationship between "
-                          + player1.getName()
-                          + " and "
-                          + player2.getName(),
-                      "Change Current Relationship",
+                      Texts.t(
+                          "Change Current Relationship between {0} and {1}",
+                          player1.getName(), player2.getName()),
+                      Texts.t("Change Current Relationship"),
                       JOptionPane.PLAIN_MESSAGE,
                       null,
                       possibilities,

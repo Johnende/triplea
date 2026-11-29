@@ -9,6 +9,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPasswordField;
 import lombok.AllArgsConstructor;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.swing.SwingAction;
 
@@ -71,7 +72,8 @@ public class ClientLogin implements IConnectionLogin {
                             }
                           };
                       optionPane
-                          .createDialog(parentComponent, "Enter a password to join the game")
+                          .createDialog(
+                              parentComponent, Texts.t("Enter a password to join the game"))
                           .setVisible(true);
                       return new String(passwordField.getPassword());
                     }))

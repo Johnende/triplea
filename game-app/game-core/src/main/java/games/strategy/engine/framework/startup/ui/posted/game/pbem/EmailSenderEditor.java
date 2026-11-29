@@ -14,6 +14,7 @@ import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 import javax.swing.border.TitledBorder;
 import org.triplea.http.client.lobby.LobbyConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ViewModelListener;
 import org.triplea.swing.DocumentListenerBuilder;
 import org.triplea.swing.JButtonBuilder;
@@ -48,23 +49,23 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
 
   private final JPanel contents =
       new JPanelBuilder()
-          .border(new TitledBorder("Automatically Send Emails"))
+          .border(new TitledBorder(Texts.t("Automatically Send Emails")))
           .gridBagLayout()
           .build();
 
   private final JButton helpButton =
-      new JButtonBuilder("Help")
+      new JButtonBuilder(Texts.t("Help"))
           .actionListener(
               () ->
                   JOptionPane.showMessageDialog(
                       contents,
                       new JLabel(viewModel.getEmailHelpText()),
-                      "Play By Email Help",
+                      Texts.t("Play By Email Help"),
                       JOptionPane.INFORMATION_MESSAGE))
-          .toolTip("Click this button to show help text")
+          .toolTip(Texts.t("Click this button to show help text"))
           .build();
 
-  private final JLabel smtpServerLabel = new JLabel("SMTP Server");
+  private final JLabel smtpServerLabel = new JLabel(Texts.t("SMTP Server"));
   private final JTextField smtpServerField =
       JTextFieldBuilder.builder()
           .text(viewModel.getSmtpServer())
@@ -77,7 +78,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .columns(FIELD_LENGTH)
           .build();
 
-  private final JLabel smtpPortLabel = new JLabel("Port");
+  private final JLabel smtpPortLabel = new JLabel(Texts.t("Port"));
   private final JTextField smtpPortField =
       JTextFieldBuilder.builder()
           .text(viewModel.getSmtpPort())
@@ -91,7 +92,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .build();
 
   private final JCheckBox useTlsCheckBox =
-      new JCheckBoxBuilder("Use TLS encryption")
+      new JCheckBoxBuilder(Texts.t("Use TLS encryption"))
           .selected(viewModel.isUseTls())
           .actionListener(
               useTls -> {
@@ -101,7 +102,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
               })
           .build();
 
-  private final JLabel subjectLabel = new JLabel("Subject");
+  private final JLabel subjectLabel = new JLabel(Texts.t("Subject"));
   private final JTextField subjectField =
       JTextFieldBuilder.builder()
           .text(viewModel.getSubject())
@@ -114,7 +115,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .columns(FIELD_LENGTH)
           .build();
 
-  private final JLabel toAddressLabel = new JLabel("To:");
+  private final JLabel toAddressLabel = new JLabel(Texts.t("To:"));
   private final JTextField toAddressField =
       JTextFieldBuilder.builder()
           .text(viewModel.getToAddress())
@@ -128,7 +129,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .columns(FIELD_LENGTH)
           .build();
 
-  private final JLabel userNameLabel = new JLabel("Email Username:");
+  private final JLabel userNameLabel = new JLabel(Texts.t("Email Username:"));
   private final JTextField userNameField =
       JTextFieldBuilder.builder()
           .maxLength(LobbyConstants.USERNAME_MAX_LENGTH)
@@ -142,28 +143,28 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .columns(FIELD_LENGTH)
           .build();
 
-  private final JLabel passwordLabel = new JLabel("Email Password:");
+  private final JLabel passwordLabel = new JLabel(Texts.t("Email Password:"));
   private final JPasswordField passwordField =
       new JPasswordField(viewModel.getEmailPassword(), FIELD_LENGTH);
 
   private final JCheckBox rememberPassword =
-      new JCheckBoxBuilder("Remember Password")
+      new JCheckBoxBuilder(Texts.t("Remember Password"))
           .actionListener(viewModel::setRememberPassword)
           .bind(ClientSetting.rememberEmailPassword)
           .build();
   private final JButton rememberPasswordHelpButton =
-      new JButtonBuilder("Help")
+      new JButtonBuilder(Texts.t("Help"))
           .actionListener(
               button ->
                   JOptionPane.showMessageDialog(
                       button,
                       HelpTexts.rememberPlayByEmailPassword(),
-                      "Remember Password",
+                      Texts.t("Remember Password"),
                       JOptionPane.INFORMATION_MESSAGE))
           .build();
 
   private final JCheckBox sendEmailAfterCombatMoveCheckBox =
-      new JCheckBoxBuilder("Also Send Email After Combat Move")
+      new JCheckBoxBuilder(Texts.t("Also Send Email After Combat Move"))
           .selected(viewModel.isSendEmailAfterCombatMove())
           .actionListener(
               sendEmailAfterCombatMove -> {
@@ -174,7 +175,7 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .build();
 
   private final JButton testEmailButton =
-      new JButtonBuilder("Send Test Email")
+      new JButtonBuilder(Texts.t("Send Test Email"))
           .enabled(viewModel.isTestEmailButtonEnabled())
           .actionListener(viewModel::sendTestEmail)
           .build();
@@ -194,7 +195,8 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
     int row = 0;
 
     row++;
-    contents.add(new JLabel("Email Provider"), new GridBagConstraintsBuilder(0, row).build());
+    contents.add(
+        new JLabel(Texts.t("Email Provider")), new GridBagConstraintsBuilder(0, row).build());
     contents.add(emailProviderSelectionBox, new GridBagConstraintsBuilder(1, row).build());
     contents.add(helpButton, new GridBagConstraintsBuilder(2, row).build());
 

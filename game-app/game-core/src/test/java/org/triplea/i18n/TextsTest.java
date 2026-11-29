@@ -39,6 +39,15 @@ class TextsTest {
   }
 
   @Test
+  void parseIgnoresWindowsLineEndsAlsoInsideQuotedTexts() throws IOException {
+    final var table =
+        Texts.parse(new StringReader("en;de\r\nYes;Ja\r\n\"two\r\nlines\";\"zwei\r\nZeilen\"\r\n"));
+
+    assertThat(table.get("de"))
+        .containsExactlyInAnyOrderEntriesOf(Map.of("Yes", "Ja", "two\nlines", "zwei\nZeilen"));
+  }
+
+  @Test
   void parseAcceptsCommaSeparatedFiles() throws IOException {
     assertThat(Texts.parse(new StringReader("en,de\nYes,Ja\n")).get("de"))
         .containsEntry("Yes", "Ja");

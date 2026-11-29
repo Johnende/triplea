@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 import javax.swing.JDialog;
 import lombok.AllArgsConstructor;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTextAreaBuilder;
 import org.triplea.swing.SwingComponents;
 
@@ -13,7 +14,7 @@ class PlayerGamesTab {
   private final PlayerSummary playerSummary;
 
   String getTabTitle() {
-    return "In Games (" + playerSummary.getCurrentGames().size() + ")";
+    return Texts.t("In Games ({0})", playerSummary.getCurrentGames().size());
   }
 
   Component getTabContents(final JDialog dialog) {

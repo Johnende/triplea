@@ -19,6 +19,7 @@ import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.EventThreadJOptionPane;
 import org.triplea.swing.EventThreadJOptionPane.ConfirmDialogType;
@@ -42,7 +43,7 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
   private @Nullable Territory currentHighlightedTerritory;
 
   private final Action selectUnitsAction =
-      new AbstractAction("Select Units") {
+      new AbstractAction(Texts.t("Select Units")) {
         private static final long serialVersionUID = 4745335350716395600L;
 
         @Override
@@ -53,7 +54,7 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
               new UnitChooser(unitChoices, Map.of(), false, getMap().getUiContext());
           unitChooser.setMaxAndShowMaxButton(unitsPerPick);
           if (EventThreadJOptionPane.showConfirmDialog(
-              frame, unitChooser, "Select Units", ConfirmDialogType.OK_CANCEL)) {
+              frame, unitChooser, Texts.t("Select Units"), ConfirmDialogType.OK_CANCEL)) {
             pickedUnits.clear();
             pickedUnits.addAll(unitChooser.getSelected());
           }
@@ -63,7 +64,7 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
       };
 
   private final Action selectTerritoryAction =
-      new AbstractAction("Select Territory") {
+      new AbstractAction(Texts.t("Select Territory")) {
         private static final long serialVersionUID = -8003634505955439651L;
 
         @Override
@@ -82,8 +83,8 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
             if (!territoryChoices.contains(territory)) {
               EventThreadJOptionPane.showMessageDialog(
                   frame,
-                  "You must pick an unowned land territory (will have a white highlight)",
-                  "Must Pick An Unowned Land Territory",
+                  Texts.t("You must pick an unowned land territory (will have a white highlight)"),
+                  Texts.t("Must Pick An Unowned Land Territory"),
                   JOptionPane.WARNING_MESSAGE);
               return;
             }
@@ -145,7 +146,7 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
     SwingUtilities.invokeLater(
         () -> {
           removeAll();
-          actionLabel.setText(gamePlayer.getName() + " Pick Territory and Units");
+          actionLabel.setText(Texts.t("{0} Pick Territory and Units", gamePlayer.getName()));
           add(actionLabel);
           selectTerritoryButton = new JButton(selectTerritoryAction);
           add(selectTerritoryButton);
@@ -165,8 +166,8 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
     if (pickedTerritory == null || !territoryChoices.contains(pickedTerritory)) {
       EventThreadJOptionPane.showMessageDialog(
           frame,
-          "Must Pick An Unowned Territory",
-          "Must Pick An Unowned Territory",
+          Texts.t("Must Pick An Unowned Territory"),
+          Texts.t("Must Pick An Unowned Territory"),
           JOptionPane.WARNING_MESSAGE);
       currentAction = null;
       if (currentHighlightedTerritory != null) {
@@ -179,7 +180,10 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
     }
     if (!pickedUnits.isEmpty() && !unitChoices.containsAll(pickedUnits)) {
       EventThreadJOptionPane.showMessageDialog(
-          frame, "Invalid Units?!?", "Invalid Units?!?", JOptionPane.WARNING_MESSAGE);
+          frame,
+          Texts.t("Invalid Units?!?"),
+          Texts.t("Invalid Units?!?"),
+          JOptionPane.WARNING_MESSAGE);
       currentAction = null;
       pickedUnits.clear();
       setWidgetActivation();
@@ -187,7 +191,10 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
     }
     if (pickedUnits.size() > Math.max(0, unitsPerPick)) {
       EventThreadJOptionPane.showMessageDialog(
-          frame, "Too Many Units?!?", "Too Many Units?!?", JOptionPane.WARNING_MESSAGE);
+          frame,
+          Texts.t("Too Many Units?!?"),
+          Texts.t("Too Many Units?!?"),
+          JOptionPane.WARNING_MESSAGE);
       currentAction = null;
       pickedUnits.clear();
       setWidgetActivation();
@@ -205,8 +212,8 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
       } else {
         EventThreadJOptionPane.showMessageDialog(
             frame,
-            "Must Choose Units For This Territory",
-            "Must Choose Units For This Territory",
+            Texts.t("Must Choose Units For This Territory"),
+            Texts.t("Must Choose Units For This Territory"),
             JOptionPane.WARNING_MESSAGE);
         currentAction = null;
         setWidgetActivation();
@@ -256,7 +263,7 @@ public class PickTerritoryAndUnitsPanel extends ActionPanel {
         () -> {
           if (!isActive()) {
             // current turn belongs to remote player or AI player
-            actionLabel.setText("Waiting for other players...");
+            actionLabel.setText(Texts.t("Waiting for other players..."));
             doneButton.setEnabled(false);
             selectUnitsAction.setEnabled(false);
             selectTerritoryAction.setEnabled(false);

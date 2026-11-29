@@ -14,6 +14,7 @@ import java.util.StringJoiner;
 import java.util.function.Consumer;
 import javax.annotation.Nonnull;
 import lombok.Builder;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.FileChooser;
 
 /**
@@ -35,7 +36,7 @@ public final class GameFileSelector {
   public static Optional<Path> getSaveGameLocation(final Frame frame, final GameData gameData) {
     return createFileChooser(frame)
         .mode(FileDialog.SAVE)
-        .title("Save Game As")
+        .title(Texts.t("Save Game As"))
         .fileName(getSaveGameName(gameData))
         .build()
         .chooseFile();
@@ -49,7 +50,7 @@ public final class GameFileSelector {
     Optional<Path> path =
         createFileChooser(frame)
             .mode(FileDialog.LOAD)
-            .title("Open Saved Game")
+            .title(Texts.t("Open Saved Game"))
             .build()
             .chooseFile();
     if (path.isPresent() && !Files.exists(path.get())) {

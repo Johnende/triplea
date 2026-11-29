@@ -9,6 +9,7 @@ import javax.swing.AbstractAction;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import org.triplea.i18n.Texts;
 
 /** An action for banning a player from a network game. */
 public class BanPlayerAction extends AbstractAction {
@@ -17,7 +18,7 @@ public class BanPlayerAction extends AbstractAction {
   private final IServerMessenger messenger;
 
   public BanPlayerAction(final Component parent, final IServerMessenger messenger) {
-    super("Ban Player From Game");
+    super(Texts.t("Ban Player From Game"));
     this.parent = JOptionPane.getFrameForComponent(parent);
     this.messenger = messenger;
   }
@@ -34,12 +35,15 @@ public class BanPlayerAction extends AbstractAction {
     }
     if (model.getSize() == 1) {
       JOptionPane.showMessageDialog(
-          parent, "No remote players", "No Remote Players", JOptionPane.ERROR_MESSAGE);
+          parent,
+          Texts.t("No remote players"),
+          Texts.t("No Remote Players"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     }
     final int selectedOption =
         JOptionPane.showConfirmDialog(
-            parent, combo, "Select player to ban", JOptionPane.OK_CANCEL_OPTION);
+            parent, combo, Texts.t("Select player to ban"), JOptionPane.OK_CANCEL_OPTION);
     if (selectedOption != JOptionPane.OK_OPTION) {
       return;
     }

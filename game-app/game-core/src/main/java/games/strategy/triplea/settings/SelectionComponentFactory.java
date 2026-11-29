@@ -37,6 +37,7 @@ import javax.swing.JRadioButton;
 import javax.swing.JSpinner;
 import javax.swing.JTextField;
 import javax.swing.SpinnerNumberModel;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JComboBoxBuilder;
 import org.triplea.swing.JTextFieldBuilder;
@@ -58,13 +59,15 @@ final class SelectionComponentFactory {
     return new SelectionComponent<>() {
       final HttpProxy.ProxyChoice proxyChoice = proxyChoiceClientSetting.getValueOrThrow();
       final JRadioButton noneButton =
-          new JRadioButton("None", proxyChoice == HttpProxy.ProxyChoice.NONE);
+          new JRadioButton(Texts.t("None"), proxyChoice == HttpProxy.ProxyChoice.NONE);
       final JRadioButton systemButton =
           new JRadioButton(
-              "Use System Settings", proxyChoice == HttpProxy.ProxyChoice.USE_SYSTEM_SETTINGS);
+              Texts.t("Use System Settings"),
+              proxyChoice == HttpProxy.ProxyChoice.USE_SYSTEM_SETTINGS);
       final JRadioButton userButton =
           new JRadioButton(
-              "Use These Settings:", proxyChoice == HttpProxy.ProxyChoice.USE_USER_PREFERENCES);
+              Texts.t("Use These Settings:"),
+              proxyChoice == HttpProxy.ProxyChoice.USE_USER_PREFERENCES);
       final JTextField hostText = new JTextField(proxyHostClientSetting.getValue().orElse(""), 20);
       final JTextField portText =
           new JTextField(proxyPortClientSetting.getValue().map(Object::toString).orElse(""), 6);
@@ -81,7 +84,7 @@ final class SelectionComponentFactory {
                       .add(
                           new JPanelBuilder()
                               .boxLayoutHorizontal()
-                              .addLeftJustified(new JLabel("Proxy Host:"))
+                              .addLeftJustified(new JLabel(Texts.t("Proxy Host:")))
                               .addLeftJustified(hostText)
                               .build())
                       .build())
@@ -92,7 +95,7 @@ final class SelectionComponentFactory {
                       .add(
                           new JPanelBuilder()
                               .boxLayoutHorizontal()
-                              .addLeftJustified(new JLabel("Proxy Port:"))
+                              .addLeftJustified(new JLabel(Texts.t("Proxy Port:")))
                               .addLeftJustified(portText)
                               .build())
                       .build())
@@ -138,7 +141,7 @@ final class SelectionComponentFactory {
           if (optionalHost.isEmpty()) {
             context.reportError(
                 proxyHostClientSetting,
-                "must be a network name or an IP address",
+                Texts.t("must be a network name or an IP address"),
                 Strings.emptyToNull(encodedHost));
           }
 
@@ -147,7 +150,7 @@ final class SelectionComponentFactory {
           if (optionalPort.isEmpty()) {
             context.reportError(
                 proxyPortClientSetting,
-                "must be a positive integer, usually 4 to 5 digits",
+                Texts.t("must be a positive integer, usually 4 to 5 digits"),
                 Strings.emptyToNull(encodedPort));
           }
 
@@ -261,8 +264,8 @@ final class SelectionComponentFactory {
       final ClientSetting<Boolean> clientSetting) {
     return new SelectionComponent<>() {
       final boolean initialSelection = clientSetting.getValueOrThrow();
-      final JRadioButton yesButton = new JRadioButton("True");
-      final JRadioButton noButton = new JRadioButton("False");
+      final JRadioButton yesButton = new JRadioButton(Texts.t("True"));
+      final JRadioButton noButton = new JRadioButton(Texts.t("False"));
       final JPanel buttonPanel =
           new JPanelBuilder().boxLayoutHorizontal().add(yesButton).add(noButton).build();
 
@@ -303,7 +306,7 @@ final class SelectionComponentFactory {
           new JTextField(SelectionComponentUiUtils.toString(clientSetting.getValue()), 20);
       final JButton button =
           new JButtonBuilder()
-              .title("Select")
+              .title(Texts.t("Select"))
               .actionListener(
                   () -> {
                     final String currentValue = field.getText();
@@ -426,7 +429,7 @@ final class SelectionComponentFactory {
   static SelectionComponent<JComponent> diceRollerOverrideSelection() {
     final JTextField uriField = new JTextFieldBuilder().build();
 
-    final JRadioButton production = new JRadioButton("Production (default)");
+    final JRadioButton production = new JRadioButton(Texts.t("Production (default)"));
     final ActionListener disableCustomField =
         e -> {
           uriField.setText("");
@@ -434,7 +437,7 @@ final class SelectionComponentFactory {
         };
     production.addActionListener(disableCustomField);
 
-    final JRadioButton custom = new JRadioButton("Custom");
+    final JRadioButton custom = new JRadioButton(Texts.t("Custom"));
     custom.addActionListener(e -> uriField.setEnabled(true));
 
     // set radio button selections
@@ -470,7 +473,7 @@ final class SelectionComponentFactory {
           try {
             final URI uri = new URI(uriField.getText().trim());
             if (!uri.isAbsolute() || uriField.getText().isBlank()) {
-              showInvalidUriError("Not a valid URI defined", uriField.getText());
+              showInvalidUriError(Texts.t("Not a valid URI defined"), uriField.getText());
             } else {
               context.setValue(ClientSetting.diceRollerUri, uri);
             }
@@ -484,7 +487,9 @@ final class SelectionComponentFactory {
 
       private void showInvalidUriError(final String errorMessage, final String fieldValue) {
         SwingComponents.showError(
-            null, "Invalid URI", "Invalid URI, " + errorMessage + ": " + fieldValue);
+            null,
+            Texts.t("Invalid URI"),
+            Texts.t("Invalid URI, {0}: {1}", errorMessage, fieldValue));
       }
 
       @Override
@@ -529,7 +534,7 @@ final class SelectionComponentFactory {
               new SpinnerNumberModel((int) portSetting.getValue().orElse(465), 0, 65_535, 1));
 
       private final JCheckBox tlsCheckBox =
-          new JCheckBox("SSL/TLS", tlsSetting.getValue().orElse(true));
+          new JCheckBox(Texts.t("SSL/TLS"), tlsSetting.getValue().orElse(true));
 
       private final JTextField usernameField =
           new JTextField(credentialToString(usernameSetting::getValue), 20);
@@ -540,9 +545,9 @@ final class SelectionComponentFactory {
       private final JPanel panel =
           new JPanelBuilder()
               .boxLayoutVertical()
-              .addLeftJustified(new JLabel("Email Server"))
+              .addLeftJustified(new JLabel(Texts.t("Email Server")))
               .addLeftJustified(serverField)
-              .addLeftJustified(new JLabel("Port"))
+              .addLeftJustified(new JLabel(Texts.t("Port")))
               .addLeftJustified(
                   new JPanelBuilder()
                       .boxLayoutHorizontal()
@@ -552,7 +557,7 @@ final class SelectionComponentFactory {
               .addVerticalStrut(5)
               .addLeftJustified(
                   new JButtonBuilder()
-                      .title("Presets...")
+                      .title(Texts.t("Presets..."))
                       .actionListener(
                           () -> {
                             final List<String> selections =
@@ -564,7 +569,7 @@ final class SelectionComponentFactory {
                             if (JOptionPane.showConfirmDialog(
                                     this.panel.getParent(),
                                     new JPanelBuilder().add(comboBox).build(),
-                                    "Select a Preset",
+                                    Texts.t("Select a Preset"),
                                     JOptionPane.OK_CANCEL_OPTION)
                                 == JOptionPane.OK_OPTION) {
 
@@ -586,9 +591,9 @@ final class SelectionComponentFactory {
                             }
                           })
                       .build())
-              .addLeftJustified(new JLabel("Username"))
+              .addLeftJustified(new JLabel(Texts.t("Username")))
               .addLeftJustified(usernameField)
-              .addLeftJustified(new JLabel("Password"))
+              .addLeftJustified(new JLabel(Texts.t("Password")))
               .addLeftJustified(passwordField)
               .build();
 
@@ -659,11 +664,11 @@ final class SelectionComponentFactory {
       private final JPanel mainPanel =
           new JPanelBuilder()
               .boxLayoutVertical()
-              .addLeftJustified(new JLabel("Username:"))
+              .addLeftJustified(new JLabel(Texts.t("Username:")))
               .addLeftJustified(usernameField)
-              .addLeftJustified(new JLabel("Password:"))
+              .addLeftJustified(new JLabel(Texts.t("Password:")))
               .addLeftJustified(passwordField)
-              .addLeftJustified(new JLabel("2FA OTP Code (required for 2FA)"))
+              .addLeftJustified(new JLabel(Texts.t("2FA OTP Code (required for 2FA)")))
               .addLeftJustified(otpField)
               .build();
 
@@ -681,7 +686,7 @@ final class SelectionComponentFactory {
           return;
         }
         BackgroundTaskRunner.runInBackground(
-            "Fetching Login Token...",
+            Texts.t("Fetching Login Token..."),
             () -> {
               final NodeBbTokenGenerator tokenGenerator = new NodeBbTokenGenerator(forumUrl);
               final Optional<Integer> oldUserId = uidSetting.getValue();

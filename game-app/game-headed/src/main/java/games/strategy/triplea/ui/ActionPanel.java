@@ -15,6 +15,7 @@ import javax.swing.SwingUtilities;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JLabelBuilder;
 import org.triplea.swing.SwingComponents;
@@ -129,9 +130,9 @@ public abstract class ActionPanel extends JPanel {
 
   protected JButton createDoneButton() {
     return new JButtonBuilder()
-        .title("Done")
+        .title(Texts.t("Done"))
         .actionListener(this::performDone)
-        .toolTip(ActionButtonsPanel.DONE_BUTTON_TOOLTIP)
+        .toolTip(Texts.t(ActionButtonsPanel.DONE_BUTTON_TOOLTIP))
         .build();
   }
 

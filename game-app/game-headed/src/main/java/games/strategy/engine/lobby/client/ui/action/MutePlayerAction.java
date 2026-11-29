@@ -8,6 +8,7 @@ import javax.swing.JFrame;
 import lombok.Builder;
 import org.triplea.domain.data.PlayerChatId;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 
@@ -23,7 +24,7 @@ public class MutePlayerAction {
   @Nonnull private final String playerName;
 
   public Action toSwingAction() {
-    return SwingAction.of("Mute Player", this::runMuteAction);
+    return SwingAction.of(Texts.t("Mute Player"), this::runMuteAction);
   }
 
   private void runMuteAction() {
@@ -39,8 +40,8 @@ public class MutePlayerAction {
 
   private void confirmMuteAndApply(final ActionDuration actionDuration) {
     SwingComponents.promptUser(
-        "Confirm Mute",
-        "Are you sure you want to mute " + playerName + " for " + actionDuration,
+        Texts.t("Confirm Mute"),
+        Texts.t("Are you sure you want to mute {0} for {1}", playerName, actionDuration),
         () -> playerToLobbyConnection.mutePlayer(playerChatId, actionDuration.toMinutes()));
   }
 }

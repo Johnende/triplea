@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.StringUtils;
 import org.triplea.java.ThreadRunner;
 import org.triplea.swing.ProgressWindow;
@@ -22,12 +23,14 @@ public class SendTestEmailAction {
 
   private void sendWithProgressWindow(final String to) {
     final ProgressWindow progressWindow =
-        new ProgressWindow(JOptionPane.getFrameForComponent(null), "Sending test email...");
+        new ProgressWindow(
+            JOptionPane.getFrameForComponent(null), Texts.t("Sending test email..."));
     progressWindow.setVisible(true);
     ThreadRunner.runInNewThread(
         () -> {
           // initialize variables to error state, override if successful
-          String message = "An unknown occurred, report this as a bug on the TripleA dev forum";
+          String message =
+              Texts.t("An unknown error occurred, report this as a bug on the TripleA dev forum");
           int messageType = JOptionPane.ERROR_MESSAGE;
           try {
             final Path dummy =
@@ -40,13 +43,13 @@ public class SendTestEmailAction {
 
             IEmailSender.newInstance("", to).sendEmail("TripleA Test", html, dummy, "dummy.txt");
             // email was sent, or an exception would have been thrown
-            message = "Email sent, it should arrive shortly, otherwise check your spam folder";
+            message =
+                Texts.t("Email sent, it should arrive shortly, otherwise check your spam folder");
             messageType = JOptionPane.INFORMATION_MESSAGE;
           } catch (final IOException ioe) {
-            message =
-                "Unable to send email, check SMTP server credentials: "
-                    + StringUtils.truncate(ioe.getMessage(), 200);
-            log.error(message, ioe);
+            final String details = StringUtils.truncate(ioe.getMessage(), 200);
+            log.error("Unable to send email, check SMTP server credentials: " + details, ioe);
+            message = Texts.t("Unable to send email, check SMTP server credentials: {0}", details);
           } finally {
             // now that we have a result, marshall it back unto the swing thread
             final String finalMessage = message;
@@ -54,7 +57,7 @@ public class SendTestEmailAction {
             SwingUtilities.invokeLater(
                 () ->
                     JOptionPane.showMessageDialog(
-                        null, finalMessage, "Email Test", finalMessageType));
+                        null, finalMessage, Texts.t("Email Test"), finalMessageType));
             progressWindow.setVisible(false);
           }
         });

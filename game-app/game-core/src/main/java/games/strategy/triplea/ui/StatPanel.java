@@ -37,6 +37,7 @@ import javax.swing.table.TableColumn;
 import org.jetbrains.annotations.Nls;
 import org.jetbrains.annotations.NonNls;
 import org.jetbrains.annotations.Nullable;
+import org.triplea.i18n.Texts;
 
 class StatPanel extends JPanel implements GameDataChangeListener {
   @Serial private static final long serialVersionUID = 4340684166664492498L;
@@ -87,6 +88,17 @@ class StatPanel extends JPanel implements GameDataChangeListener {
     // JTableHeader.
     leftColumn.setHeaderRenderer(new JTableHeader().getDefaultRenderer());
     return statsTable;
+  }
+
+  private static String statHeader(final String statName) {
+    return switch (statName) {
+      case "Production" -> Texts.t("Production");
+      case "Units" -> Texts.t("Units");
+      case "VC" -> Texts.t("VC");
+      case "VPs" -> Texts.t("VPs");
+      case "Techs" -> Texts.t("Techs");
+      default -> statName;
+    };
   }
 
   @Override
@@ -189,9 +201,9 @@ class StatPanel extends JPanel implements GameDataChangeListener {
     @Override
     public @Nls String getColumnName(final int col) {
       if (col == 0) {
-        return "Player";
+        return Texts.t("Player");
       }
-      return stats[col - 1].getName();
+      return statHeader(stats[col - 1].getName());
     }
 
     @Override

@@ -35,6 +35,7 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.sound.SoundOptions;
 import org.triplea.swing.IntTextField;
 import org.triplea.swing.JMenuBuilder;
@@ -74,11 +75,12 @@ final class GameMenu {
 
   static JMenu get(final TripleAFrame frame) {
     final GameData gameData = frame.getGame().getData();
-    return new JMenuBuilder("Game", TripleAMenuBar.Mnemonic.GAME.getMnemonicCode())
+    return new JMenuBuilder(Texts.t("Game"), TripleAMenuBar.Mnemonic.GAME.getMnemonicCode())
         .addMenuItem(addEditMode(frame))
         .addSeparator()
         .addMenuItem(
-            new JMenuItemBuilder("Engine Settings", Mnemonic.ENGINE_SETTINGS.getMnemonicCode())
+            new JMenuItemBuilder(
+                    Texts.t("Engine Settings"), Mnemonic.ENGINE_SETTINGS.getMnemonicCode())
                 .actionListener(() -> ClientSetting.showSettingsWindow(frame)))
         .addMenuItem(SoundOptions.buildGlobalSoundSwitchMenuItem())
         .addMenuItem(SoundOptions.buildSoundOptionsMenuItem())
@@ -95,21 +97,23 @@ final class GameMenu {
         .addMenuItemIf(
             !gameData.getProperties().getEditableProperties().isEmpty(),
             () ->
-                new JMenuItemBuilder("Game Options", Mnemonic.GAME_OPTIONS.getMnemonicCode())
+                new JMenuItemBuilder(
+                        Texts.t("Game Options"), Mnemonic.GAME_OPTIONS.getMnemonicCode())
                     .actionListener(
                         () -> {
                           final PropertiesUi ui =
                               new PropertiesUi(
                                   gameData.getProperties().getEditableProperties(), false);
                           JOptionPane.showMessageDialog(
-                              frame, ui, "Game Options", JOptionPane.PLAIN_MESSAGE);
+                              frame, ui, Texts.t("Game Options"), JOptionPane.PLAIN_MESSAGE);
                         })
                     .build())
         .addMenuItemIf(
             frame.getGame() instanceof ClientGame,
             () ->
                 new JMenuItemBuilder(
-                        "Show Verified Dice", Mnemonic.SHOW_VERIFIED_DICE.getMnemonicCode())
+                        Texts.t("Show Verified Dice"),
+                        Mnemonic.SHOW_VERIFIED_DICE.getMnemonicCode())
                     .actionListener(
                         () -> new VerifiedRandomNumbersDialog(frame.getRootPane()).setVisible(true))
                     .build())
@@ -120,7 +124,7 @@ final class GameMenu {
         .addMenuItemIf(ClientSetting.showBetaFeatures.getValueOrThrow(), () -> addStatistics(frame))
         .addMenuItem(
             addMenuItemWithHotkey(
-                "Battle Calculator",
+                Texts.t("Battle Calculator"),
                 () -> BattleCalculatorDialog.show(frame, null, frame.getGame().getData()),
                 Mnemonic.BATTLE_CALCULATOR.getMnemonicCode()))
         .build();
@@ -141,7 +145,7 @@ final class GameMenu {
   private static JCheckBoxMenuItem addEditMode(final TripleAFrame frame) {
     KeyCode mnemonicAndAccelerator = Mnemonic.ENABLE_EDIT_MODE.getMnemonicCode();
     final JCheckBoxMenuItem editMode =
-        new JMenuItemCheckBoxBuilder("Enable Edit Mode", mnemonicAndAccelerator)
+        new JMenuItemCheckBoxBuilder(Texts.t("Enable Edit Mode"), mnemonicAndAccelerator)
             // dummy action as menu checkbox button model is linked to the frame
             .actionListener(selected -> {})
             .accelerator(mnemonicAndAccelerator)
@@ -156,7 +160,7 @@ final class GameMenu {
    */
   private static JMenuItem getShowPoliticsPanel(final TripleAFrame frame) {
     return new JMenuItemBuilder(
-            "Show Politics Panel", Mnemonic.SHOW_POLITICS_PANEL.getMnemonicCode())
+            Texts.t("Show Politics Panel"), Mnemonic.SHOW_POLITICS_PANEL.getMnemonicCode())
         // On Mac, Cmd-W is the standard "close window" shortcut, which we use for "Leave Game".
         .accelerator(SystemProperties.isMac() ? KeyCode.O : KeyCode.W)
         .actionListener(
@@ -179,7 +183,7 @@ final class GameMenu {
                       Math.min(scroll.getPreferredSize().height, availHeight)));
 
               JOptionPane.showMessageDialog(
-                  frame, scroll, "Politics Panel", JOptionPane.PLAIN_MESSAGE);
+                  frame, scroll, Texts.t("Politics Panel"), JOptionPane.PLAIN_MESSAGE);
             })
         .build();
   }
@@ -187,23 +191,26 @@ final class GameMenu {
   private static JMenu getNotificationSettings(final TripleAFrame frame) {
     final UiContext uiContext = frame.getUiContext();
     final JCheckBoxMenuItem showEndOfTurnReport =
-        new JMenuItemCheckBoxBuilder("Show End of Turn Report", KeyCode.R)
+        new JMenuItemCheckBoxBuilder(Texts.t("Show End of Turn Report"), KeyCode.R)
             .actionListener(uiContext::setShowEndOfTurnReport)
             .build();
     final JCheckBoxMenuItem showTriggeredNotifications =
-        new JMenuItemCheckBoxBuilder("Show Triggered Notifications", KeyCode.T)
+        new JMenuItemCheckBoxBuilder(Texts.t("Show Triggered Notifications"), KeyCode.T)
             .actionListener(uiContext::setShowTriggeredNotifications)
             .build();
     final JCheckBoxMenuItem showTriggerChanceSuccessful =
-        new JMenuItemCheckBoxBuilder("Show Trigger/Condition Chance Roll Successful", KeyCode.S)
+        new JMenuItemCheckBoxBuilder(
+                Texts.t("Show Trigger/Condition Chance Roll Successful"), KeyCode.S)
             .actionListener(uiContext::setShowTriggerChanceSuccessful)
             .build();
     final JCheckBoxMenuItem showTriggerChanceFailure =
-        new JMenuItemCheckBoxBuilder("Show Trigger/Condition Chance Roll Failure", KeyCode.F)
+        new JMenuItemCheckBoxBuilder(
+                Texts.t("Show Trigger/Condition Chance Roll Failure"), KeyCode.F)
             .actionListener(uiContext::setShowTriggerChanceFailure)
             .build();
     final JMenu notificationMenu =
-        new JMenuBuilder("User Notifications", Mnemonic.USER_NOTIFICATIONS.getMnemonicCode())
+        new JMenuBuilder(
+                Texts.t("User Notifications"), Mnemonic.USER_NOTIFICATIONS.getMnemonicCode())
             .addMenuItem(showEndOfTurnReport)
             .addMenuItem(showTriggeredNotifications)
             .addMenuItem(showTriggerChanceSuccessful)
@@ -229,7 +236,8 @@ final class GameMenu {
   }
 
   private static JMenuItem addShowDiceStats(final TripleAFrame frame) {
-    return new JMenuItemBuilder("Show Dice Stats", Mnemonic.SHOW_DICE_STATS.getMnemonicCode())
+    return new JMenuItemBuilder(
+            Texts.t("Show Dice Stats"), Mnemonic.SHOW_DICE_STATS.getMnemonicCode())
         .actionListener(
             () -> {
               IGame game = frame.getGame();
@@ -241,14 +249,14 @@ final class GameMenu {
               JOptionPane.showMessageDialog(
                   frame,
                   new JScrollPane(stats.getAllStats()),
-                  "Random Stats",
+                  Texts.t("Random Stats"),
                   JOptionPane.INFORMATION_MESSAGE);
             })
         .build();
   }
 
   private static JMenuItem addRollDice(final TripleAFrame frame) {
-    return new JMenuItemBuilder("Roll Dice", Mnemonic.ROLL_DICE.getMnemonicCode())
+    return new JMenuItemBuilder(Texts.t("Roll Dice"), Mnemonic.ROLL_DICE.getMnemonicCode())
         .actionListener(
             () -> {
               IGame game = frame.getGame();
@@ -262,14 +270,14 @@ final class GameMenu {
               final JPanel panel = new JPanel();
               panel.setLayout(new GridBagLayout());
               panel.add(
-                  new JLabel("Number of Dice to Roll: "),
+                  new JLabel(Texts.t("Number of Dice to Roll: ")),
                   new GridBagConstraintsBuilder(0, 0)
                       .anchor(GridBagConstraintsAnchor.WEST)
                       .fill(GridBagConstraintsFill.BOTH)
                       .insets(0, 0, 0, 20)
                       .build());
               panel.add(
-                  new JLabel("Sides on the Dice: "),
+                  new JLabel(Texts.t("Sides on the Dice: ")),
                   new GridBagConstraintsBuilder(2, 0)
                       .anchor(GridBagConstraintsAnchor.WEST)
                       .fill(GridBagConstraintsFill.BOTH)
@@ -292,12 +300,12 @@ final class GameMenu {
               JOptionPane.showOptionDialog(
                   frame,
                   panel,
-                  "Roll Dice",
+                  Texts.t("Roll Dice"),
                   JOptionPane.YES_NO_OPTION,
                   JOptionPane.INFORMATION_MESSAGE,
                   null,
-                  new String[] {"OK"},
-                  "OK");
+                  new String[] {Texts.t("OK")},
+                  Texts.t("OK"));
               try {
                 final int numberOfDice = Integer.parseInt(numberOfText.getText());
                 if (numberOfDice > 0) {
@@ -308,7 +316,7 @@ final class GameMenu {
                   final JPanel panelDice = new JPanel();
                   final BoxLayout layout = new BoxLayout(panelDice, BoxLayout.Y_AXIS);
                   panelDice.setLayout(layout);
-                  final JLabel label = new JLabel("Rolls (no effect on game): ");
+                  final JLabel label = new JLabel(Texts.t("Rolls (no effect on game): "));
                   panelDice.add(label);
                   final StringBuilder diceString = new StringBuilder();
                   for (int i = 0; i < dice.length; i++) {
@@ -318,7 +326,7 @@ final class GameMenu {
                   diceList.setEditable(false);
                   panelDice.add(diceList);
                   JOptionPane.showMessageDialog(
-                      frame, panelDice, "Dice Rolled", JOptionPane.INFORMATION_MESSAGE);
+                      frame, panelDice, Texts.t("Dice Rolled"), JOptionPane.INFORMATION_MESSAGE);
                 }
               } catch (final NumberFormatException ex) {
                 // ignore malformed input
@@ -328,14 +336,15 @@ final class GameMenu {
   }
 
   private JMenuItem addStatistics(final TripleAFrame frame) {
-    return new JMenuItemBuilder("Game Statistics", Mnemonic.GAME_STATISTICS.getMnemonicCode())
+    return new JMenuItemBuilder(
+            Texts.t("Game Statistics"), Mnemonic.GAME_STATISTICS.getMnemonicCode())
         .actionListener(
             () ->
                 JOptionPane.showMessageDialog(
                     frame,
                     new StatisticsDialog(
                         frame.getGame().getData(), frame.getUiContext().getMapData()),
-                    "Game Statistics",
+                    Texts.t("Game Statistics"),
                     JOptionPane.INFORMATION_MESSAGE))
         .build();
   }

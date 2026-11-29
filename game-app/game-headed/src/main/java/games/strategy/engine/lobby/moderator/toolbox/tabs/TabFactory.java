@@ -16,6 +16,7 @@ import lombok.Builder;
 import org.triplea.http.client.lobby.moderator.toolbox.ModeratorToolboxClient;
 import org.triplea.http.client.maps.admin.MapTagAdminClient;
 import org.triplea.http.client.maps.listing.MapsClient;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTabbedPaneBuilder;
 
 /** Factory class to construct the 'tabs' that go in the moderator toolbox tabbed window. */
@@ -28,13 +29,13 @@ public final class TabFactory {
 
   public JTabbedPane buildTabs() {
     return JTabbedPaneBuilder.builder()
-        .addTab("Access Log", buildAccessLogTab())
-        .addTab("Bad Words", buildBadWordsTab())
-        .addTab("Banned Names", buildBannedUsernamesTab())
-        .addTab("Banned Users", buildBannedUsersTab())
-        .addTab("Event Log", buildEventLogTab())
-        .addTab("Moderators", buildModeratorsTab())
-        .addTab("Maps", buildMapsTab())
+        .addTab(Texts.t("Access Log"), buildAccessLogTab())
+        .addTab(Texts.t("Bad Words"), buildBadWordsTab())
+        .addTab(Texts.t("Banned Names"), buildBannedUsernamesTab())
+        .addTab(Texts.t("Banned Users"), buildBannedUsersTab())
+        .addTab(Texts.t("Event Log"), buildEventLogTab())
+        .addTab(Texts.t("Moderators"), buildModeratorsTab())
+        .addTab(Texts.t("Maps"), buildMapsTab())
         .build();
   }
 

@@ -1,1 +1,207 @@
 en;de
+Press ctrl+enter or click this button to end the current turn phase;Drücke Strg+Eingabe oder klicke hier, um die aktuelle Zugphase zu beenden
+Airborne Combat Move;Luftlande-Kampfbewegung
+Non Combat Move;Nicht-Kampfbewegung
+Combat Move;Kampfbewegung
+Undo All;Alles rückgängig
+Could not undo move;Zug konnte nicht rückgängig gemacht werden
+Could not undo any moves, check that the unit has moved and that you can undo the move normally;Es konnte keine Bewegung rückgängig gemacht werden. Prüfe, ob sich die Einheit bewegt hat und ob du die Bewegung normal rückgängig machen kannst.
+Undo;Rückgängig
+Show;Zeigen
+Moves:;Bewegungen:
+Placements:;Platzierungen:
+Are you sure you don't want to post?;Willst du wirklich nichts posten?
+Bypass post;Posten überspringen
+Turn Summary;Zugzusammenfassung
+Move Summary;Bewegungszusammenfassung
+Are you sure you do not want to move?;Willst du dich wirklich nicht bewegen?
+End Move;Bewegung beenden
+Buy...;Kaufen...
+Change...;Ändern...
+Buy;Kaufen
+{0} unit to be produced:;{0} Einheit wird produziert:
+{0} units to be produced:;{0} Einheiten werden produziert:
+Unplaced from previous rounds;Nicht platziert aus früheren Runden
+{0} production;{0} Produktion
+{0} production for bid;{0} Produktion für Gebot
+Are you sure you don't want to buy anything?;Willst du wirklich nichts kaufen?
+End Purchase;Kauf beenden
+You have purchased {0} units, and can only place {1} of them. Continue with purchase?;Du hast {0} Einheiten gekauft, kannst aber nur {1} davon platzieren. Mit dem Kauf fortfahren?
+Repair...;Reparieren...
+{0} unit to be repaired:;{0} Einheit wird repariert:
+{0} units to be repaired:;{0} Einheiten werden repariert:
+{0} repair;{0} Reparatur
+{0} repair for bid;{0} Reparatur für Gebot
+Are you sure you don't want to repair anything?;Willst du wirklich nichts reparieren?
+Cannot produce units;Einheiten können nicht produziert werden
+Place units in {0};Einheiten platzieren in {0}
+{0} place for bid;{0} Platzierung für Gebot
+{0} place;{0} Platzierung
+You have not placed all your units yet.  Are you sure you want to end your turn?;Du hast noch nicht alle Einheiten platziert. Willst du deinen Zug wirklich beenden?
+Confirm End Turn;Zugende bestätigen
+Units left to place:;Noch zu platzierende Einheiten:
+place;platzieren
+{0} battle;{0} Schlacht
+{0} in {1}...;{0} in {1}...
+Battle;Schlacht
+Air Battle;Luftschlacht
+Air Raid;Luftangriff
+Bombing Raid;Bombenangriff
+Center;Zentrieren
+Which territory should {0} bombard?;Welches Gebiet soll {0} beschießen?
+Bombardment Territory Selection;Gebiet für Beschuss wählen
+None;Keine
+Attack submarines in {0}?;U-Boote in {0} angreifen?
+Attack transports in {0}?;Transporter in {0} angreifen?
+Attack units in {0}?;Einheiten in {0} angreifen?
+Attack;Angreifen
+Conduct naval bombard in {0}?;Seebeschuss in {0} durchführen?
+Bombard;Beschuss
+{0} select casualties;{0}: Verluste auswählen
+Roll Tech...;Technologie erforschen...
+No more available tech advances;Keine weiteren Technologien verfügbar
+Select the tech you want to roll for;Wähle die Technologie, für die du würfeln willst
+Select advance;Technologie wählen
+Roll Tech;Technologie erforschen
+Buy Tech Tokens...;Tech-Marken kaufen...
+Select which tech chart you want to roll for;Wähle die Technologietabelle, für die du würfeln willst
+Select chart;Tabelle wählen
+Purchase Tech Tokens;Tech-Marken kaufen
+{0} Tech Roll;{0} Technologie-Wurf
+Select the number of tech rolls:;Anzahl der Technologie-Würfe wählen:
+Left to spend: {0};Übrig: {0}
+Select the number of tech tokens to purchase:;Anzahl der Tech-Marken zum Kaufen wählen:
+x{0} cost per token;x{0} Kosten pro Marke
+Nations Paying How Much:;Welche Nation zahlt wie viel:
+PUs;PUs
+Left to Spend: {0};Übrig: {0}
+Total Cost: {0};Gesamtkosten: {0}
+Current token count: {0};Aktuelle Markenanzahl: {0}
+Do Politics...;Politik betreiben...
+Political Actions;Politische Aktionen
+{0} Politics;{0} Politik
+Are you sure you don't want to do anything?;Willst du wirklich nichts tun?
+End Politics;Politik beenden
+Take Action...;Aktion ausführen...
+Actions and Operations;Aktionen und Operationen
+{0} Actions and Operations;{0} Aktionen und Operationen
+End Actions;Aktionen beenden
+Select Units;Einheiten wählen
+Select Territory;Gebiet wählen
+You must pick an unowned land territory (will have a white highlight);Du musst ein herrenloses Landgebiet wählen (es wird weiß hervorgehoben)
+Must Pick An Unowned Land Territory;Herrenloses Landgebiet wählen
+{0} Pick Territory and Units;{0} Gebiet und Einheiten wählen
+Must Pick An Unowned Territory;Herrenloses Gebiet wählen
+Invalid Units?!?;Ungültige Einheiten?!?
+Too Many Units?!?;Zu viele Einheiten?!?
+Must Choose Units For This Territory;Einheiten für dieses Gebiet wählen
+Waiting for other players...;Warte auf andere Spieler...
+{0} attacks {1} in {2};{0} greift {1} in {2} an
+{0} : (Press Space to Close);{0} : (Leertaste zum Schließen)
+{0} win;{0} gewinnt
+Press space to continue;Leertaste zum Fortfahren
+Stalemate;Patt
+Air Battle over;Luftschlacht beendet
+Bombing raid does no damage;Der Bombenangriff richtet keinen Schaden an
+Retreat?;Rückzug?
+Submerge Subs?;U-Boote abtauchen?
+Submerge;Abtauchen
+Don't Submerge;Nicht abtauchen
+Ask Me Later;Später fragen
+Retreat to {0};Rückzug nach {0}
+Retreat;Rückzug
+Remain;Bleiben
+{0} select {1} casualties;{0}: {1} Verluste auswählen
+{0} select {1} casualty;{0}: {1} Verlust auswählen
+Casualties;Verluste
+Killed;Gefallen
+Damaged;Beschädigt
+Air attack non subs;Luftangriff auf Nicht-U-Boote
+Air defend non subs;Luftverteidigung gegen Nicht-U-Boote
+air vs non subs;Luft gegen Nicht-U-Boote
+first strike units;Erstschlag-Einheiten
+Land Paratroopers;Fallschirmjäger landen
+naval bombardment;Seebeschuss
+Naval bombardment;Seebeschuss
+Remove bombardment casualties;Beschuss-Verluste entfernen
+Remove casualties;Verluste entfernen
+Remove sneak attack casualties;Überraschungsangriff-Verluste entfernen
+Remove unescorted transports;Unbegleitete Transporter entfernen
+Select naval bombardment casualties;Seebeschuss-Verluste auswählen
+Submerge subs against only air units;U-Boote vor reinen Lufteinheiten abtauchen
+Suicide and Munition units Attack;Selbstmord- und Munitionseinheiten greifen an
+Suicide and Munition units Defend;Selbstmord- und Munitionseinheiten verteidigen
+units;Einheiten
+Attackers Fire;Angreifer feuern
+Attackers Withdraw?;Angreifer ziehen sich zurück?
+Defenders Fire;Verteidiger feuern
+Defenders Withdraw?;Verteidiger ziehen sich zurück?
+Defender Launches Interceptors;Verteidiger startet Abfangjäger
+Strategic bombing raid;Strategischer Bombenangriff
+{0} first strike units fire;{0} Erstschlag-Einheiten feuern
+{0} select first strike casualties;{0}: Erstschlag-Verluste auswählen
+{0} select suicide casualties;{0}: Selbstmord-Verluste auswählen
+{0} withdraw subs?;{0}: U-Boote zurückziehen?
+{0} submerge subs?;{0}: U-Boote abtauchen?
+{0} withdraw?;{0}: Rückzug?
+{0} fire;{0} feuert
+Wrong number of casualties selected;Falsche Anzahl Verluste gewählt
+Dice remaining: {0};Verbleibende Würfel: {0}
+Dice remaining:   ;Verbleibende Würfel:   
+Cost: {0};Kosten: {0}
+<html><b><font style='font-size:120%'>Total hits: {0};<html><b><font style='font-size:120%'>Treffer gesamt: {0}
+1 die;1 Würfel
+1 hit;1 Treffer
+{0} hits;{0} Treffer
+<html><b>Rolled {0} at {1} ({2}):;<html><b>{0} gewürfelt bei {1} ({2}):
+Max;Max
+Left to select: {0};Noch zu wählen: {0}
+All;Alle
+mvt {0};Bew {0}
+cst {0};Kst {0}
+No Actions;Keine Aktionen
+Produce (bid);Produzieren (Gebot)
+Produce;Produzieren
+Click this button or press 'ctrl+enter' to confirm purchase and close this window;Klicke hier oder drücke Strg+Eingabe, um den Kauf zu bestätigen und das Fenster zu schließen
+Attack | Defense | Movement;Angriff | Verteidigung | Bewegung
+%d total units purchased. Remaining resources: ;%d Einheiten gekauft. Verbleibende Ressourcen: 
+{0}: {1}/{2} owned;{0}: {1}/{2} vorhanden
+Owned: {0}/{1};Vorhanden: {0}/{1}
+resource;Ressource
+<html>for {0}<br> units</html>;<html>für {0}<br> Einheiten</html>
+Land;Land
+Air;Luft
+Sea;See
+Construction;Gebäude
+Upgrades/Consumes;Aufwertungen/Verbrauch
+Resources;Ressourcen
+Repair;Reparieren
+Repair Units;Einheiten reparieren
+<html>You have {0} left.<br>Out of {1}</html>;<html>Du hast noch {0}.<br>Von {1}</html>
+Damage left to repair: {0};Verbleibender Schaden: {0}
+Choose Per Unit;Pro Einheit wählen
+Placements;Platzierungen
+Retreat to...;Rückzug nach...
+You got {0} hit.;Du hast {0} Treffer erzielt.
+You got {0} hits.;Du hast {0} Treffer erzielt.
+Technologies discovered:;Entdeckte Technologien:
+Select air transports to load;Luft-Transporter zum Beladen wählen
+What transports do you want to load;Welche Transporter willst du beladen?
+Load air transports;Luft-Transporter beladen
+What units do you want to load;Welche Einheiten willst du laden?
+Select transports to load;Transporter zum Beladen wählen
+Warning: Units may scramble from nearby territories to defend:;Achtung: Einheiten aus Nachbargebieten können per Alarmstart zur Verteidigung aufsteigen:
+Confirm move?;Bewegung bestätigen?
+Don't show this warning again;Diese Warnung nicht mehr anzeigen
+Scramble Warning;Alarmstart-Warnung
+Select transports to unload;Transporter zum Entladen wählen
+Select units to move from {0};Einheiten zum Bewegen aus {0} wählen
+Not all units can move there;Nicht alle Einheiten können sich dorthin bewegen
+Perform Move or Other Actions;Bewegung oder andere Aktionen ausführen
+Add Units;Einheiten hinzufügen
+Remove Selected Units;Gewählte Einheiten entfernen
+Change Territory Owner;Gebietsbesitzer ändern
+Add Technology;Technologie hinzufügen
+Remove Technology;Technologie entfernen
+Change Political Relationships;Politische Beziehungen ändern
+Edit Mode Actions;Bearbeitungsmodus-Aktionen

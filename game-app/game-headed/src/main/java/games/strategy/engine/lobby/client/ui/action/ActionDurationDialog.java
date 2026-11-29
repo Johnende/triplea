@@ -11,6 +11,7 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JLabelBuilder;
 import org.triplea.swing.jpanel.JPanelBuilder;
@@ -45,7 +46,7 @@ public final class ActionDurationDialog {
    * run. Not that the Date passed to the consumer can be null if the user chose forever.
    */
   public Optional<ActionDuration> prompt() {
-    final JDialog dialog = new JDialog(parent, TITLE, true);
+    final JDialog dialog = new JDialog(parent, Texts.t(TITLE), true);
 
     final AtomicReference<Result> result = new AtomicReference<>(Result.CANCEL);
 
@@ -64,7 +65,7 @@ public final class ActionDurationDialog {
                         .boxLayoutHorizontal()
                         .add(
                             JLabelBuilder.builder()
-                                .text("Select duration to " + actionName.label)
+                                .text(Texts.t("Select duration to {0}", Texts.t(actionName.label)))
                                 .build())
                         .addHorizontalGlue()
                         .build())
@@ -83,7 +84,7 @@ public final class ActionDurationDialog {
                         .addHorizontalGlue()
                         .add(
                             new JButtonBuilder()
-                                .title("OK")
+                                .title(Texts.t("OK"))
                                 .actionListener(
                                     () -> {
                                       result.set(Result.OK);
@@ -93,7 +94,7 @@ public final class ActionDurationDialog {
                         .addHorizontalStrut(5)
                         .add(
                             new JButtonBuilder()
-                                .title("Cancel")
+                                .title(Texts.t("Cancel"))
                                 .actionListener(
                                     () -> {
                                       result.set(Result.CANCEL);

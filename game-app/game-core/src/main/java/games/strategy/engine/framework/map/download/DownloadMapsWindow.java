@@ -52,6 +52,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.io.FileUtils;
 import org.jetbrains.annotations.NonNls;
 import org.triplea.http.client.lobby.maps.listing.MapDownloadItem;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.ScreenShareSize;
@@ -84,7 +85,7 @@ public class DownloadMapsWindow extends JFrame {
   private DownloadMapsWindow(
       final Collection<String> pendingDownloadMapNames,
       DownloadMapsWindowModel downloadMapsWindowModel) {
-    super("Download Maps");
+    super(Texts.t("Download Maps"));
     this.downloadMapsWindowModel = downloadMapsWindowModel;
     getMapStore().addMapStatusListener(this::handleMapStatusChange);
 
@@ -212,7 +213,7 @@ public class DownloadMapsWindow extends JFrame {
   /// @return a descriptive HTML string depending on the selection
   private String newMapUrlAndSizeLabelText(final List<ManagedMap> selectedMapItems) {
     if (selectedMapItems.isEmpty()) {
-      return "<html>None selected</html>";
+      return Texts.t("<html>None selected</html>");
     }
     final @NonNls String doubleSpace = "&nbsp;&nbsp;";
 
@@ -220,7 +221,9 @@ public class DownloadMapsWindow extends JFrame {
         String.join(", ", selectedMapItems.stream().map(ManagedMap::getMapName).toList());
 
     final StringBuilder sb = new StringBuilder();
-    sb.append("<html>").append(String.format("Selected: %s", mapsString)).append(doubleSpace);
+    sb.append("<html>")
+        .append(String.format(Texts.t("Selected: %s"), mapsString))
+        .append(doubleSpace);
 
     if (selectedMapItems.size() == 1) {
       final ManagedMap map = selectedMapItems.getFirst();
@@ -242,11 +245,11 @@ public class DownloadMapsWindow extends JFrame {
                     sb.append(FileUtils.byteCountToDisplaySize(Files.size(mapPath)));
                   } catch (final IOException e) {
                     log.warn("Failed to read file size", e);
-                    sb.append("N/A");
+                    sb.append(Texts.t("N/A"));
                   }
                   sb.append(")")
                       .append("<br>")
-                      .append(String.format("Path: %s", mapPath.toAbsolutePath()));
+                      .append(String.format(Texts.t("Path: %s"), mapPath.toAbsolutePath()));
                 });
       }
     }
@@ -259,11 +262,11 @@ public class DownloadMapsWindow extends JFrame {
   private static String formatIgnoredPendingMapsMessage(final Collection<String> unknownMapNames) {
     final StringBuilder sb = new StringBuilder();
     sb.append("<html>");
-    sb.append("Some maps were not downloaded.<br>");
+    sb.append(Texts.t("Some maps were not downloaded.<br>"));
 
     if (!unknownMapNames.isEmpty()) {
       sb.append("<br>");
-      sb.append("Could not find the following map(s):<br>");
+      sb.append(Texts.t("Could not find the following map(s):<br>"));
       sb.append("<ul>");
       for (final String mapName : unknownMapNames) {
         sb.append("<li>").append(mapName).append("</li>");
@@ -348,7 +351,8 @@ public class DownloadMapsWindow extends JFrame {
   private void updateTabTitleNewMaps() {
     setTabTitle(
         availableMapTab.getContentPanel(),
-        String.format("New Maps (%d)", getMapStore().getCountByStatus(ManagedMapStatus.AVAILABLE)));
+        String.format(
+            Texts.t("New Maps (%d)"), getMapStore().getCountByStatus(ManagedMapStatus.AVAILABLE)));
   }
 
   private void updateTabTitleUpdatesAvailable() {
@@ -358,7 +362,7 @@ public class DownloadMapsWindow extends JFrame {
     setTabTitle(
         outOfDateMapTab.getContentPanel(),
         String.format(
-            "Updates Available (%d)",
+            Texts.t("Updates Available (%d)"),
             getMapStore().getCountByStatus(ManagedMapStatus.UPDATE_AVAILABLE)));
   }
 
@@ -366,7 +370,7 @@ public class DownloadMapsWindow extends JFrame {
     setTabTitle(
         installedMapTab.getContentPanel(),
         String.format(
-            "Installed (%d)",
+            Texts.t("Installed (%d)"),
             getMapStore().getCountByStatus(ManagedMapStatus.INSTALLED)
                 + getMapStore().getCountByStatus(ManagedMapStatus.UPDATE_AVAILABLE)));
   }
@@ -407,7 +411,7 @@ public class DownloadMapsWindow extends JFrame {
     if (countSelectedMapItems == 1) {
       descriptionPanelText = downloadMapsWindowModel.toHtmlString(selectedMapItems.getFirst());
     } else if (countSelectedMapItems > 1) {
-      descriptionPanelText = "(multiple maps selected)";
+      descriptionPanelText = Texts.t("(multiple maps selected)");
     } else {
       descriptionPanelText = "";
     }
@@ -480,9 +484,9 @@ public class DownloadMapsWindow extends JFrame {
         descriptionPane.scrollRectToVisible(new Rectangle(0, 0, 0, 0));
 
         // Create label and search field
-        final JLabel searchLabel = new JLabel("Search:");
+        final JLabel searchLabel = new JLabel(Texts.t("Search:"));
         final JTextField searchField = new JTextField(15);
-        searchField.setToolTipText("Search maps...");
+        searchField.setToolTipText(Texts.t("Search maps..."));
         SwingUtilities.invokeLater(searchField::requestFocus);
 
         // Panel for label + field
@@ -641,7 +645,7 @@ public class DownloadMapsWindow extends JFrame {
     private static DownloadMapsWindowModel getMapDownloadListInBackground()
         throws InterruptedException {
       return BackgroundTaskRunner.runInBackgroundAndReturn(
-          "Downloading list of available maps...",
+          Texts.t("Downloading list of available maps..."),
           () -> new DownloadMapsWindowModel(MapListingFetcher.getMapDownloadList()));
     }
 
@@ -683,9 +687,11 @@ public class DownloadMapsWindow extends JFrame {
         .add(Box.createGlue())
         .add(
             new JButtonBuilder()
-                .title("Close")
+                .title(Texts.t("Close"))
                 .toolTip(
-                    "Click this button to close the map download window and cancel any in-progress downloads.")
+                    Texts.t(
+                        "Click this button to close the map download window and cancel any "
+                            + "in-progress downloads."))
                 .actionListener(
                     () -> {
                       setVisible(false);
@@ -704,21 +710,24 @@ public class DownloadMapsWindow extends JFrame {
     if (action == MapAction.REMOVE) {
       actionButton =
           new JButtonBuilder()
-              .title("Remove")
+              .title(Texts.t("Remove"))
               .toolTip(
                   String.format(
-                      "Click this button to remove the maps selected above from your computer. %s",
-                      MULTIPLE_SELECT_MSG))
+                      Texts.t(
+                          "Click this button to remove the maps selected above from your "
+                              + "computer. %s"),
+                      Texts.t(MULTIPLE_SELECT_MSG)))
               .actionListener(removeAction(mapSelection, tableRemoveAction))
               .build();
     } else {
       actionButton =
           new JButtonBuilder()
-              .title((action == MapAction.INSTALL) ? "Install" : "Update")
+              .title(Texts.t((action == MapAction.INSTALL) ? "Install" : "Update"))
               .toolTip(
                   String.format(
-                      "Click this button to download and install the maps selected above. %s",
-                      MULTIPLE_SELECT_MSG))
+                      Texts.t(
+                          "Click this button to download and install the maps selected above. %s"),
+                      Texts.t(MULTIPLE_SELECT_MSG)))
               .actionListener(installAction(mapSelection, tableRemoveAction))
               .build();
     }

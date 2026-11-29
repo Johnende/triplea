@@ -25,6 +25,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTabbedPane;
 import javax.swing.ScrollPaneConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.jpanel.JPanelBuilder;
 import org.triplea.util.Tuple;
@@ -87,7 +88,7 @@ class TabbedProductionPanel extends ProductionPanel {
     bottom.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
     bottom.setLayout(new BorderLayout());
     bottom.add(totals, BorderLayout.WEST);
-    bottom.add(new JLabel("Attack | Defense | Movement"), BorderLayout.EAST);
+    bottom.add(new JLabel(Texts.t("Attack | Defense | Movement")), BorderLayout.EAST);
     JPanel donePanel = new JPanel();
     donePanel.setLayout(new BoxLayout(donePanel, BoxLayout.Y_AXIS));
     donePanel.add(Box.createVerticalGlue());
@@ -199,13 +200,13 @@ class TabbedProductionPanel extends ProductionPanel {
         resourceRules.add(rule);
       }
     }
-    ruleLists.add(Tuple.of("All", allRules));
-    ruleLists.add(Tuple.of("Land", landRules));
-    ruleLists.add(Tuple.of("Air", airRules));
-    ruleLists.add(Tuple.of("Sea", seaRules));
-    ruleLists.add(Tuple.of("Construction", constructRules));
-    ruleLists.add(Tuple.of("Upgrades/Consumes", upgradeConsumesRules));
-    ruleLists.add(Tuple.of("Resources", resourceRules));
+    ruleLists.add(Tuple.of(Texts.t("All"), allRules));
+    ruleLists.add(Tuple.of(Texts.t("Land"), landRules));
+    ruleLists.add(Tuple.of(Texts.t("Air"), airRules));
+    ruleLists.add(Tuple.of(Texts.t("Sea"), seaRules));
+    ruleLists.add(Tuple.of(Texts.t("Construction"), constructRules));
+    ruleLists.add(Tuple.of(Texts.t("Upgrades/Consumes"), upgradeConsumesRules));
+    ruleLists.add(Tuple.of(Texts.t("Resources"), resourceRules));
     return ruleLists;
   }
 

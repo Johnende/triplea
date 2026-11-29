@@ -1,1 +1,178 @@
 en;de
+Error communicating with lobby;Fehler bei der Verbindung zur Lobby
+Reset to Saved;Gespeicherte laden
+Reset to Default;Standard wiederherstellen
+Results;Ergebnis
+AI;KI
+Battle Simulator;Kampfsimulator
+Combat;Kampf
+Game;Spiel
+Map Scrolling;Kartenscrollen
+Network;Netzwerk
+UI Theme;Oberflächendesign
+Folders;Ordner
+Testing;Tests
+Play by Forum/Email;Spiel per Forum/E-Mail
+AI Move Pause Duration;KI-Zugpause
+Time (in milliseconds) between AI moves;Zeit (in Millisekunden) zwischen den Zügen der KI
+AI Combat Step Pause Duration;KI-Kampfschrittpause
+Time (in milliseconds) between AI combat steps;Zeit (in Millisekunden) zwischen den Kampfschritten der KI
+Arrow Key Scroll Speed;Scrollgeschwindigkeit (Pfeiltasten)
+How fast the map is scrolled (in pixels) when using the arrow keys;Wie schnell die Karte (in Pixeln) mit den Pfeiltasten scrollt
+Map zoom factor;Kartenzoom-Faktor
+How fast you zoom in on maps when using the mousewheel or zoom keys;Wie schnell du mit dem Mausrad oder den Zoomtasten in Karten hineinzoomst
+Simulation Count (Dice);Simulationen (Würfel)
+Default battle simulation count in dice games;Standardanzahl an Kampfsimulationen in Würfelspielen
+Simulation Count (LL);Simulationen (Low Luck)
+Default battle simulation count in low luck games;Standardanzahl an Kampfsimulationen in Low-Luck-Spielen
+Confirm defensive rolls;Verteidigungswürfe bestätigen
+Whether battle should proceed until you confirm the dice you roll while on defense;Ob der Kampf erst weitergeht, wenn du deine Würfe als Verteidiger bestätigst
+Confirm enemy casualties;Gegnerische Verluste bestätigen
+Whether battles should proceed only once every player has confirmed the casualties selected;Ob Kämpfe erst weitergehen, wenn alle Spieler die gewählten Verluste bestätigt haben
+Dice Server URI;Würfelserver-URI
+Dice server for PBEM & PBF games;Würfelserver für Spiele per E-Mail und Forum
+Space bar confirms casualties;Leertaste bestätigt Verluste
+"When set to true casualty confirmation can be accepted by pressing space bar.
+When set to false, the confirm casualty button has to always be clicked.";"Wenn aktiv, kann die Verlustauswahl mit der Leertaste bestätigt werden.
+Wenn inaktiv, muss immer auf die Schaltfläche zum Bestätigen geklickt werden."
+AA flyover warning;Warnung bei Flak-Überflug
+Warn about AA firing when moving over territories with AA defense;Warnen, wenn Flak feuert, während du über Gebiete mit Flak-Abwehr ziehst
+Scramble warning;Warnung vor Abfangjägern
+Warn about potential scrambling planes when you attack a territory;Warnen, wenn beim Angriff auf ein Gebiet möglicherweise Flugzeuge aufsteigen
+"Language of the user interface. Takes effect after restarting TripleA.
+More languages: add a column to a CSV file in the folder 'sprachen' of your TripleA user folder.";"Sprache der Benutzeroberfläche. Wirkt nach einem Neustart von TripleA.
+Weitere Sprachen: Füge in einer CSV-Datei im Ordner 'sprachen' deines TripleA-Benutzerordners eine Spalte hinzu."
+Look and Feel;Erscheinungsbild
+"Updates UI theme for TripleA.
+WARNING: restart all running TripleA instances after changing this setting to avoid system instability.";"Ändert das Oberflächendesign von TripleA.
+WARNUNG: Starte nach dieser Änderung alle laufenden TripleA-Instanzen neu, um Instabilitäten zu vermeiden."
+Relationship Colors;Beziehungsfarben
+"War/allied/neutral colors in the politics panel and status bar.
+Color blind friendly uses orange/blue instead of red/green.";"Farben für Krieg/Verbündet/Neutral im Politik-Fenster und in der Statusleiste.
+Farbenblindenfreundlich nutzt Orange/Blau statt Rot/Grün."
+UI Font & Size Scale (%);Schrift- & Größenskalierung (%)
+"Scales the whole UI - fonts and component sizes - by this percentage. 100 is the default size; increase it for larger, more readable text.";"Skaliert die ganze Oberfläche - Schriften und Elementgrößen - um diesen Prozentwert. 100 ist die Standardgröße; erhöhe den Wert für größeren, besser lesbaren Text."
+Map Scroll Speed;Kartenscroll-Geschwindigkeit
+How fast the map scrolls (in pixels) when the mouse is moved close to the map edge;Wie schnell die Karte (in Pixeln) scrollt, wenn die Maus nahe an den Kartenrand bewegt wird
+Scroll Zone Size;Größe der Scrollzone
+How close to the edge of the map (in pixels) the mouse needs to be for the map to start scrolling;Wie nah (in Pixeln) die Maus am Kartenrand sein muss, damit die Karte zu scrollen beginnt
+Notify When All Units Moved;Hinweis, wenn alle Einheiten bewegt sind
+Game will show a pop-up notification message when all units have been moved;Das Spiel zeigt eine Hinweismeldung, sobald alle Einheiten bewegt wurden
+Network Proxy;Netzwerk-Proxy
+"Configure TripleA's Network and Proxy Settings
+This only effects Play-By-Forum games, dice servers, and map downloads.";"Netzwerk- und Proxy-Einstellungen von TripleA anpassen
+Betrifft nur Spiele per Forum, Würfelserver und Kartendownloads."
+Start game timeout;Zeitlimit für Spielstart
+Maximum time (in seconds) to wait for all clients to sync data on game start;Maximale Zeit (in Sekunden), die auf die Synchronisierung aller Clients beim Spielstart gewartet wird
+Observer join timeout;Zeitlimit für Zuschauer
+Maximum time (in seconds) for host to wait for clients and observers;Maximale Zeit (in Sekunden), die der Host auf Clients und Zuschauer wartet
+Show battles as observer;Schlachten als Zuschauer zeigen
+Whether to show a battle if you are only observing.;Ob eine Schlacht gezeigt wird, wenn du nur zuschaust.
+Show Beta Features;Beta-Funktionen anzeigen
+"Toggles whether to show 'beta' features. These are game features that are still under development and potentially may not be working yet.
+Restart to fully activate";"Schaltet um, ob 'Beta'-Funktionen angezeigt werden. Das sind Spielfunktionen, die noch in Entwicklung sind und eventuell noch nicht funktionieren.
+Neustart nötig, um vollständig zu aktivieren"
+Use New Serialization;Neue Serialisierung nutzen
+"Toggles whether to use the new serialization mechanisms. This mechanism is still under development and potentially may break saved games and network games.
+All players in the same game must have it set to the same value. Restart to fully activate";"Schaltet um, ob die neuen Serialisierungsmechanismen genutzt werden. Dieser Mechanismus ist noch in Entwicklung und kann Spielstände und Netzwerkspiele beschädigen.
+Alle Spieler eines Spiels müssen denselben Wert eingestellt haben. Neustart nötig, um vollständig zu aktivieren"
+Use Websocket Network (Beta);Websocket-Netzwerk nutzen (Beta)
+Toggles whether to use in-development websocket network;Schaltet um, ob das in Entwicklung befindliche Websocket-Netzwerk genutzt wird
+Use bounded-context battle calculator (Beta);Neuen Kampfrechner nutzen (Beta)
+"Toggles the in-development engine-free battle odds calculator. Off by default; still under development. Takes effect the next time the battle calculator is opened.";"Schaltet den neuen, engine-freien Rechner für Kampfwahrscheinlichkeiten um. Standardmäßig aus; noch in Entwicklung. Wirkt beim nächsten Öffnen des Kampfrechners."
+Do Not Redraw Map;Karte nicht neu zeichnen
+"Toggles whether to completely redraw the map when a technology is discovered. Default is fully redraw. No redraw makes the ""flash"" you see disappear when a tech is added.";"Schaltet um, ob die Karte beim Entdecken einer Technologie komplett neu gezeichnet wird. Standard ist komplettes Neuzeichnen. Ohne Neuzeichnen verschwindet das ""Flackern"", das bei neuer Technologie zu sehen ist."
+Lobby URI Override;Lobby-URI überschreiben
+Overrides the lobby URI;Überschreibt die Lobby-URI
+Saved Games Folder;Spielstand-Ordner
+The folder where saved game files will be stored by default;Der Ordner, in dem Spielstände standardmäßig gespeichert werden
+Maps Folder;Kartenordner
+The folder where game engine will download and find map files.;Der Ordner, in den die Engine Karten herunterlädt und aus dem sie Karten lädt.
+Mouse Wheel Scroll Speed;Mausrad-Scrollgeschwindigkeit
+How fast the map will scroll (in pixels) when using the mouse wheel;Wie schnell die Karte (in Pixeln) mit dem Mausrad scrollt
+Play by Email Preferences;Einstellungen Spiel per E-Mail
+Configure the settings of your preferred email server.;Die Einstellungen deines bevorzugten E-Mail-Servers festlegen.
+TripleA Forum Settings;TripleA-Forum-Einstellungen
+Configure the login credentials of the TripleA Forum;Die Anmeldedaten für das TripleA-Forum festlegen
+Axis & Allies Forum Settings;Axis-&-Allies-Forum-Einstellungen
+Configure the login credentials of the Axis & Allies Forum;Die Anmeldedaten für das Axis-&-Allies-Forum festlegen
+Highlight Territory on Unit Scroll;Gebiet beim Einheiten-Durchblättern hervorheben
+When scrolling through units, whether to also highlight territory;Ob beim Durchblättern der Einheiten auch das Gebiet hervorgehoben wird
+None;Keine
+Use System Settings;Systemeinstellungen verwenden
+Use These Settings:;Diese Einstellungen verwenden:
+Proxy Host:;Proxy-Host:
+Proxy Port:;Proxy-Port:
+True;Wahr
+False;Falsch
+Production (default);Produktion (Standard)
+Custom;Benutzerdefiniert
+Email Server;E-Mail-Server
+Port;Port
+Username;Benutzername
+Password;Passwort
+Username:;Benutzername:
+Password:;Passwort:
+Select;Auswählen
+Presets...;Vorlagen...
+Select a Preset;Vorlage wählen
+2FA OTP Code (required for 2FA);2FA-Code (nur bei 2FA nötig)
+Fetching Login Token...;Anmeldetoken wird abgerufen...
+Not a valid URI defined;Keine gültige URI angegeben
+Invalid URI;Ungültige URI
+Invalid URI, {0}: {1};Ungültige URI, {0}: {1}
+must be a network name or an IP address;muss ein Netzwerkname oder eine IP-Adresse sein
+must be a positive integer, usually 4 to 5 digits;muss eine positive ganze Zahl sein, meist 4 bis 5 Stellen
+SSL/TLS;SSL/TLS
+No changes saved;Keine Änderungen gespeichert
+Invalid Lobby URI;Ungültige Lobby-URI
+"Invalid URI specified: %s
+Must start with 'https://' or 'http://'";"Ungültige URI angegeben: %s
+Sie muss mit 'https://' oder 'http://' beginnen"
+"Invalid URI specified: %s
+%s";"Ungültige URI angegeben: %s
+%s"
+Save Game As;Spielstand speichern unter
+Open Saved Game;Spielstand öffnen
+Select Game;Spiel wählen
+Start a new game (autosaves on bot servers will appear here);Ein neues Spiel starten (Autosaves von Bot-Servern erscheinen hier)
+Saved Game;Spielstand
+Open a game saved on your computer.;Einen auf deinem Computer gespeicherten Spielstand öffnen.
+Game Options;Spieloptionen
+<html>Set options for the currently selected game, <br>such as enabling/disabling Low Luck, or Technology</html>;<html>Optionen für das gewählte Spiel festlegen, <br>z. B. Low Luck oder Technologie ein- bzw. ausschalten</html>
+Java Version:;Java-Version:
+Engine Version:;Engine-Version:
+Game Name:;Spielname:
+Game Round:;Spielrunde:
+Loaded Savegame:;Geladener Spielstand:
+Click this button to install additional maps;Klicke hier, um weitere Karten zu installieren
+Make Default;Als Standard
+Reset;Zurücksetzen
+Save Game File Not Found;Spielstand nicht gefunden
+File does not exist: {0};Datei existiert nicht: {0}
+Loading Save Game;Spielstand wird geladen
+Failed To Load Save Game;Spielstand konnte nicht geladen werden
+<html>Error: %s<br/><br/>If this is not expected, please file a <a href=%s>bug report</a><br/>and attach the error message above and the save game you are trying to load.;<html>Fehler: %s<br/><br/>Wenn das unerwartet ist, melde bitte einen <a href=%s>Fehler</a><br/>und hänge die obige Fehlermeldung und den Spielstand an, den du laden wolltest.
+Loading all available games...;Alle verfügbaren Spiele werden geladen...
+Loading map...;Karte wird geladen...
+<html>None selected</html>;<html>Nichts ausgewählt</html>
+Selected: %s;Ausgewählt: %s
+N/A;k. A.
+Path: %s;Pfad: %s
+Some maps were not downloaded.<br>;Einige Karten wurden nicht heruntergeladen.<br>
+Could not find the following map(s):<br>;Diese Karten wurden nicht gefunden:<br>
+New Maps (%d);Neue Karten (%d)
+Updates Available (%d);Aktualisierungen (%d)
+Installed (%d);Installiert (%d)
+(multiple maps selected);(mehrere Karten ausgewählt)
+Search:;Suchen:
+Search maps...;Karten suchen...
+Downloading list of available maps...;Liste der verfügbaren Karten wird heruntergeladen...
+Click this button to close the map download window and cancel any in-progress downloads.;Schließt das Karten-Fenster und bricht laufende Downloads ab.
+Remove;Entfernen
+Install;Installieren
+Update;Aktualisieren
+Click this button to remove the maps selected above from your computer. %s;Entfernt die oben ausgewählten Karten von deinem Computer. %s
+Click this button to download and install the maps selected above. %s;Lädt die oben ausgewählten Karten herunter und installiert sie. %s
+You can select multiple maps by holding control or shift while clicking map names.;Du kannst mehrere Karten auswählen, indem du beim Klicken Strg oder Umschalt gedrückt hältst.
+Map;Karte

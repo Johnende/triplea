@@ -8,20 +8,19 @@ import javax.swing.BorderFactory;
 import javax.swing.JEditorPane;
 import javax.swing.JScrollPane;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 
 @UtilityClass
 class UnitHelpMenu {
-  private static final String unitHelpTitle = "Unit Help";
-
   Action buildMenu(final GameData gameData, final UiContext uiContext) {
     return SwingAction.of(
-        unitHelpTitle,
+        Texts.t("Unit Help"),
         event -> {
           try {
             BackgroundTaskRunner.runInBackgroundAndReturn(
                 UnitHelpMenu::showDialog,
-                "Calculating Data",
+                Texts.t("Calculating Data"),
                 () -> UnitStatsTable.getUnitStatsTable(gameData, uiContext));
           } catch (InterruptedException e) {
             // Nothing to do.
@@ -39,6 +38,6 @@ class UnitHelpMenu {
     scroll.setBorder(BorderFactory.createEmptyBorder());
     editorPane.setText(text);
     editorPane.setCaretPosition(0);
-    InformationDialog.createDialog(scroll, unitHelpTitle).setVisible(true);
+    InformationDialog.createDialog(scroll, Texts.t("Unit Help")).setVisible(true);
   }
 }

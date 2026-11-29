@@ -32,6 +32,7 @@ import javax.swing.UIManager;
 import org.jetbrains.annotations.NonNls;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.web.socket.messages.envelopes.chat.ChatParticipant;
+import org.triplea.i18n.Texts;
 import org.triplea.java.StringUtils;
 import org.triplea.swing.EventThreadJOptionPane;
 import org.triplea.swing.SwingAction;
@@ -179,25 +180,25 @@ public class ChatPlayerPanel extends JPanel implements ChatPlayerListener {
           final boolean isIgnored = chat.isIgnored(UserName.of(clickedOn.getUserName()));
           final Action ignore =
               SwingAction.of(
-                  isIgnored ? "Stop Ignoring" : "Ignore",
+                  isIgnored ? Texts.t("Stop Ignoring") : Texts.t("Ignore"),
                   e -> {
                     chat.setIgnored(UserName.of(clickedOn.getUserName()), !isIgnored);
                     repaint();
                   });
           final Action slap =
               SwingAction.of(
-                  "Slap " + clickedOn.getUserName(),
+                  Texts.t("Slap {0}", clickedOn.getUserName()),
                   e -> chat.sendSlap(UserName.of(clickedOn.getUserName())));
 
           // TODO: add check for if we are moderator
           final Action disconnect =
               SwingAction.of(
-                  "Disconnect " + clickedOn.getUserName(),
+                  Texts.t("Disconnect {0}", clickedOn.getUserName()),
                   e -> {
                     if (EventThreadJOptionPane.showConfirmDialog(
                         panelReference,
-                        "Disconnect " + clickedOn.getUserName() + "?",
-                        "Confirm Disconnect",
+                        Texts.t("Disconnect {0}?", clickedOn.getUserName()),
+                        Texts.t("Confirm Disconnect"),
                         EventThreadJOptionPane.ConfirmDialogType.YES_NO)) {
                       chat.getMessengers()
                           .sendToServer(ModeratorMessage.newDisconnect(clickedOn.getUserName()));
@@ -207,12 +208,12 @@ public class ChatPlayerPanel extends JPanel implements ChatPlayerListener {
 
           final Action ban =
               SwingAction.of(
-                  "Ban " + clickedOn.getUserName(),
+                  Texts.t("Ban {0}", clickedOn.getUserName()),
                   e -> {
                     if (EventThreadJOptionPane.showConfirmDialog(
                         panelReference,
-                        "Ban " + clickedOn.getUserName() + "?",
-                        "Confirm Ban",
+                        Texts.t("Ban {0}?", clickedOn.getUserName()),
+                        Texts.t("Confirm Ban"),
                         EventThreadJOptionPane.ConfirmDialogType.YES_NO)) {
                       chat.getMessengers()
                           .sendToServer(ModeratorMessage.newBan(clickedOn.getUserName()));

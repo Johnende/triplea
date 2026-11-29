@@ -29,6 +29,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 
 public abstract class AbstractUndoableMovesPanel extends JPanel {
   private static final long serialVersionUID = 1910945925958952416L;
@@ -140,7 +141,7 @@ public abstract class AbstractUndoableMovesPanel extends JPanel {
     final Box textBox = new Box(BoxLayout.X_AXIS);
     textBox.add(text);
     textBox.add(Box.createHorizontalGlue());
-    final JButton undoButton = new JButton("Undo");
+    final JButton undoButton = new JButton(Texts.t("Undo"));
     final int moveIndex = move.getIndex();
     undoButton.addActionListener(
         (e) -> {
@@ -186,7 +187,7 @@ public abstract class AbstractUndoableMovesPanel extends JPanel {
     private final AbstractUndoableMove move;
 
     ViewAction(final AbstractUndoableMove move) {
-      super("Show");
+      super(Texts.t("Show"));
       this.move = move;
     }
 
@@ -201,7 +202,7 @@ public abstract class AbstractUndoableMovesPanel extends JPanel {
   }
 
   protected String getLabelText() {
-    return "Moves:";
+    return Texts.t("Moves:");
   }
 
   protected abstract void specificViewAction(AbstractUndoableMove move);

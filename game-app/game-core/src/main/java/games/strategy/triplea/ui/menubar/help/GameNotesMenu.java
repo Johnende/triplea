@@ -8,23 +8,22 @@ import javax.swing.JComponent;
 import javax.swing.JDialog;
 import javax.swing.SwingUtilities;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 import org.triplea.util.LocalizeHtml;
 
 @UtilityClass
 class GameNotesMenu {
-  private static final String gameNotesTitle = "Game Notes";
-
   Action buildMenu(final String gameNotes, final Path mapLocation) {
     return SwingAction.of(
-        gameNotesTitle,
+        Texts.t("Game Notes"),
         e ->
             SwingUtilities.invokeLater(
                 () -> {
                   final JDialog dialog =
                       InformationDialog.createDialog(
-                          notesPanel(gameNotes, mapLocation), gameNotesTitle);
+                          notesPanel(gameNotes, mapLocation), Texts.t("Game Notes"));
                   Dimension size = dialog.getSize();
                   size.width = Math.min(size.width, 400);
                   size.height = Math.min(size.height, 300);

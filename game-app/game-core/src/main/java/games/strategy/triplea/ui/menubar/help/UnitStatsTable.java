@@ -24,6 +24,7 @@ import java.util.stream.Collectors;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 
 @UtilityClass
 @Slf4j
@@ -49,9 +50,10 @@ public class UnitStatsTable {
               "<tr><th style=\"font-size:120%;000000\" bgcolor=\""
                   + strColorVeryLightOrange
                   + "\" colspan=\"4\">")
-          .append(player == null ? "NULL" : player.getName())
-          .append(" Units</th></tr>");
-      String lineHeaderAndFooter = "<td>Unit</td><td>Name</td><td>Cost</td><td>Tool Tip</td>";
+          .append(Texts.t("{0} Units", player == null ? "NULL" : player.getName()))
+          .append("</th></tr>");
+      String lineHeaderAndFooter =
+          Texts.t("<td>Unit</td><td>Name</td><td>Cost</td><td>Tool Tip</td>");
       addUnitStatsTableLineColored(
           hints, lineHeaderAndFooter, lineIndex, strColorGrey, strColorLightGrey);
       for (final UnitType ut : entry.getValue()) {

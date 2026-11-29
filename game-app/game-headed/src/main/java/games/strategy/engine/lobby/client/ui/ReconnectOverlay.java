@@ -5,6 +5,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JDialogBuilder;
 import org.triplea.swing.JLabelBuilder;
@@ -27,7 +28,10 @@ class ReconnectOverlay {
     final var buttonPanel =
         new JPanelBuilder()
             .flowLayout()
-            .add(new JButtonBuilder("Disconnect & Exit").actionListener(onDisconnect).build())
+            .add(
+                new JButtonBuilder(Texts.t("Disconnect & Exit"))
+                    .actionListener(onDisconnect)
+                    .build())
             .build();
 
     final var content =
@@ -36,7 +40,7 @@ class ReconnectOverlay {
     dialog =
         new JDialogBuilder()
             .parent(owner)
-            .title("Reconnecting to Lobby")
+            .title(Texts.t("Reconnecting to Lobby"))
             .alwaysOnTop()
             .add(content)
             .build();
@@ -50,7 +54,8 @@ class ReconnectOverlay {
   void show(final int attempt) {
     SwingUtilities.invokeLater(
         () -> {
-          messageLabel.setText("Lost connection to lobby. Reconnecting… (attempt " + attempt + ")");
+          messageLabel.setText(
+              Texts.t("Lost connection to lobby. Reconnecting… (attempt {0})", attempt));
           dialog.pack();
           if (!dialog.isVisible()) {
             dialog.setVisible(true);

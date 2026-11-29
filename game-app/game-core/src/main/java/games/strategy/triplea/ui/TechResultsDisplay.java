@@ -13,6 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 class TechResultsDisplay extends JPanel {
@@ -21,7 +22,10 @@ class TechResultsDisplay extends JPanel {
   TechResultsDisplay(final TechResults msg, final UiContext uiContext, final GameData data) {
     setLayout(new GridBagLayout());
     add(
-        new JLabel("You got " + msg.getHits() + " hit" + (msg.getHits() != 1 ? "s" : "") + "."),
+        new JLabel(
+            msg.getHits() == 1
+                ? Texts.t("You got {0} hit.", msg.getHits())
+                : Texts.t("You got {0} hits.", msg.getHits())),
         new GridBagConstraints(
             0,
             0,
@@ -36,7 +40,7 @@ class TechResultsDisplay extends JPanel {
             0));
     if (msg.getHits() != 0) {
       add(
-          new JLabel("Technologies discovered:"),
+          new JLabel(Texts.t("Technologies discovered:")),
           new GridBagConstraints(
               0,
               1,

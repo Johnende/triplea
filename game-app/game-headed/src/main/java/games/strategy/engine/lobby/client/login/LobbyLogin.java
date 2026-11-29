@@ -16,6 +16,7 @@ import org.triplea.http.client.forgot.password.ForgotPasswordRequest;
 import org.triplea.http.client.lobby.login.CreateAccountResponse;
 import org.triplea.http.client.lobby.login.LobbyLoginClient;
 import org.triplea.http.client.lobby.login.LobbyLoginResponse;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.DialogBuilder;
 import org.triplea.swing.SwingComponents;
 
@@ -59,8 +60,8 @@ public class LobbyLogin {
               if (passwordChanged) {
                 DialogBuilder.builder()
                     .parent(parentWindow)
-                    .title("Success")
-                    .infoMessage("Password successfully updated!")
+                    .title(Texts.t("Success"))
+                    .infoMessage(Texts.t("Password successfully updated!"))
                     .showDialog();
               } else {
                 notifyTempPasswordInvalid(parentWindow, null);
@@ -78,12 +79,15 @@ public class LobbyLogin {
       final JFrame parentWindow, final @Nullable Exception exception) {
     DialogBuilder.builder()
         .parent(parentWindow)
-        .title("Password Not Updated")
+        .title(Texts.t("Password Not Updated"))
         .errorMessage(
+            Texts.t(
 """
 Password not updated, your temporary password is expired.
-Use the account menu to reset your password."""
-                + Optional.ofNullable(exception).map(e -> "\nError: " + e.getMessage()).orElse(""))
+Use the account menu to reset your password.""")
+                + Optional.ofNullable(exception)
+                    .map(e -> "\n" + Texts.t("Error: {0}", e.getMessage()))
+                    .orElse(""))
         .showDialog();
   }
 
@@ -106,7 +110,7 @@ Use the account menu to reset your password."""
                 .loginMessage(loginResponse.getLobbyMessage())
                 .build());
       } else {
-        showMessage("Login Failed", loginResponse.getFailReason());
+        showMessage(Texts.t("Login Failed"), loginResponse.getFailReason());
         return loginToServer(loginMode);
       }
     } catch (final FeignException e) {
@@ -168,7 +172,7 @@ Use the account menu to reset your password."""
     try {
       final CreateAccountResponse createAccountResponse = sendCreateAccountRequest(panel);
       if (!createAccountResponse.isSuccess()) {
-        showMessage("Account Creation Failed", createAccountResponse.getErrorMessage());
+        showMessage(Texts.t("Account Creation Failed"), createAccountResponse.getErrorMessage());
         return Optional.empty();
       }
 
@@ -186,7 +190,7 @@ Use the account menu to reset your password."""
   private CreateAccountResponse sendCreateAccountRequest(final CreateAccountPanel panel)
       throws InterruptedException {
     return BackgroundTaskRunner.runInBackgroundAndReturn(
-        "Creating account...",
+        Texts.t("Creating account..."),
         () ->
             lobbyLoginClient.createAccount(
                 panel.getUsername(), panel.getEmail(), panel.getPassword()));
@@ -225,7 +229,7 @@ Use the account menu to reset your password."""
     try {
       final String response =
           BackgroundTaskRunner.runInBackgroundAndReturn(
-                  "Sending forgot password request...",
+                  Texts.t("Sending forgot password request..."),
                   () ->
                       ForgotPasswordClient.newClient(ClientSetting.lobbyUri.getValueOrThrow())
                           .sendForgotPasswordRequest(
@@ -238,11 +242,13 @@ Use the account menu to reset your password."""
               .getResponseMessage();
       DialogBuilder.builder()
           .parent(parentWindow)
-          .title("Server Response")
+          .title(Texts.t("Server Response"))
           .infoMessage(response)
           .showDialog();
     } catch (final IOException e) {
-      showMessage("Error", "Failed to generate a temporary password: " + e.getMessage());
+      showMessage(
+          Texts.t("Error"),
+          Texts.t("Failed to generate a temporary password: {0}", e.getMessage()));
     } catch (final InterruptedException e) {
       Thread.currentThread().interrupt();
     }

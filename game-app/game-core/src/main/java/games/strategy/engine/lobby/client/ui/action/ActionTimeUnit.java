@@ -3,6 +3,7 @@ package games.strategy.engine.lobby.client.ui.action;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 import lombok.AllArgsConstructor;
+import org.triplea.i18n.Texts;
 
 /** The possible time units and corresponding mappings. */
 @AllArgsConstructor
@@ -21,9 +22,10 @@ enum ActionTimeUnit {
 
   private final Function<Integer, Long> toMinuteFunction;
 
+  /** Display text only: the lobby gets the duration in minutes, see {@link #toMinutes}. */
   @Override
   public String toString() {
-    return displayName;
+    return Texts.t(displayName);
   }
 
   long toMinutes(final int value) {

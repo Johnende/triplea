@@ -26,6 +26,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
 
@@ -33,9 +34,9 @@ public class TerritoryDetailPanel extends JPanel {
   private static final long serialVersionUID = 1377022163587438988L;
   private GameData gameData;
   private final UiContext uiContext;
-  private final JButton showOdds = new JButton("Battle Calculator (Ctrl-B)");
-  private final JButton addAttackers = new JButton("Add Attackers (Ctrl-A)");
-  private final JButton addDefenders = new JButton("Add Defenders (Ctrl-D)");
+  private final JButton showOdds = new JButton(Texts.t("Battle Calculator (Ctrl-B)"));
+  private final JButton addAttackers = new JButton(Texts.t("Add Attackers (Ctrl-A)"));
+  private final JButton addDefenders = new JButton(Texts.t("Add Defenders (Ctrl-D)"));
   private final JButton findTerritoryButton;
   private final JLabel territoryInfo = new JLabel();
   private final JLabel unitInfo = new JLabel();
@@ -58,7 +59,7 @@ public class TerritoryDetailPanel extends JPanel {
             });
 
     findTerritoryButton = new JButton(new FindTerritoryAction(frame));
-    findTerritoryButton.setText(findTerritoryButton.getText() + " (Ctrl-F)");
+    findTerritoryButton.setText(findTerritoryButton.getText() + Texts.t(" (Ctrl-F)"));
 
     initLayout();
   }
@@ -154,7 +155,8 @@ public class TerritoryDetailPanel extends JPanel {
                 () ->
                     "<html>"
                         + territory.getName()
-                        + "<br>Water Territory"
+                        + "<br>"
+                        + Texts.t("Water Territory")
                         + "<br><br>"
                         + additionalText
                         + "</html>");
@@ -168,10 +170,11 @@ public class TerritoryDetailPanel extends JPanel {
     try (GameData.Unlocker ignored = gameData.acquireReadLock()) {
       unitsList = UnitSeparator.getSortedUnitCategories(territory, uiContext.getMapData());
       unitsLabel =
-          "Units: "
-              + territory.getUnits().stream()
+          Texts.t(
+              "Units: {0}",
+              territory.getUnits().stream()
                   .filter(u -> uiContext.getMapData().shouldDrawUnit(u.getType().getName()))
-                  .count();
+                  .count());
     }
 
     unitInfo.setText(unitsLabel);

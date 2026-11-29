@@ -11,6 +11,7 @@ import java.util.Collection;
 import java.util.List;
 import javax.swing.SwingUtilities;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.CollapsiblePanel;
 
 class PlacementUnitsCollapsiblePanel {
@@ -26,7 +27,9 @@ class PlacementUnitsCollapsiblePanel {
             uiContext, SimpleUnitPanel.Style.SMALL_ICONS_WRAPPED_WITH_LABEL_WHEN_EMPTY);
     panel =
         new CollapsiblePanel(
-            unitsToPlacePanel, "Placements", ClientSetting.placementsCollapsed::setValueAndFlush);
+            unitsToPlacePanel,
+            Texts.t("Placements"),
+            ClientSetting.placementsCollapsed::setValueAndFlush);
     panel.setCollapsed(ClientSetting.placementsCollapsed.getValueOrThrow());
     panel.setVisible(false);
     gameData.addGameDataEventListener(GameDataEvent.GAME_STEP_CHANGED, this::updateStep);

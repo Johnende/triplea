@@ -70,6 +70,7 @@ import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.IntTextField;
@@ -83,7 +84,7 @@ class EditPanel extends ActionPanel {
   public static final String ACTION_LABEL_CHANGE_UNIT_BOMBING_DAMAGE = "Change Unit Bombing Damage";
   public static final String ACTION_LABEL_CHANGE_RESOURCES = "Change Resources";
   private final AbstractAction cancelEditAction =
-      new AbstractAction("Cancel") {
+      new AbstractAction(Texts.t("Cancel")) {
         private static final long serialVersionUID = 6394987295241603443L;
 
         @Override
@@ -339,7 +340,7 @@ class EditPanel extends ActionPanel {
     super(frame);
     this.frame = frame;
     performMoveAction =
-        new AbstractAction("Perform Move or Other Actions") {
+        new AbstractAction(Texts.t("Perform Move or Other Actions")) {
           @Serial private static final long serialVersionUID = 2205085537962024476L;
 
           @Override
@@ -350,7 +351,7 @@ class EditPanel extends ActionPanel {
           }
         };
     addUnitsAction =
-        new AbstractAction("Add Units") {
+        new AbstractAction(Texts.t("Add Units")) {
           @Serial private static final long serialVersionUID = 2205085537962024476L;
 
           @Override
@@ -362,7 +363,7 @@ class EditPanel extends ActionPanel {
           }
         };
     delUnitsAction =
-        new AbstractAction("Remove Selected Units") {
+        new AbstractAction(Texts.t("Remove Selected Units")) {
           private static final long serialVersionUID = 5127470604727907906L;
 
           @Override
@@ -452,7 +453,7 @@ class EditPanel extends ActionPanel {
           }
         };
     changeTerritoryOwnerAction =
-        new AbstractAction("Change Territory Owner") {
+        new AbstractAction(Texts.t("Change Territory Owner")) {
           private static final long serialVersionUID = 8547635747553626362L;
 
           @Override
@@ -549,7 +550,7 @@ class EditPanel extends ActionPanel {
           }
         };
     addTechAction =
-        new AbstractAction("Add Technology") {
+        new AbstractAction(Texts.t("Add Technology")) {
           private static final long serialVersionUID = -5536151512828077755L;
 
           @Override
@@ -603,7 +604,7 @@ class EditPanel extends ActionPanel {
           }
         };
     removeTechAction =
-        new AbstractAction("Remove Technology") {
+        new AbstractAction(Texts.t("Remove Technology")) {
           private static final long serialVersionUID = -2456111915025687825L;
 
           @Override
@@ -807,7 +808,7 @@ class EditPanel extends ActionPanel {
           }
         };
     changePoliticalRelationships =
-        new AbstractAction("Change Political Relationships") {
+        new AbstractAction(Texts.t("Change Political Relationships")) {
           private static final long serialVersionUID = -2950034347058147592L;
 
           @Override
@@ -886,7 +887,7 @@ class EditPanel extends ActionPanel {
             return scroll;
           }
         };
-    actionLabel.setText("Edit Mode Actions");
+    actionLabel.setText(Texts.t("Edit Mode Actions"));
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     setBorder(new EmptyBorder(5, 5, 0, 0));
     add(actionLabel);

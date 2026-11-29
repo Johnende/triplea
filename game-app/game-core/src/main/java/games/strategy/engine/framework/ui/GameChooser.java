@@ -23,6 +23,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JLabelBuilder;
 import org.triplea.swing.SwingComponents;
@@ -49,7 +50,7 @@ public class GameChooser {
       final String gameName,
       final Consumer<Path> gameChosenCallback) {
 
-    final JDialog dialog = new JDialog(owner, "Select a Game", true);
+    final JDialog dialog = new JDialog(owner, Texts.t("Select a Game"), true);
     dialog.setLayout(new BorderLayout());
 
     final DefaultListModel<DefaultGameChooserEntry> gameChooserModel = new DefaultListModel<>();
@@ -75,7 +76,7 @@ public class GameChooser {
     final JPanel leftPanel = new JPanel();
     leftPanel.setLayout(new GridBagLayout());
     leftPanel.add(
-        new JLabelBuilder("Games").adjustFontSize(2).bold().build(),
+        new JLabelBuilder(Texts.t("Games")).adjustFontSize(2).bold().build(),
         new GridBagConstraints(
             0,
             0,
@@ -130,7 +131,7 @@ public class GameChooser {
         };
 
     final JButton cancelButton =
-        new JButtonBuilder("Cancel").actionListener(dialog::dispose).build();
+        new JButtonBuilder(Texts.t("Cancel")).actionListener(dialog::dispose).build();
     SwingKeyBinding.addKeyBinding(cancelButton, KeyCode.ESCAPE, dialog::dispose);
 
     final JPanel buttonsPanel =
@@ -138,7 +139,7 @@ public class GameChooser {
             .boxLayoutHorizontal()
             .addHorizontalStrut(30)
             .add(Box.createGlue())
-            .add(new JButtonBuilder("OK").actionListener(selectAndReturn).build())
+            .add(new JButtonBuilder(Texts.t("OK")).actionListener(selectAndReturn).build())
             .add(cancelButton)
             .add(Box.createGlue())
             .build();

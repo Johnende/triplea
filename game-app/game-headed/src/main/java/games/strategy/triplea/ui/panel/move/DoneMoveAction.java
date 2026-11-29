@@ -8,6 +8,7 @@ import javax.swing.JComponent;
 import javax.swing.JOptionPane;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import org.triplea.i18n.Texts;
 
 @Builder
 @AllArgsConstructor
@@ -22,8 +23,8 @@ class DoneMoveAction {
       parentComponent ->
           JOptionPane.showConfirmDialog(
                   JOptionPane.getFrameForComponent(parentComponent),
-                  "Are you sure you do not want to move?",
-                  "End Move",
+                  Texts.t("Are you sure you do not want to move?"),
+                  Texts.t("End Move"),
                   JOptionPane.YES_NO_OPTION)
               == JOptionPane.YES_OPTION;
 

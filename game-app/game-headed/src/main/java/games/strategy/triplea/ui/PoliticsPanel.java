@@ -27,6 +27,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JSplitPane;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.sound.ClipPlayer;
 import org.triplea.sound.SoundPath;
@@ -61,7 +62,7 @@ public class PoliticsPanel extends ActionPanel {
     this.clipPlayer = frame.getUiContext().getClipPlayer();
     selectPoliticalActionAction =
         SwingAction.of(
-            "Do Politics...",
+            Texts.t("Do Politics..."),
             e -> {
               final Dimension screenResolution = Toolkit.getDefaultToolkit().getScreenSize();
               final int availHeight = screenResolution.height - 96;
@@ -69,7 +70,8 @@ public class PoliticsPanel extends ActionPanel {
               final int availHeightOverview = (int) ((float) availHeight * 2 / 3);
               final int availHeightChoice = (int) ((float) availHeight / 3);
 
-              final JDialog politicalChoiceDialog = new JDialog(frame, "Political Actions", true);
+              final JDialog politicalChoiceDialog =
+                  new JDialog(frame, Texts.t("Political Actions"), true);
               final Insets insets = new Insets(1, 1, 1, 1);
               final JPanel politicalChoicePanel = new JPanel();
               politicalChoicePanel.setLayout(new GridBagLayout());
@@ -140,7 +142,8 @@ public class PoliticsPanel extends ActionPanel {
                   () -> politicalChoiceDialog.setVisible(false));
               final JButton doneButton =
                   new JButton(
-                      SwingAction.of("Done", event -> politicalChoiceDialog.setVisible(false)));
+                      SwingAction.of(
+                          Texts.t("Done"), event -> politicalChoiceDialog.setVisible(false)));
               SwingUtilities.invokeLater(doneButton::requestFocusInWindow);
               politicalChoicePanel.add(
                   doneButton,
@@ -176,7 +179,7 @@ public class PoliticsPanel extends ActionPanel {
     SwingUtilities.invokeLater(
         () -> {
           removeAll();
-          actionLabel.setText(gamePlayer.getName() + " Politics");
+          actionLabel.setText(Texts.t("{0} Politics", gamePlayer.getName()));
           add(SwingComponents.leftBox(actionLabel));
 
           selectPoliticalActionButton = new JButton(selectPoliticalActionAction);
@@ -304,8 +307,8 @@ public class PoliticsPanel extends ActionPanel {
     final int selectedOption =
         JOptionPane.showConfirmDialog(
             JOptionPane.getFrameForComponent(PoliticsPanel.this),
-            "Are you sure you don't want to do anything?",
-            "End Politics",
+            Texts.t("Are you sure you don't want to do anything?"),
+            Texts.t("End Politics"),
             JOptionPane.YES_NO_OPTION);
     return selectedOption == JOptionPane.YES_OPTION;
   }

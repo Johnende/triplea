@@ -43,6 +43,7 @@ import lombok.Getter;
 import lombok.experimental.UtilityClass;
 import lombok.extern.slf4j.Slf4j;
 import lombok.val;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Postconditions;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.jpanel.GridBagConstraintsAnchor;
@@ -172,7 +173,7 @@ public final class UnitChooser extends JPanel {
   void setMaxAndShowMaxButton(final int max) {
     total = max;
     textFieldListener.changedValue(null);
-    autoSelectButton.setText("Max");
+    autoSelectButton.setText(Texts.t("Max"));
   }
 
   public void setAllButtonVisible(boolean visible) {
@@ -192,7 +193,7 @@ public final class UnitChooser extends JPanel {
     for (final ChooserEntry entry : entries) {
       entry.setLeftToSelect(total - selected);
     }
-    leftToSelect.setText("Left to select: " + (total - selected));
+    leftToSelect.setText(Texts.t("Left to select: {0}", total - selected));
   }
 
   private void checkMatches() {
@@ -284,7 +285,7 @@ public final class UnitChooser extends JPanel {
     title.setVisible(false);
     final Insets emptyInsets = new Insets(0, 0, 0, 0);
     final Dimension buttonSize = new Dimension(80, 20);
-    autoSelectButton = new JButton("All");
+    autoSelectButton = new JButton(Texts.t("All"));
     autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,
@@ -494,13 +495,13 @@ public final class UnitChooser extends JPanel {
           // -1 indicates a transport whose movement ended due to unloading already.
           if (category.getMovement().compareTo(new BigDecimal(-1)) != 0) {
             panel.add(
-                new JLabel("mvt " + category.getMovement()),
+                new JLabel(Texts.t("mvt {0}", category.getMovement())),
                 builder.insets(new Insets(0, 4, 0, 4)).gridX(gridx).build());
           }
           gridx++; // Increment outside the if to avoid misalignment.
           if (category.getTransportCost() != -1) {
             panel.add(
-                new JLabel("cst " + category.getTransportCost()),
+                new JLabel(Texts.t("cst {0}", category.getTransportCost())),
                 builder.insets(new Insets(0, 4, 0, 4)).gridX(gridx).build());
           }
           gridx++; // Increment outside the if to avoid misalignment.

@@ -12,6 +12,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 import org.triplea.http.client.lobby.maps.listing.MapDownloadItem;
 import org.triplea.http.client.lobby.maps.listing.MapTag;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTableBuilder;
 import org.triplea.swing.JTableTypeAheadListener;
 
@@ -29,7 +30,7 @@ public class MapDownloadSwingTable {
     // value if a map does not have a given tag.
 
     final List<String> columnNames = new ArrayList<>();
-    columnNames.add("Map");
+    columnNames.add(Texts.t("Map"));
 
     // Get the full set of all tag names in display order
     this.tagNames =

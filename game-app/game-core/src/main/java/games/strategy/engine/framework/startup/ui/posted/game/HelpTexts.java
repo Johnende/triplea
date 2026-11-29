@@ -1,6 +1,7 @@
 package games.strategy.engine.framework.startup.ui.posted.game;
 
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 
 /**
  * Stores help text constants and helper methods to create help texts used in the PBF and PBEM
@@ -94,26 +95,35 @@ public class HelpTexts {
 
   private static String emailProviderHelpText(final String name, final String possisiveName) {
     return String.format(
-        "<html><p style='width: 400px;'>"
-            + "Email through %s<br/>"
-            + "This email sends email via %s SMTP service. To use this "
-            + "you must have a %s account. Configuration:<br/>"
-            + "<b>Subject:</b> This will be the subject of the email. In addition to the text "
-            + "entered, the player and round number will be appended<br/>"
-            + "<b>To:</b> A list of email addresses separated by space. the email will be sent to "
-            + "all these users<br/>"
-            + "<b>Email Username:</b> Your %s login used to authenticate against the %s SMTP "
-            + "service<br/>"
-            + "<b>Email Password:</b> Your %s password used to authenticate against the %s "
-            + "SMTP service<br/>"
-            + "<i>Note:</i> All communication with the %s service uses TLS encryption. Your "
-            + "%s login and password are not stored as part of the save game, but "
-            + "they are stored encrypted in the local file system if you select the option "
-            + "to remember your credentials.<br/>"
-            + "You may have to enter your login and password again if you open the save "
-            + "game on another computer."
-            + "</p></html>",
-        name, possisiveName, name, name, name, name, name, name, name);
+        Texts.t(
+            "<html><p style='width: 400px;'>"
+                + "Email through %s<br/>"
+                + "This email sends email via %s SMTP service. To use this "
+                + "you must have a %s account. Configuration:<br/>"
+                + "<b>Subject:</b> This will be the subject of the email. In addition to the text "
+                + "entered, the player and round number will be appended<br/>"
+                + "<b>To:</b> A list of email addresses separated by space. the email will be sent to "
+                + "all these users<br/>"
+                + "<b>Email Username:</b> Your %s login used to authenticate against the %s SMTP "
+                + "service<br/>"
+                + "<b>Email Password:</b> Your %s password used to authenticate against the %s "
+                + "SMTP service<br/>"
+                + "<i>Note:</i> All communication with the %s service uses TLS encryption. Your "
+                + "%s login and password are not stored as part of the save game, but "
+                + "they are stored encrypted in the local file system if you select the option "
+                + "to remember your credentials.<br/>"
+                + "You may have to enter your login and password again if you open the save "
+                + "game on another computer."
+                + "</p></html>"),
+        name,
+        possisiveName,
+        name,
+        name,
+        name,
+        name,
+        name,
+        name,
+        name);
   }
 
   public static String rememberPlayByForumPassword() {
@@ -126,10 +136,11 @@ public class HelpTexts {
 
   private static String rememberPassword(final String playTypeLabel) {
     return String.format(
-        "<html>Remembering your password will store your password on your<br>"
-            + "computer in an encrypted format. Otherwise you will need to enter your password<br>"
-            + "whenever you start a %s game. While difficult, a person or virus<br>"
-            + "with full access to your system could decrypt a remembered password.",
+        Texts.t(
+            "<html>Remembering your password will store your password on your<br>"
+                + "computer in an encrypted format. Otherwise you will need to enter your password<br>"
+                + "whenever you start a %s game. While difficult, a person or virus<br>"
+                + "with full access to your system could decrypt a remembered password."),
         playTypeLabel);
   }
 }

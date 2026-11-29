@@ -9,6 +9,7 @@ import javax.swing.JDialog;
 import javax.swing.JTextPane;
 import lombok.experimental.UtilityClass;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 @UtilityClass
@@ -25,12 +26,14 @@ class PlayerInfoSummaryTextArea {
   @VisibleForTesting
   static String buildPlayerInfoText(final PlayerSummary playerSummary) {
     return (playerSummary.getRegistrationDateEpochMillis() == null
-            ? "Not registered"
-            : "Registered on: " + formatEpochMillis(playerSummary.getRegistrationDateEpochMillis()))
-        + (playerSummary.getIp() == null ? "" : "\nIP: " + playerSummary.getIp())
+            ? Texts.t("Not registered")
+            : Texts.t(
+                "Registered on: {0}",
+                formatEpochMillis(playerSummary.getRegistrationDateEpochMillis())))
+        + (playerSummary.getIp() == null ? "" : "\n" + Texts.t("IP: {0}", playerSummary.getIp()))
         + (playerSummary.getSystemId() == null
             ? ""
-            : "\nSystem ID: " + playerSummary.getSystemId());
+            : "\n" + Texts.t("System ID: {0}", playerSummary.getSystemId()));
   }
 
   private static String formatEpochMillis(final long epochMillis) {

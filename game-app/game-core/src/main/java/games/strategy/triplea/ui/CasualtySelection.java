@@ -24,6 +24,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
+import org.triplea.i18n.Texts;
 
 /**
  * drives the casualty selection process:
@@ -86,7 +87,8 @@ public class CasualtySelection {
     optionPane =
         new JOptionPane(chooserScrollPane, JOptionPane.PLAIN_MESSAGE, JOptionPane.OK_CANCEL_OPTION);
 
-    dialog = optionPane.createDialog(dialogParent, player.getName() + " select casualties");
+    dialog =
+        optionPane.createDialog(dialogParent, Texts.t("{0} select casualties", player.getName()));
   }
 
   /**
@@ -126,8 +128,8 @@ public class CasualtySelection {
     if (!isEditMode && (killed.size() + damaged.size() != hitsToTake)) {
       JOptionPane.showMessageDialog(
           dialog /*.getParent()*/,
-          "Wrong number of casualties selected",
-          player.getName() + " select casualties",
+          Texts.t("Wrong number of casualties selected"),
+          Texts.t("{0} select casualties", player.getName()),
           JOptionPane.ERROR_MESSAGE);
 
       return Optional.empty();

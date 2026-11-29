@@ -5,6 +5,7 @@ import java.awt.Color;
 import javax.swing.JWindow;
 import javax.swing.SwingUtilities;
 import javax.swing.border.LineBorder;
+import org.triplea.i18n.Texts;
 
 /**
  * A window that is displayed while loading a game to provide visual feedback to the user during
@@ -17,7 +18,7 @@ public final class WaitWindow extends JWindow {
     setAlwaysOnTop(true);
     setLocationRelativeTo(null);
 
-    final WaitPanel mainPanel = new WaitPanel("Loading game, please wait...");
+    final WaitPanel mainPanel = new WaitPanel(Texts.t("Loading game, please wait..."));
     mainPanel.setBorder(new LineBorder(Color.BLACK));
     setLayout(new BorderLayout());
     add(mainPanel, BorderLayout.CENTER);

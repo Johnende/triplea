@@ -14,6 +14,7 @@ import javax.swing.JSplitPane;
 import lombok.Getter;
 import org.triplea.game.client.HeadedGameRunner;
 import org.triplea.http.client.web.socket.WebSocket;
+import org.triplea.i18n.Texts;
 import org.triplea.sound.ClipPlayer;
 import org.triplea.swing.SwingComponents;
 import org.triplea.swing.WindowAdapterFactory;
@@ -25,7 +26,7 @@ public class LobbyFrame extends JFrame implements QuitHandler {
   @Getter private final LobbyModel lobbyModel;
 
   public LobbyFrame(final LobbyModel lobbyModel) {
-    super("TripleA Lobby");
+    super(Texts.t("TripleA Lobby"));
     this.lobbyModel = lobbyModel;
     setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
     SwingComponents.addWindowClosedListener(this, HeadedGameRunner::exitGameIfNoWindowsVisible);

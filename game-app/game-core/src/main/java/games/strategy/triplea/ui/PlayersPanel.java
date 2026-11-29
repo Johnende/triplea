@@ -7,6 +7,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.jpanel.JPanelBuilder;
 
 /** Panel to show who is playing which players. */
@@ -24,16 +25,22 @@ public class PlayersPanel {
       if (gamePlayer.isAi()) {
         panel.add(
             new JLabel(
-                gamePlayer.getPlayerType().name + " is " + gamePlayer.getName(), JLabel.RIGHT));
+                Texts.t("{0} is {1}", gamePlayer.getPlayerType().name, gamePlayer.getName()),
+                JLabel.RIGHT));
       } else {
         panel.add(
             new JLabel(
-                game.getPlayerManager().getNode(player).getName() + " is " + gamePlayer.getName(),
+                Texts.t(
+                    "{0} is {1}",
+                    game.getPlayerManager().getNode(player).getName(), gamePlayer.getName()),
                 JLabel.RIGHT));
       }
     }
 
     JOptionPane.showMessageDialog(
-        JOptionPane.getFrameForComponent(parent), panel, "Players", JOptionPane.PLAIN_MESSAGE);
+        JOptionPane.getFrameForComponent(parent),
+        panel,
+        Texts.t("Players"),
+        JOptionPane.PLAIN_MESSAGE);
   }
 }

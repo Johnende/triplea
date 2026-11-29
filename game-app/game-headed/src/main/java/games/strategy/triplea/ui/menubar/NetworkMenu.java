@@ -14,6 +14,7 @@ import javax.swing.JMenu;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JMenuBuilder;
 import org.triplea.swing.JMenuItemBuilder;
 import org.triplea.swing.key.binding.KeyCode;
@@ -39,7 +40,7 @@ final class NetworkMenu {
       final Optional<InGameLobbyWatcherWrapper> watcher, final TripleAFrame frame) {
     final IGame game = frame.getGame();
     final boolean isServer = game.getMessengers().isServer();
-    return new JMenuBuilder("Network", TripleAMenuBar.Mnemonic.NETWORK.getMnemonicCode())
+    return new JMenuBuilder(Texts.t("Network"), TripleAMenuBar.Mnemonic.NETWORK.getMnemonicCode())
         .addMenuItemIf(
             isServer,
             () ->
@@ -67,7 +68,8 @@ final class NetworkMenu {
         .addMenuItemIf(
             !game.getData().getProperties().getEditableProperties().isEmpty(),
             () ->
-                new JMenuItemBuilder("Show Who is Who", Mnemonic.SHOW_WHO_IS_WHO.getMnemonicCode())
+                new JMenuItemBuilder(
+                        Texts.t("Show Who is Who"), Mnemonic.SHOW_WHO_IS_WHO.getMnemonicCode())
                     .actionListener(() -> PlayersPanel.showPlayers(game, frame))
                     .build())
         .build();

@@ -5,6 +5,7 @@ import java.util.function.Consumer;
 import javax.swing.JOptionPane;
 import lombok.AllArgsConstructor;
 import org.triplea.http.client.error.report.ErrorReportRequest;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTextAreaBuilder;
 import org.triplea.swing.SwingComponents;
 
@@ -28,7 +29,7 @@ class ReportPreviewSwingView implements Consumer<ErrorReportRequest> {
                         + "\n\n"
                         + errorReport.getBody())
                 .build()),
-        "Preview - The Following Data Will Be Uploaded",
+        Texts.t("Preview - The Following Data Will Be Uploaded"),
         JOptionPane.INFORMATION_MESSAGE);
   }
 }

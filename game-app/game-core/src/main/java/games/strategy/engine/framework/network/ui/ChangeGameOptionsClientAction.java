@@ -13,6 +13,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ThreadRunner;
 
 /** A class for changing game options across all network nodes from a client node. */
@@ -32,11 +33,11 @@ public class ChangeGameOptionsClientAction {
       scroll.setBorder(null);
       scroll.getViewport().setBorder(null);
       final JOptionPane pane = new JOptionPane(scroll, JOptionPane.PLAIN_MESSAGE);
-      final String ok = "OK";
-      final String cancel = "Cancel";
+      final String ok = Texts.t("OK");
+      final String cancel = Texts.t("Cancel");
       pane.setOptions(new Object[] {ok, cancel});
       final JDialog window =
-          pane.createDialog(JOptionPane.getFrameForComponent(parent), "Game Options");
+          pane.createDialog(JOptionPane.getFrameForComponent(parent), Texts.t("Game Options"));
       window.setVisible(true);
       final Object buttonPressed = pane.getValue();
       if (buttonPressed != null && !buttonPressed.equals(cancel)) {

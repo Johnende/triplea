@@ -11,6 +11,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
+import org.triplea.i18n.Texts;
 
 /** An action for setting the network game password. */
 public class SetPasswordAction extends AbstractAction {
@@ -23,7 +24,7 @@ public class SetPasswordAction extends AbstractAction {
       final Component parent,
       @Nullable final InGameLobbyWatcherWrapper watcher,
       final ClientLoginValidator validator) {
-    super("Set Game Password");
+    super(Texts.t("Set Game Password"));
     this.validator = validator;
     this.parent = parent;
     this.lobbyWatcher = watcher;
@@ -31,7 +32,7 @@ public class SetPasswordAction extends AbstractAction {
 
   @Override
   public void actionPerformed(final ActionEvent e) {
-    final JLabel label = new JLabel("Enter Password, (Leave blank for no password).");
+    final JLabel label = new JLabel(Texts.t("Enter Password, (Leave blank for no password)."));
     final JPasswordField passwordField = new JPasswordField();
     final JPanel panel = new JPanel();
     panel.setLayout(new BorderLayout());
@@ -41,7 +42,7 @@ public class SetPasswordAction extends AbstractAction {
         JOptionPane.showOptionDialog(
             JOptionPane.getFrameForComponent(parent),
             panel,
-            "Enter Password",
+            Texts.t("Enter Password"),
             JOptionPane.OK_CANCEL_OPTION,
             JOptionPane.PLAIN_MESSAGE,
             null,

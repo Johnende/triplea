@@ -17,6 +17,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextArea;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.util.Triple;
 
@@ -147,7 +148,7 @@ public class IndividualUnitPanel extends JPanel {
       final int maxForThis = current + newMax;
       entry.setMax(maxForThis);
     }
-    leftToSelect.setText("Left to select: " + newMax);
+    leftToSelect.setText(Texts.t("Left to select: {0}", newMax));
     textFieldPurelyForListening.setValue(0);
   }
 
@@ -163,9 +164,9 @@ public class IndividualUnitPanel extends JPanel {
     this.setLayout(new GridBagLayout());
     final Insets nullInsets = new Insets(0, 0, 0, 0);
     final Dimension buttonSize = new Dimension(80, 20);
-    final JButton selectNoneButton = new JButton("None");
+    final JButton selectNoneButton = new JButton(Texts.t("None"));
     selectNoneButton.setPreferredSize(buttonSize);
-    final JButton autoSelectButton = new JButton("Max");
+    final JButton autoSelectButton = new JButton(Texts.t("Max"));
     autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,

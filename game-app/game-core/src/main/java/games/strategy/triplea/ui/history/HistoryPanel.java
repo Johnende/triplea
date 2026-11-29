@@ -40,6 +40,7 @@ import javax.swing.tree.DefaultTreeCellRenderer;
 import javax.swing.tree.TreeNode;
 import javax.swing.tree.TreePath;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 
 /** Shows the history as a tree. */
 public class HistoryPanel extends JPanel {
@@ -97,10 +98,10 @@ public class HistoryPanel extends JPanel {
     scroll.setViewportBorder(null);
     add(scroll, BorderLayout.CENTER);
 
-    final JButton previousButton = new JButton("<-Back");
+    final JButton previousButton = new JButton(Texts.t("<-Back"));
     previousButton.addMouseListener(mouseFocusListener);
     previousButton.addActionListener(e -> previous());
-    final JButton nextButton = new JButton("Next->");
+    final JButton nextButton = new JButton(Texts.t("Next->"));
     nextButton.addMouseListener(mouseFocusListener);
     nextButton.addActionListener(e -> next());
     final JPanel buttons = new JPanel();

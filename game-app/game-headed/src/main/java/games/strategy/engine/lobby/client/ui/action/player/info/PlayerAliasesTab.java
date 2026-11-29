@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 import lombok.AllArgsConstructor;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
 import org.triplea.http.client.lobby.moderator.PlayerSummary.Alias;
+import org.triplea.i18n.Texts;
 import org.triplea.java.DateTimeFormatterUtil;
 import org.triplea.swing.JTableBuilder;
 import org.triplea.swing.SwingComponents;
@@ -21,13 +22,14 @@ class PlayerAliasesTab {
   private final PlayerSummary playerSummary;
 
   String getTabTitle() {
-    return "Aliases (" + playerSummary.getAliases().size() + ")";
+    return Texts.t("Aliases ({0})", playerSummary.getAliases().size());
   }
 
   Component getTabContents() {
     return SwingComponents.newJScrollPane(
         new JTableBuilder<Alias>()
-            .columnNames("Name", "Last Date Used", "IP", "System ID")
+            .columnNames(
+                Texts.t("Name"), Texts.t("Last Date Used"), Texts.t("IP"), Texts.t("System ID"))
             .rowData(
                 playerSummary.getAliases().stream()
                     .sorted(Comparator.comparing(Alias::getEpochMilliDate))

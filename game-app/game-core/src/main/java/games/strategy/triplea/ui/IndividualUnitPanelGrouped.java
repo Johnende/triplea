@@ -22,6 +22,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.SwingConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.util.Tuple;
 
@@ -87,7 +88,7 @@ public class IndividualUnitPanelGrouped extends JPanel {
         entry.getSecond().setMaxAndUpdate(maxForThis);
       }
     }
-    leftToSelect.setText("Left to select: " + newMax);
+    leftToSelect.setText(Texts.t("Left to select: {0}", newMax));
   }
 
   protected int getSelectedCount() {
@@ -102,9 +103,9 @@ public class IndividualUnitPanelGrouped extends JPanel {
     this.setLayout(new GridBagLayout());
     final Insets nullInsets = new Insets(0, 0, 0, 0);
     final Dimension buttonSize = new Dimension(80, 20);
-    final JButton selectNoneButton = new JButton("None");
+    final JButton selectNoneButton = new JButton(Texts.t("None"));
     selectNoneButton.setPreferredSize(buttonSize);
-    final JButton autoSelectButton = new JButton("Max");
+    final JButton autoSelectButton = new JButton(Texts.t("Max"));
     autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,
@@ -131,7 +132,7 @@ public class IndividualUnitPanelGrouped extends JPanel {
       final JPanel panelChooser = new JPanel();
       panelChooser.setLayout(new BoxLayout(panelChooser, BoxLayout.Y_AXIS));
       panelChooser.setBorder(BorderFactory.createLineBorder(getBackground()));
-      final JLabel chooserTitle = new JLabel("Choose Per Unit");
+      final JLabel chooserTitle = new JLabel(Texts.t("Choose Per Unit"));
       chooserTitle.setHorizontalAlignment(SwingConstants.LEFT);
       chooserTitle.setFont(new Font(MapImage.FONT_FAMILY_DEFAULT, Font.BOLD, UIScale.scale(12)));
       panelChooser.add(chooserTitle);

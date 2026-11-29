@@ -14,6 +14,7 @@ import javax.swing.ButtonGroup;
 import javax.swing.JComponent;
 import javax.swing.JRadioButton;
 import javax.swing.JTextField;
+import org.triplea.i18n.Texts;
 import org.triplea.java.StringUtils;
 import org.triplea.java.exception.UnhandledSwitchCaseException;
 import org.triplea.swing.JTextFieldBuilder;
@@ -137,8 +138,9 @@ class LobbySelectionView
     if (!uri.startsWith("http://") && !uri.startsWith("https://")) {
       SwingComponents.showError(
           null,
-          "Invalid Lobby URI",
-          String.format("Invalid URI specified: %s\nMust start with 'https://' or 'http://'", uri));
+          Texts.t("Invalid Lobby URI"),
+          String.format(
+              Texts.t("Invalid URI specified: %s\nMust start with 'https://' or 'http://'"), uri));
     } else {
       try {
         // truncate trailing slash if present on the Uri field
@@ -147,8 +149,8 @@ class LobbySelectionView
       } catch (final URISyntaxException e) {
         SwingComponents.showError(
             null,
-            "Invalid Lobby URI",
-            String.format("Invalid URI specified: %s\n%s", uri, e.getMessage()));
+            Texts.t("Invalid Lobby URI"),
+            String.format(Texts.t("Invalid URI specified: %s\n%s"), uri, e.getMessage()));
       }
     }
   }

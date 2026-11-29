@@ -44,6 +44,7 @@ import javax.swing.JTextArea;
 import javax.swing.tree.DefaultMutableTreeNode;
 import javax.swing.tree.TreePath;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 
 /**
@@ -70,7 +71,7 @@ public class HistoryLog extends JDialog {
     content.add(scrollingArea, BorderLayout.CENTER);
     // ... Set window characteristics.
     this.setContentPane(content);
-    this.setTitle("History Log");
+    this.setTitle(Texts.t("History Log"));
     this.pack();
     this.setLocationRelativeTo(null);
   }

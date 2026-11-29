@@ -7,6 +7,7 @@ import lombok.experimental.UtilityClass;
 import org.triplea.http.client.lobby.moderator.toolbox.ModeratorToolboxClient;
 import org.triplea.http.client.maps.admin.MapTagAdminClient;
 import org.triplea.http.client.maps.listing.MapsClient;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JFrameBuilder;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.jpanel.JPanelBuilder;
@@ -27,7 +28,7 @@ public final class ToolBoxWindow {
     SwingAction.invokeNowOrLater(
         () ->
             JFrameBuilder.builder()
-                .title("Moderator Toolbox")
+                .title(Texts.t("Moderator Toolbox"))
                 .locateRelativeTo(parent)
                 .iconImage(EngineImageLoader.loadFrameIcon())
                 .size(800, 700)

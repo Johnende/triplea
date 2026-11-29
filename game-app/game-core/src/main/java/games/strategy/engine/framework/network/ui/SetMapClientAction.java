@@ -11,6 +11,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ThreadRunner;
 
 /** A class for changing the map across all network nodes from a client node. */
@@ -32,7 +33,10 @@ public class SetMapClientAction {
     Preconditions.checkState(SwingUtilities.isEventDispatchThread(), "Should be run on EDT!");
     if (availableGames.isEmpty()) {
       JOptionPane.showMessageDialog(
-          parent, "No available games", "No available games", JOptionPane.ERROR_MESSAGE);
+          parent,
+          Texts.t("No available games"),
+          Texts.t("No available games"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     }
     final DefaultListModel<String> model = new DefaultListModel<>();
@@ -42,7 +46,10 @@ public class SetMapClientAction {
     gameList.setVisibleRowCount(15);
     final int selectedOption =
         JOptionPane.showConfirmDialog(
-            parent, new JScrollPane(gameList), "Change Game To: ", JOptionPane.OK_CANCEL_OPTION);
+            parent,
+            new JScrollPane(gameList),
+            Texts.t("Change Game To: "),
+            JOptionPane.OK_CANCEL_OPTION);
     if (selectedOption != JOptionPane.OK_OPTION) {
       return;
     }

@@ -19,6 +19,7 @@ import javax.swing.JTextField;
 import org.triplea.domain.data.PlayerEmailValidation;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.LobbyConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTextFieldBuilder;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
@@ -42,7 +43,7 @@ final class ForgotPasswordPanel extends JPanel {
   private final JTextField emailField =
       JTextFieldBuilder.builder().maxLength(LobbyConstants.EMAIL_MAX_LENGTH).build();
   private final JButton okButton = new JButton("OK");
-  private final JButton cancelButton = new JButton("Cancel");
+  private final JButton cancelButton = new JButton(Texts.t("Cancel"));
   private ReturnValue returnValue = ReturnValue.CANCEL;
 
   private ForgotPasswordPanel() {
@@ -70,7 +71,7 @@ final class ForgotPasswordPanel extends JPanel {
     main.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
     main.setLayout(new GridBagLayout());
     main.add(
-        new JLabel("Username:"),
+        new JLabel(Texts.t("Username:")),
         new GridBagConstraints(
             0,
             0,
@@ -98,7 +99,7 @@ final class ForgotPasswordPanel extends JPanel {
             0,
             0));
     main.add(
-        new JLabel("Email: "),
+        new JLabel(Texts.t("Email: ")),
         new GridBagConstraints(
             0,
             1,
@@ -157,7 +158,7 @@ final class ForgotPasswordPanel extends JPanel {
                           String.format(
                               "UserName.isValid return false, but validate return is empty for %s",
                               userNameField.getText()))),
-          "Invalid name",
+          Texts.t("Invalid name"),
           JOptionPane.ERROR_MESSAGE);
       return;
     }
@@ -166,7 +167,7 @@ final class ForgotPasswordPanel extends JPanel {
       JOptionPane.showMessageDialog(
           this,
           PlayerEmailValidation.validate(emailField.getText()),
-          "Invalid email",
+          Texts.t("Invalid email"),
           JOptionPane.ERROR_MESSAGE);
       return;
     }

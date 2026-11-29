@@ -8,6 +8,7 @@ import lombok.Builder;
 import org.triplea.domain.data.PlayerChatId;
 import org.triplea.http.client.lobby.moderator.BanPlayerRequest;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 
@@ -21,7 +22,7 @@ public class BanPlayerModeratorAction {
 
   public Action toSwingAction() {
     return SwingAction.of(
-        "Ban Player",
+        Texts.t("Ban Player"),
         e ->
             ActionDurationDialog.builder()
                 .parent(parent)
@@ -33,8 +34,8 @@ public class BanPlayerModeratorAction {
 
   private void banAction(final ActionDuration timespan) {
     SwingComponents.promptUser(
-        "Confirm Ban",
-        "Are you sure you want to ban " + playerName + " for " + timespan,
+        Texts.t("Confirm Ban"),
+        Texts.t("Are you sure you want to ban {0} for {1}", playerName, timespan),
         () -> {
           playerToLobbyConnection.banPlayer(
               BanPlayerRequest.builder()
@@ -43,7 +44,9 @@ public class BanPlayerModeratorAction {
                   .build());
 
           SwingComponents.showDialog(
-              parent, playerName + " banned", playerName + " was banned for " + timespan);
+              parent,
+              Texts.t("{0} banned", playerName),
+              Texts.t("{0} was banned for {1}", playerName, timespan));
         });
   }
 }

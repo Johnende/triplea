@@ -12,6 +12,7 @@ import java.util.Optional;
 import lombok.Getter;
 import lombok.Setter;
 import org.triplea.domain.data.PlayerEmailValidation;
+import org.triplea.i18n.Texts;
 import org.triplea.java.StringUtils;
 import org.triplea.java.ViewModelListener;
 
@@ -121,13 +122,13 @@ class EmailSenderEditorViewModel {
 
   String getEmailHelpText() {
     if (selectedProvider.equals(EmailSenderEditorViewModel.PROVIDER_DISABLED)) {
-      return HelpTexts.SMTP_DISABLED;
+      return Texts.t(HelpTexts.SMTP_DISABLED);
     } else if (selectedProvider.equals(EmailProviderPreset.GMAIL.getName())) {
       return HelpTexts.gmailHelpText();
     } else if (selectedProvider.equals(EmailProviderPreset.HOTMAIL.getName())) {
       return HelpTexts.hotmailHelpText();
     } else {
-      return HelpTexts.GENERIC_SMTP_SERVER;
+      return Texts.t(HelpTexts.GENERIC_SMTP_SERVER);
     }
   }
 

@@ -20,6 +20,7 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JMenuBuilder;
 import org.triplea.swing.JMenuItemBuilder;
 import org.triplea.swing.key.binding.KeyCode;
@@ -35,14 +36,14 @@ final class FileMenu {
       MacOsIntegration.setQuitHandler(frame);
     }
 
-    return new JMenuBuilder("File", TripleAMenuBar.Mnemonic.FILE.getMnemonicCode())
+    return new JMenuBuilder(Texts.t("File"), TripleAMenuBar.Mnemonic.FILE.getMnemonicCode())
         .addMenuItem(newSaveMenuItem(frame))
         .addMenuItemIf(
             PbemMessagePoster.gameDataHasPlayByEmailOrForumMessengers(frame.getGame().getData()),
             () -> addPostPbem(frame))
         .addSeparator()
         .addMenuItem(
-            new JMenuItemBuilder("Leave Game", Mnemonic.LEAVE.getMnemonicCode())
+            new JMenuItemBuilder(Texts.t("Leave Game"), Mnemonic.LEAVE.getMnemonicCode())
                 .accelerator(
                     (isMac
                         ?
@@ -59,14 +60,14 @@ final class FileMenu {
             !isMac,
             // On non-Mac operating systems, we need to manually create an Exit menu item
             () ->
-                new JMenuItemBuilder("Exit Program", Mnemonic.EXIT.getMnemonicCode())
+                new JMenuItemBuilder(Texts.t("Exit Program"), Mnemonic.EXIT.getMnemonicCode())
                     .actionListener(frame::shutdown)
                     .build())
         .build();
   }
 
   private JMenuItem newSaveMenuItem(final TripleAFrame frame) {
-    return new JMenuItemBuilder("Save", Mnemonic.SAVE.getMnemonicCode())
+    return new JMenuItemBuilder(Texts.t("Save"), Mnemonic.SAVE.getMnemonicCode())
         .accelerator(KeyCode.S)
         .actionListener(
             () -> {
@@ -75,7 +76,10 @@ final class FileMenu {
               if (f.isPresent()) {
                 game.saveGame(f.get());
                 JOptionPane.showMessageDialog(
-                    frame, "Game Saved", "Game Saved", JOptionPane.INFORMATION_MESSAGE);
+                    frame,
+                    Texts.t("Game Saved"),
+                    Texts.t("Game Saved"),
+                    JOptionPane.INFORMATION_MESSAGE);
               }
             })
         .build();
@@ -83,7 +87,8 @@ final class FileMenu {
 
   private JMenuItem addPostPbem(TripleAFrame frame) {
     final GameData gameData = frame.getGame().getData();
-    return new JMenuItemBuilder("Post PBEM/PBF Gamesave", Mnemonic.POST_PBEM.getMnemonicCode())
+    return new JMenuItemBuilder(
+            Texts.t("Post PBEM/PBF Gamesave"), Mnemonic.POST_PBEM.getMnemonicCode())
         .accelerator(KeyCode.M)
         .actionListener(
             () -> {

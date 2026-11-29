@@ -23,6 +23,7 @@ import javax.swing.SwingUtilities;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.concurrency.AsyncRunner;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.SwingComponents;
@@ -43,10 +44,10 @@ public abstract class AbstractMovePanel extends ActionPanel {
   private PlayerBridge playerBridge;
 
   private final JButton cancelMoveButton =
-      new JButtonBuilder().title("Cancel").actionListener(this::cancelMove).build();
+      new JButtonBuilder().title(Texts.t("Cancel")).actionListener(this::cancelMove).build();
   private final JButton doneButton = createDoneButton();
   private final JButton undoAllButton =
-      new JButtonBuilder().title("Undo All").actionListener(this::undoAll).build();
+      new JButtonBuilder().title(Texts.t("Undo All")).actionListener(this::undoAll).build();
 
   protected AbstractMovePanel(final TripleAFrame frame) {
     super(frame);
@@ -140,7 +141,7 @@ public abstract class AbstractMovePanel extends ActionPanel {
     final String error = getMoveDelegate().undoMove(moveIndex);
     if (error != null && !suppressError) {
       JOptionPane.showMessageDialog(
-          getTopLevelAncestor(), error, "Could not undo move", JOptionPane.ERROR_MESSAGE);
+          getTopLevelAncestor(), error, Texts.t("Could not undo move"), JOptionPane.ERROR_MESSAGE);
     } else {
       updateMoves();
     }
@@ -167,10 +168,11 @@ public abstract class AbstractMovePanel extends ActionPanel {
 
     if (movesToUndo.isEmpty()) {
       final String error =
-          "Could not undo any moves, check that the unit has moved and that you "
-              + "can undo the move normally";
+          Texts.t(
+              "Could not undo any moves, check that the unit has moved and that you "
+                  + "can undo the move normally");
       JOptionPane.showMessageDialog(
-          getTopLevelAncestor(), error, "Could not undo move", JOptionPane.ERROR_MESSAGE);
+          getTopLevelAncestor(), error, Texts.t("Could not undo move"), JOptionPane.ERROR_MESSAGE);
       return;
     }
 
@@ -267,7 +269,7 @@ public abstract class AbstractMovePanel extends ActionPanel {
     final JPanel movedUnitsPanel = new JPanel();
     movedUnitsPanel.setLayout(new BoxLayout(movedUnitsPanel, BoxLayout.Y_AXIS));
 
-    this.actionLabel.setText(gamePlayer.getName() + actionLabel);
+    this.actionLabel.setText(gamePlayer.getName() + " " + Texts.t(actionLabel.strip()));
     movedUnitsPanel.add(SwingComponents.leftBox(this.actionLabel));
 
     final JPanel buttonsPanel = new JPanel();

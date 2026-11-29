@@ -46,6 +46,7 @@ import javax.swing.table.TableCellRenderer;
 import javax.swing.table.TableColumn;
 import javax.swing.table.TableColumnModel;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.util.FileNameUtils;
 
@@ -96,7 +97,7 @@ class ObjectivePanel extends JPanel implements GameDataChangeListener {
     final JButton refresh =
         new JButton(
             SwingAction.of(
-                "Refresh Objectives",
+                Texts.t("Refresh Objectives"),
                 e -> {
                   objectiveModel.loadData();
                   SwingUtilities.invokeLater(table::repaint);
@@ -326,7 +327,7 @@ class ObjectivePanel extends JPanel implements GameDataChangeListener {
 
     @Override
     public String getColumnName(final int col) {
-      return (col == 0) ? "Done" : "Objective Name";
+      return (col == 0) ? Texts.t("Done") : Texts.t("Objective Name");
     }
 
     @Override

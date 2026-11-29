@@ -2,15 +2,18 @@ package games.strategy.triplea.ui;
 
 import games.strategy.ui.Util;
 import java.awt.BorderLayout;
+import java.awt.Component;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import javax.swing.DefaultListCellRenderer;
 import javax.swing.DefaultListModel;
 import javax.swing.DefaultListSelectionModel;
 import javax.swing.JList;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 
@@ -40,6 +43,49 @@ class BattleStepsPanel extends JPanel {
     add(list, BorderLayout.CENTER);
     list.setBackground(this.getBackground());
     list.setSelectionModel(listSelectionModel);
+    list.setCellRenderer(new StepNameRenderer());
+  }
+
+  /** Shows the step names translated, the names themselves stay English (they are compared). */
+  private static final class StepNameRenderer extends DefaultListCellRenderer {
+    private static final long serialVersionUID = 1L;
+
+    @Override
+    public Component getListCellRendererComponent(
+        final JList<?> list,
+        final Object value,
+        final int index,
+        final boolean isSelected,
+        final boolean cellHasFocus) {
+      final Object shown = value instanceof String step ? translate(step) : value;
+      return super.getListCellRendererComponent(list, shown, index, isSelected, cellHasFocus);
+    }
+
+    private static String translate(final String step) {
+      final String exact = Texts.t(step);
+      if (!exact.equals(step)) {
+        return exact;
+      }
+      for (final String suffix :
+          List.of(
+              " first strike units fire",
+              " select first strike casualties",
+              " select suicide casualties",
+              " select casualties",
+              " withdraw subs?",
+              " submerge subs?",
+              " withdraw?",
+              " fire")) {
+        if (step.endsWith(suffix) && step.length() > suffix.length()) {
+          final String translated =
+              Texts.t("{0}" + suffix, step.substring(0, step.length() - suffix.length()));
+          if (!translated.equals("{0}" + suffix)) {
+            return translated;
+          }
+        }
+      }
+      return step;
+    }
   }
 
   void wakeAll() {

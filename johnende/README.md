@@ -11,7 +11,34 @@ eigenen Funktionen obendrauf. Alles andere kommt unverändert vom Original und w
 | **Echte Würfel per Kamera** | Im Spielstart den Haken „Echte Würfel per Kamera“ setzen. Bei jedem Wurf zeigt ein Fenster das Kamerabild (Webcam oder Handy als Webcam), die Würfel werden erkannt und übernommen. | `game-core/.../engine/random/CameraDiceRandomSource.java`, `DiceCamera.java`; `game-headed/.../org/triplea/game/client/dice/` |
 | **Würfeln wie am Brett** | Pro Angriffs- bzw. Verteidigungswert ein eigener Wurf, stärkste Gruppe zuerst (erst Panzer mit 3, dann alles mit 2, dann Soldaten mit 1). Das Würfelfenster zeigt, für wen gerade gewürfelt wird und bei welchen Augen getroffen wird. | `game-core/.../delegate/dice/calculator/RolledDice.java` |
 | **Design „TripleA Dark“** | Dunkles Standard-Design mit warmem Akzent und der Schrift Inter. Die alten FlatLaf-Designs bleiben wählbar. | `game-headed/.../ui/swing/laf/TripleaDarkLaf.java` + `.properties` |
+| **Sprachen** | Sprache unter Einstellungen → „Sprache / Language“ (gilt nach Neustart). Übersetzungen sind CSV-Tabellen, beliebig erweiterbar, siehe unten. Eingebaut: Englisch, Deutsch. | `game-core/.../org/triplea/i18n/Texts.java`, `game-core/src/main/resources/i18n/` |
+| **Vollbild** | Randlos über den ganzen Bildschirm, F11 oder Ansicht → Vollbild schaltet um, wird gemerkt. | `game-headed/.../framework/ui/FullScreen.java` |
 | **Windows-Paket** | Portabler Ordner mit `TripleA.exe`, mitgelieferter Java-Laufzeit und Assets, ohne Installation. | `johnende/windows/` |
+
+## Sprachen und Übersetzungen
+
+Eine Übersetzung ist eine CSV-Tabelle (UTF-8, Trenner `;`, Excel/LibreOffice geht):
+
+```
+en;de;fr
+Play;Spielen;Jouer
+Move {0} units;{0} Einheiten bewegen;Déplacer {0} unités
+```
+
+- Spalte 1 `en` ist der englische Text genau so, wie er im Code steht (er ist der Schlüssel).
+- Jede weitere Spalte ist eine Sprache, die Überschrift ist der Sprachcode (`de`, `fr`, `es` …).
+  **Neue Spalte = neue Sprache**, sie erscheint automatisch in der Sprachauswahl.
+- `{0}`, `{1}` sind Platzhalter, `%s` bleibt wie im Englischen.
+- Eingebaute Tabellen: `game-app/game-core/src/main/resources/i18n/texte/*.csv`, eingetragen in
+  `i18n/index.txt`.
+- Eigene Tabellen ohne Neubauen: `*.csv` in `%USERPROFILE%\triplea\sprachen\` ablegen. Sie
+  ergänzen oder überschreiben die eingebauten Texte.
+- Was noch fehlt, schreibt das Spiel beim Spielen nach `sprachen\fehlend_<code>.csv` (zweite Spalte
+  leer). Ausfüllen, umbenennen (z. B. `meine.csv`), neu starten.
+
+Im Code: `Texts.t("English text", args…)` für jeden sichtbaren Text. Kennungen (Spielertypen,
+Schritt-Namen, alles was gespeichert oder verglichen wird) bleiben englisch und werden nur bei der
+Anzeige übersetzt, z. B. mit `TranslatingListCellRenderer`.
 
 ## Bauen
 

@@ -80,6 +80,7 @@ public final class HeadedGameRunner {
       Locale.setDefault(Locale.US);
     }
     ClientSetting.initialize();
+    Texts.fixLanguageForThisRun();
     // Swing's own texts (Yes/No/Cancel, file chooser) in the chosen language; number and date
     // formats stay untouched so files and saves do not change
     final Locale uiLocale = Texts.currentLocale();

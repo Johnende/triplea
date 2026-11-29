@@ -47,6 +47,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 import org.jetbrains.annotations.NonNls;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.jpanel.GridBagConstraintsBuilder;
@@ -69,7 +70,7 @@ class ProductionPanel extends JPanel {
 
   protected JDialog dialog;
   private boolean bid;
-  final Action doneAction = SwingAction.of("Done", () -> dialog.setVisible(false));
+  final Action doneAction = SwingAction.of(Texts.t("Done"), () -> dialog.setVisible(false));
 
   ProductionPanel(final UiContext uiContext) {
     this.uiContext = uiContext;
@@ -93,7 +94,7 @@ class ProductionPanel extends JPanel {
       final GameData data,
       final boolean bid,
       final IntegerMap<ProductionRule> initialPurchase) {
-    dialog = new JDialog(parent, bid ? "Produce (bid)" : "Produce", true);
+    dialog = new JDialog(parent, bid ? Texts.t("Produce (bid)") : Texts.t("Produce"), true);
     dialog.setContentPane(this);
 
     SwingKeyBinding.addKeyBinding(
@@ -106,7 +107,8 @@ class ProductionPanel extends JPanel {
     this.data = data;
     done = new JButton(doneAction);
     done.setToolTipText(
-        "Click this button or press 'ctrl+enter' to confirm purchase and close this window");
+        Texts.t(
+            "Click this button or press 'ctrl+enter' to confirm purchase and close this window"));
     SwingUtilities.invokeLater(() -> done.requestFocusInWindow());
     this.initRules(gamePlayer, initialPurchase);
     this.initLayout();
@@ -140,7 +142,7 @@ class ProductionPanel extends JPanel {
   protected void initLayout() {
     this.removeAll();
     this.setLayout(new GridBagLayout());
-    final JLabel legendLabel = new JLabel("Attack | Defense | Movement");
+    final JLabel legendLabel = new JLabel(Texts.t("Attack | Defense | Movement"));
     this.add(
         legendLabel,
         new GridBagConstraints(
@@ -244,7 +246,8 @@ class ProductionPanel extends JPanel {
 
   private void setLeft(final ResourceCollection resourceCollection, final int totalUnits) {
     remainingResources.removeAll();
-    left.setText(String.format("%d total units purchased. Remaining resources: ", totalUnits));
+    left.setText(
+        String.format(Texts.t("%d total units purchased. Remaining resources: "), totalUnits));
     if (resourceCollection != null) {
       remainingResources.add(
           uiContext.getResourceImageFactory().getResourcesPanel(resourceCollection, gamePlayer));
@@ -304,8 +307,8 @@ class ProductionPanel extends JPanel {
   private static String getBuildLimitLabel(
       final UnitType type, final int owned, final int maxBuilt, final boolean multipleTypes) {
     return multipleTypes
-        ? type.getName() + ": " + owned + "/" + maxBuilt + " owned"
-        : "Owned: " + owned + "/" + maxBuilt;
+        ? Texts.t("{0}: {1}/{2} owned", type.getName(), owned, maxBuilt)
+        : Texts.t("Owned: {0}/{1}", owned, maxBuilt);
   }
 
   /**
@@ -441,8 +444,8 @@ class ProductionPanel extends JPanel {
         } else if (resourceOrUnit instanceof Resource) {
           final Resource resource = (Resource) resourceOrUnit;
           icon = uiContext.getResourceImageFactory().getLargeIcon(resource.getName());
-          info.setText("resource");
-          tooltip.append(resource.getName()).append(": resource");
+          info.setText(Texts.t("resource"));
+          tooltip.append(resource.getName()).append(": ").append(Texts.t("resource"));
           name.setText(resource.getName());
           name.setForeground(Color.GREEN);
         }
@@ -472,7 +475,7 @@ class ProductionPanel extends JPanel {
       }
       if (numberOfUnitsGiven > 1) {
         final JLabel numberOfUnitsLabel =
-            new JLabel("<html>for " + numberOfUnitsGiven + "<br>" + " units</html>");
+            new JLabel(Texts.t("<html>for {0}<br> units</html>", numberOfUnitsGiven));
         numberOfUnitsLabel.setFont(numberOfUnitsLabel.getFont().deriveFont(UIScale.scale(12f)));
         costPanel.add(
             numberOfUnitsLabel,

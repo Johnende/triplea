@@ -14,6 +14,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ScrollPaneConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 
@@ -74,7 +75,7 @@ class DiceChooser extends JPanel {
       button.setEnabled(showButtons);
     }
     undoButton.setEnabled(diceCount > 0);
-    diceCountLabel.setText("Dice remaining: " + (numRolls - diceCount));
+    diceCountLabel.setText(Texts.t("Dice remaining: {0}", numRolls - diceCount));
   }
 
   private void createComponents() {
@@ -93,10 +94,10 @@ class DiceChooser extends JPanel {
       diceButtonPanel.add(button);
     }
     diceButtonPanel.add(Box.createHorizontalStrut(4));
-    undoButton = new JButton(SwingAction.of("Undo", e -> removeLastDie()));
+    undoButton = new JButton(SwingAction.of(Texts.t("Undo"), e -> removeLastDie()));
     diceButtonPanel.add(undoButton);
     diceButtonPanel.add(Box.createHorizontalStrut(40));
-    diceCountLabel = new JLabel("Dice remaining:   ");
+    diceCountLabel = new JLabel(Texts.t("Dice remaining:   "));
     final JPanel labelPanel = new JPanel();
     labelPanel.setLayout(new BoxLayout(labelPanel, BoxLayout.X_AXIS));
     labelPanel.add(diceCountLabel);

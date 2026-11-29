@@ -23,6 +23,11 @@ final class Csv {
     boolean fieldStarted = false;
     for (int i = 0; i < text.length(); i++) {
       final char c = text.charAt(i);
+      if (c == '\r') {
+        // Windows line ends (git checkout, Excel), also inside quoted multi-line texts: the code
+        // uses \n only
+        continue;
+      }
       if (quoted) {
         if (c == '"') {
           if (i + 1 < text.length() && text.charAt(i + 1) == '"') {
@@ -41,8 +46,6 @@ final class Csv {
         row.add(field.toString());
         field.setLength(0);
         fieldStarted = true;
-      } else if (c == '\r') {
-        continue;
       } else if (c == '\n') {
         if (fieldStarted || !field.isEmpty() || !row.isEmpty()) {
           row.add(field.toString());

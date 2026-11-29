@@ -32,6 +32,7 @@ import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.triplea.game.client.HeadedGameRunner;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 /** This class provides a way to switch between different ISetupPanel displays. */
@@ -145,7 +146,8 @@ public class HeadedServerSetupModel {
     final var lobbyModel =
         new LobbyModel(
             loginResult,
-            error -> SwingComponents.showError(null, "Error communicating with lobby", error));
+            error ->
+                SwingComponents.showError(null, Texts.t("Error communicating with lobby"), error));
     final LobbyFrame lobbyFrame = new LobbyFrame(lobbyModel);
     MainFrame.hide();
     lobbyFrame.setVisible(true);

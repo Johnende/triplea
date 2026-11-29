@@ -32,6 +32,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.SwingAction;
@@ -44,7 +45,7 @@ class TechPanel extends ActionPanel {
 
   private final Action getTechRollsAction =
       SwingAction.of(
-          "Roll Tech...",
+          Texts.t("Roll Tech..."),
           e -> {
             TechAdvance advance = null;
             if (Properties.getWW2V2(getData().getProperties())
@@ -52,20 +53,22 @@ class TechPanel extends ActionPanel {
                     && !Properties.getWW2V3TechModel(getData().getProperties()))) {
               final List<TechAdvance> available = getAvailableTechs();
               if (available.isEmpty()) {
-                JOptionPane.showMessageDialog(TechPanel.this, "No more available tech advances");
+                JOptionPane.showMessageDialog(
+                    TechPanel.this, Texts.t("No more available tech advances"));
                 return;
               }
               final JList<TechAdvance> list = new JList<>(SwingComponents.newListModel(available));
               final JPanel panel = new JPanel();
               panel.setLayout(new BorderLayout());
               panel.add(list, BorderLayout.CENTER);
-              panel.add(new JLabel("Select the tech you want to roll for"), BorderLayout.NORTH);
+              panel.add(
+                  new JLabel(Texts.t("Select the tech you want to roll for")), BorderLayout.NORTH);
               list.setSelectedIndex(0);
               final int choice =
                   JOptionPane.showConfirmDialog(
                       JOptionPane.getFrameForComponent(TechPanel.this),
                       panel,
-                      "Select advance",
+                      Texts.t("Select advance"),
                       JOptionPane.DEFAULT_OPTION);
               if (choice != JOptionPane.OK_OPTION) {
                 return;
@@ -73,7 +76,7 @@ class TechPanel extends ActionPanel {
               advance = list.getSelectedValue();
             }
             final int pus = getCurrentPlayer().getResources().getQuantity(Constants.PUS);
-            final String message = "Roll Tech";
+            final String message = Texts.t("Roll Tech");
             final TechRollPanel techRollPanel = new TechRollPanel(pus, getCurrentPlayer());
             final int choice =
                 JOptionPane.showConfirmDialog(
@@ -101,7 +104,7 @@ class TechPanel extends ActionPanel {
 
   private final Action getTechTokenAction =
       SwingAction.of(
-          "Buy Tech Tokens...",
+          Texts.t("Buy Tech Tokens..."),
           e -> {
             final GamePlayer currentPlayer = getCurrentPlayer();
             currTokens = currentPlayer.getResources().getQuantity(Constants.TECH_TOKENS);
@@ -109,7 +112,8 @@ class TechPanel extends ActionPanel {
             final List<TechnologyFrontier> techCategories = getAvailableCategories();
 
             if (techCategories.isEmpty()) {
-              JOptionPane.showMessageDialog(TechPanel.this, "No more available tech advances");
+              JOptionPane.showMessageDialog(
+                  TechPanel.this, Texts.t("No more available tech advances"));
               return;
             }
             final JList<TechnologyFrontier> list =
@@ -128,12 +132,13 @@ class TechPanel extends ActionPanel {
             panel.setLayout(new BorderLayout());
             panel.add(list, BorderLayout.CENTER);
             panel.add(
-                new JLabel("Select which tech chart you want to roll for"), BorderLayout.NORTH);
+                new JLabel(Texts.t("Select which tech chart you want to roll for")),
+                BorderLayout.NORTH);
             list.setSelectedIndex(0);
             JOptionPane.showMessageDialog(
                 JOptionPane.getFrameForComponent(TechPanel.this),
                 panel,
-                "Select chart",
+                Texts.t("Select chart"),
                 JOptionPane.PLAIN_MESSAGE);
             final TechnologyFrontier category = list.getSelectedValue();
 
@@ -151,7 +156,7 @@ class TechPanel extends ActionPanel {
             }
             final TechTokenPanel techTokenPanel =
                 new TechTokenPanel(pus, currTokens, currentPlayer, helpPay);
-            final String message = "Purchase Tech Tokens";
+            final String message = Texts.t("Purchase Tech Tokens");
             final int choice =
                 JOptionPane.showConfirmDialog(
                     getTopLevelAncestor(),
@@ -173,7 +178,7 @@ class TechPanel extends ActionPanel {
 
   private final Action justRollTech =
       SwingAction.of(
-          "Done",
+          Texts.t("Done"),
           e -> {
             currTokens = getCurrentPlayer().getResources().getQuantity(Constants.TECH_TOKENS);
             // If this player has tokens, roll them.
@@ -198,12 +203,13 @@ class TechPanel extends ActionPanel {
               panel.setLayout(new BorderLayout());
               panel.add(list, BorderLayout.CENTER);
               panel.add(
-                  new JLabel("Select which tech chart you want to roll for"), BorderLayout.NORTH);
+                  new JLabel(Texts.t("Select which tech chart you want to roll for")),
+                  BorderLayout.NORTH);
               list.setSelectedIndex(0);
               JOptionPane.showMessageDialog(
                   JOptionPane.getFrameForComponent(TechPanel.this),
                   panel,
-                  "Select chart",
+                  Texts.t("Select chart"),
                   JOptionPane.PLAIN_MESSAGE);
               final TechnologyFrontier category = list.getSelectedValue();
               techRoll = new TechRoll(category, currTokens);
@@ -223,7 +229,7 @@ class TechPanel extends ActionPanel {
     SwingUtilities.invokeLater(
         () -> {
           removeAll();
-          actionLabel.setText(gamePlayer.getName() + " Tech Roll");
+          actionLabel.setText(Texts.t("{0} Tech Roll", gamePlayer.getName()));
           add(SwingComponents.leftBox(actionLabel));
 
           if (Properties.getWW2V3TechModel(getData().getProperties())) {
@@ -302,7 +308,7 @@ class TechPanel extends ActionPanel {
       setLayout(new GridBagLayout());
       this.pus = pus;
       this.player = player;
-      final JLabel title = new JLabel("Select the number of tech rolls:");
+      final JLabel title = new JLabel(Texts.t("Select the number of tech rolls:"));
       title.setBorder(new EmptyBorder(5, 5, 5, 5));
       textField = new ScrollableTextField(0, pus / TechTracker.getTechCost(player));
       final ScrollableTextFieldListener listener =
@@ -370,7 +376,7 @@ class TechPanel extends ActionPanel {
     }
 
     private void setLabel(final int pus) {
-      left.setText("Left to spend: " + pus);
+      left.setText(Texts.t("Left to spend: {0}", pus));
     }
 
     int getValue() {
@@ -404,7 +410,7 @@ class TechPanel extends ActionPanel {
       playerPuField.setEnabled(false);
       setLayout(new GridBagLayout());
       this.player = player;
-      final JLabel title = new JLabel("Select the number of tech tokens to purchase:");
+      final JLabel title = new JLabel(Texts.t("Select the number of tech tokens to purchase:"));
       title.setBorder(new EmptyBorder(5, 5, 5, 5));
       final int techCost = TechTracker.getTechCost(this.player);
       textField = new ScrollableTextField(0, totalPus / techCost);
@@ -414,7 +420,7 @@ class TechPanel extends ActionPanel {
             setWidgetActivation();
           };
       textField.addChangeListener(listener);
-      final JLabel costLabel = new JLabel("x" + techCost + " cost per token");
+      final JLabel costLabel = new JLabel(Texts.t("x{0} cost per token", techCost));
       setLabel(0);
       setTokens(currTokens);
       final int space = 0;
@@ -505,7 +511,7 @@ class TechPanel extends ActionPanel {
       if (!helpPay.isEmpty()) {
         int row = 4;
         add(
-            new JLabel("Nations Paying How Much:"),
+            new JLabel(Texts.t("Nations Paying How Much:")),
             new GridBagConstraints(
                 0,
                 row,
@@ -548,7 +554,7 @@ class TechPanel extends ActionPanel {
                 0,
                 0));
         add(
-            new JLabel("PUs"),
+            new JLabel(Texts.t("PUs")),
             new GridBagConstraints(
                 2,
                 row,
@@ -598,7 +604,7 @@ class TechPanel extends ActionPanel {
                     0,
                     0));
             add(
-                new JLabel("PUs"),
+                new JLabel(Texts.t("PUs")),
                 new GridBagConstraints(
                     2,
                     row,
@@ -663,12 +669,12 @@ class TechPanel extends ActionPanel {
     }
 
     private void setLabel(final int cost) {
-      left.setText("Left to Spend: " + (totalPus - cost));
-      totalCost.setText("Total Cost: " + cost);
+      left.setText(Texts.t("Left to Spend: {0}", totalPus - cost));
+      totalCost.setText(Texts.t("Total Cost: {0}", cost));
     }
 
     private void setTokens(final int tokens) {
-      right.setText("Current token count: " + tokens);
+      right.setText(Texts.t("Current token count: {0}", tokens));
     }
 
     private ScrollableTextFieldListener setWidgetAction() {

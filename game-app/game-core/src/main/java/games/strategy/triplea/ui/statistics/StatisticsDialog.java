@@ -15,12 +15,13 @@ import org.knowm.xchart.XChartPanel;
 import org.knowm.xchart.XYChart;
 import org.knowm.xchart.XYChartBuilder;
 import org.knowm.xchart.style.Styler;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JTabbedPaneBuilder;
 
 public class StatisticsDialog extends JPanel {
 
   private final XYChartBuilder xyChartDefaults =
-      new XYChartBuilder().theme(Styler.ChartTheme.Matlab).xAxisTitle("#Rounds");
+      new XYChartBuilder().theme(Styler.ChartTheme.Matlab).xAxisTitle(Texts.t("#Rounds"));
 
   @Getter
   @RequiredArgsConstructor

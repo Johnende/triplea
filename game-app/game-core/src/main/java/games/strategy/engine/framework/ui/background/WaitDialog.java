@@ -6,6 +6,7 @@ import java.util.Optional;
 import javax.swing.JButton;
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
@@ -22,7 +23,7 @@ public final class WaitDialog extends JDialog {
   }
 
   public WaitDialog(final Component parent, final String message, final Runnable cancelAction) {
-    super(JOptionPane.getFrameForComponent(parent), "Please Wait", true);
+    super(JOptionPane.getFrameForComponent(parent), Texts.t("Please Wait"), true);
 
     setLayout(new BorderLayout());
     add(new WaitPanel(message), BorderLayout.CENTER);
@@ -31,7 +32,7 @@ public final class WaitDialog extends JDialog {
     Optional.ofNullable(cancelAction)
         .ifPresent(
             action -> {
-              final JButton cancelButton = new JButton("Cancel");
+              final JButton cancelButton = new JButton(Texts.t("Cancel"));
               cancelButton.addActionListener(e -> action.run());
               add(cancelButton, BorderLayout.SOUTH);
 

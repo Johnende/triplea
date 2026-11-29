@@ -10,6 +10,7 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JDialog;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JComboBoxBuilder;
 import org.triplea.swing.jpanel.JPanelBuilder;
@@ -24,7 +25,7 @@ final class FindTerritoryDialog extends JDialog {
   private Result result = Result.CANCEL;
 
   FindTerritoryDialog(final TripleAFrame owner) {
-    super(owner, "Find Territory", true);
+    super(owner, Texts.t("Find Territory"), true);
 
     mapPanel = owner.getMapPanel();
     originalMapPanelOffset = new Point(mapPanel.getXOffset(), mapPanel.getYOffset());

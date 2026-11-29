@@ -15,6 +15,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.ListSelectionModel;
 import javax.swing.border.EmptyBorder;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 public class SelectTerritoryComponent extends JPanel {
@@ -22,7 +23,7 @@ public class SelectTerritoryComponent extends JPanel {
   private final Territory battleLocation;
   private final MapPanel mapPanel;
   private final JList<Territory> list;
-  private final JLabel label = new JLabel("Retreat to...");
+  private final JLabel label = new JLabel(Texts.t("Retreat to..."));
   private final JLabel retreatTerritory = new JLabel("");
 
   SelectTerritoryComponent(

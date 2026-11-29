@@ -14,6 +14,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JSeparator;
 import javax.swing.SwingConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 import org.triplea.swing.WrapLayout;
 
@@ -36,7 +37,7 @@ public class DicePanel extends JPanel {
 
   void setDiceRollForBombing(final List<Die> dice, final int cost) {
     removeAll();
-    add(new JLabel("Cost: " + cost, SwingConstants.LEFT));
+    add(new JLabel(Texts.t("Cost: {0}", cost), SwingConstants.LEFT));
     add(create(dice));
     addBottomSpacing();
   }
@@ -47,7 +48,7 @@ public class DicePanel extends JPanel {
     final String hitsString = colorizeHitString(diceRoll.getHits());
     add(
         new JLabel(
-            "<html><b><font style='font-size:120%'>Total hits: " + hitsString,
+            Texts.t("<html><b><font style='font-size:120%'>Total hits: {0}", hitsString),
             SwingConstants.LEFT));
     add(new JSeparator());
 
@@ -65,9 +66,11 @@ public class DicePanel extends JPanel {
 
   private JLabel makeDiceRolledLabel(final List<Die> dice, final int value) {
     final long hits = dice.stream().map(Die::getType).filter(Die.DieType.HIT::equals).count();
-    final String countString = dice.size() == 1 ? "1 die" : dice.size() + " dice";
-    final String hitsString = colorizeHitString(hits == 1 ? "1 hit" : hits + " hits");
-    return new JLabel("<html><b>Rolled " + countString + " at " + value + " (" + hitsString + "):");
+    final String countString =
+        dice.size() == 1 ? Texts.t("1 die") : Texts.t("{0} dice", dice.size());
+    final String hitsString =
+        colorizeHitString(hits == 1 ? Texts.t("1 hit") : Texts.t("{0} hits", hits));
+    return new JLabel(Texts.t("<html><b>Rolled {0} at {1} ({2}):", countString, value, hitsString));
   }
 
   private static String colorizeHitString(final Object hitsString) {

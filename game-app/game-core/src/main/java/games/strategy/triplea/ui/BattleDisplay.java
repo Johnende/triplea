@@ -72,6 +72,7 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.ScrollableJPanel;
@@ -106,8 +107,8 @@ public class BattleDisplay extends JPanel {
   private final JPanel messagePanel = new JPanel();
   private final JPanel casualtiesInstantPanelDefender = new JPanel();
   private final JPanel casualtiesInstantPanelAttacker = new JPanel();
-  private final JLabel labelNoneAttacker = new JLabel("None");
-  private final JLabel labelNoneDefender = new JLabel("None");
+  private final JLabel labelNoneAttacker = new JLabel(Texts.t("None"));
+  private final JLabel labelNoneDefender = new JLabel(Texts.t("None"));
   private final JLabel messageLabel = new JLabel();
   private final Action nullAction = SwingAction.of(" ", e -> {});
   @Getter private final String description;
@@ -134,13 +135,11 @@ public class BattleDisplay extends JPanel {
     final String battleStr =
         (battleType == BattleType.NORMAL)
             ? ""
-            : String.format("  (%s)", battleType.toDisplayText());
+            : String.format("  (%s)", Texts.t(battleType.toDisplayText()));
     this.description =
-        attacker.getName()
-            + " attacks "
-            + defender.getName()
-            + " in "
-            + battleLocation.getName()
+        Texts.t(
+                "{0} attacks {1} in {2}",
+                attacker.getName(), defender.getName(), battleLocation.getName())
             + battleStr;
 
     final Collection<TerritoryEffect> territoryEffects =
@@ -314,7 +313,7 @@ public class BattleDisplay extends JPanel {
     Util.ensureNotOnEventDispatchThread();
 
     final CountDownLatch continueLatch = new CountDownLatch(1);
-    final Action buttonAction = SwingAction.of(message, e -> continueLatch.countDown());
+    final Action buttonAction = SwingAction.of(Texts.t(message), e -> continueLatch.countDown());
     SwingUtilities.invokeLater(() -> actionButton.setAction(buttonAction));
     uiContext.addShutdownLatch(continueLatch);
 
@@ -335,8 +334,17 @@ public class BattleDisplay extends JPanel {
     steps.walkToLastStep();
     final Action close =
         SwingAction.of(
-            message + " : (Press Space to Close)", e -> enclosingFrame.setVisible(false));
+            Texts.t("{0} : (Press Space to Close)", translateEndMessage(message)),
+            e -> enclosingFrame.setVisible(false));
     SwingUtilities.invokeLater(() -> actionButton.setAction(close));
+  }
+
+  private static String translateEndMessage(final String message) {
+    final String winSuffix = " win";
+    if (message.endsWith(winSuffix)) {
+      return Texts.t("{0} win", message.substring(0, message.length() - winSuffix.length()));
+    }
+    return Texts.t(message);
   }
 
   void notifyRetreat(final Collection<Unit> retreating) {
@@ -350,10 +358,10 @@ public class BattleDisplay extends JPanel {
     final String title;
     final Supplier<RetreatResult> supplier;
     if (!submerge || possible.size() > 1) {
-      title = "Retreat?";
+      title = Texts.t("Retreat?");
       supplier = () -> showRetreatDialog(message, possible);
     } else {
-      title = "Submerge Subs?";
+      title = Texts.t("Submerge Subs?");
       supplier = () -> showSubmergeDialog(message);
     }
     final CompletableFuture<Territory> future = new CompletableFuture<>();
@@ -385,15 +393,15 @@ public class BattleDisplay extends JPanel {
   }
 
   private RetreatResult showSubmergeDialog(final String message) {
-    final String ok = "Submerge";
-    final String cancel = "Don't Submerge";
-    final String wait = "Ask Me Later";
+    final String ok = Texts.t("Submerge");
+    final String cancel = Texts.t("Don't Submerge");
+    final String wait = Texts.t("Ask Me Later");
     final String[] options = {ok, cancel, wait};
     final int choice =
         JOptionPane.showOptionDialog(
             BattleDisplay.this,
             message,
-            "Submerge Subs?",
+            Texts.t("Submerge Subs?"),
             JOptionPane.OK_CANCEL_OPTION,
             JOptionPane.PLAIN_MESSAGE,
             null,
@@ -415,16 +423,16 @@ public class BattleDisplay extends JPanel {
       final String message, final Collection<Territory> possible) {
     final String yes =
         possible.size() == 1
-            ? "Retreat to " + CollectionUtils.getAny(possible).getName()
-            : "Retreat";
-    final String no = "Remain";
-    final String cancel = "Ask Me Later";
+            ? Texts.t("Retreat to {0}", CollectionUtils.getAny(possible).getName())
+            : Texts.t("Retreat");
+    final String no = Texts.t("Remain");
+    final String cancel = Texts.t("Ask Me Later");
     final String[] options = {yes, no, cancel};
     final int choice =
         JOptionPane.showOptionDialog(
             BattleDisplay.this,
             message,
-            "Retreat?",
+            Texts.t("Retreat?"),
             JOptionPane.YES_NO_CANCEL_OPTION,
             JOptionPane.PLAIN_MESSAGE,
             null,
@@ -485,10 +493,14 @@ public class BattleDisplay extends JPanel {
             dicePanel.setDiceRoll(dice);
             casualties.setVisible(false);
           }
-          final boolean plural = isEditMode || (count > 1);
-          final String countStr = isEditMode ? "" : "" + count;
-          final String btnText =
-              hit.getName() + " select " + countStr + (plural ? " casualties" : " casualty");
+          final String btnText;
+          if (isEditMode) {
+            btnText = Texts.t("{0} select casualties", hit.getName());
+          } else if (count > 1) {
+            btnText = Texts.t("{0} select {1} casualties", hit.getName(), count);
+          } else {
+            btnText = Texts.t("{0} select {1} casualty", hit.getName(), count);
+          }
           final var casualtySelection =
               new CasualtySelection(
                   selectFrom,
@@ -584,7 +596,7 @@ public class BattleDisplay extends JPanel {
     final JPanel instantCasualtiesPanel = new JPanel();
     instantCasualtiesPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
     instantCasualtiesPanel.setLayout(new GridBagLayout());
-    final JLabel casualtiesLabel = new JLabel("Casualties", SwingConstants.CENTER);
+    final JLabel casualtiesLabel = new JLabel(Texts.t("Casualties"), SwingConstants.CENTER);
     casualtiesLabel.setFont(
         getPlayerComponent(attacker).getFont().deriveFont(Font.BOLD, UIScale.scale(14f)));
     instantCasualtiesPanel.add(
@@ -748,7 +760,7 @@ public class BattleDisplay extends JPanel {
       this.killed.removeAll();
       this.damaged.removeAll();
       if (!killed.isEmpty()) {
-        this.killed.add(new JLabel("Killed"));
+        this.killed.add(new JLabel(Texts.t("Killed")));
       }
       final Iterable<UnitCategory> killedIter =
           UnitSeparator.categorize(
@@ -756,7 +768,7 @@ public class BattleDisplay extends JPanel {
       categorizeUnits(killedIter, false, false);
       damaged.removeAll(killed);
       if (!damaged.isEmpty()) {
-        this.damaged.add(new JLabel("Damaged"));
+        this.damaged.add(new JLabel(Texts.t("Damaged")));
       }
       final Iterable<UnitCategory> damagedIter =
           UnitSeparator.categorize(
@@ -770,7 +782,7 @@ public class BattleDisplay extends JPanel {
         final Collection<Unit> killed, final Map<Unit, Collection<Unit>> dependents) {
       this.killed.removeAll();
       if (!killed.isEmpty()) {
-        this.killed.add(new JLabel("Killed"));
+        this.killed.add(new JLabel(Texts.t("Killed")));
       }
       final Iterable<UnitCategory> killedIter =
           UnitSeparator.categorize(

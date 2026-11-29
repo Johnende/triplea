@@ -15,6 +15,7 @@ import org.triplea.http.client.ClientIdentifiers;
 import org.triplea.http.client.maps.admin.MapTagAdminClient;
 import org.triplea.http.client.maps.listing.MapsClient;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.sound.SoundOptions;
 import org.triplea.swing.JMenuBuilder;
 import org.triplea.swing.JMenuItemCheckBoxBuilder;
@@ -33,8 +34,8 @@ public final class LobbyMenu extends JMenuBar {
     // file only has one value, and on mac it is in the apple menu
     if (!SystemProperties.isMac()) {
       add(
-          new JMenuBuilder("File", KeyCode.F)
-              .addMenuItem("Exit", KeyCode.X, lobbyFrame::shutdown)
+          new JMenuBuilder(Texts.t("File"), KeyCode.F)
+              .addMenuItem(Texts.t("Exit"), KeyCode.X, lobbyFrame::shutdown)
               .build());
     } else {
       MacOsIntegration.setQuitHandler(lobbyFrame);
@@ -42,13 +43,13 @@ public final class LobbyMenu extends JMenuBar {
 
     if (!loginResult.isAnonymousLogin()) {
       add(
-          new JMenuBuilder("Account", KeyCode.A)
+          new JMenuBuilder(Texts.t("Account"), KeyCode.A)
               .addMenuItem(
-                  "Update Email",
+                  Texts.t("Update Email"),
                   KeyCode.E,
                   () -> ChangeEmailPanel.promptUserForNewEmail(frame, playerToLobbyConnection))
               .addMenuItem(
-                  "Update Password",
+                  Texts.t("Update Password"),
                   KeyCode.P,
                   () ->
                       ChangePasswordPanel.doPasswordChange(
@@ -65,9 +66,9 @@ public final class LobbyMenu extends JMenuBar {
               .apiKey(loginResult.getApiKey().getValue())
               .build();
       add(
-          new JMenuBuilder("Admin", KeyCode.M)
+          new JMenuBuilder(Texts.t("Admin"), KeyCode.M)
               .addMenuItem(
-                  "Open Toolbox",
+                  Texts.t("Open Toolbox"),
                   KeyCode.T,
                   () ->
                       ToolBoxWindow.showWindow(
@@ -81,31 +82,31 @@ public final class LobbyMenu extends JMenuBar {
     }
 
     add(
-        new JMenuBuilder("Settings", KeyCode.S)
+        new JMenuBuilder(Texts.t("Settings"), KeyCode.S)
             .addMenuItem(SoundOptions.buildGlobalSoundSwitchMenuItem())
             .addMenuItem(SoundOptions.buildSoundOptionsMenuItem())
             .addMenuItem(
-                new JMenuItemCheckBoxBuilder("Show Chat Times", KeyCode.C)
+                new JMenuItemCheckBoxBuilder(Texts.t("Show Chat Times"), KeyCode.C)
                     .bindSetting(ClientSetting.showChatTimeSettings)
                     .build())
             .build());
 
     add(
-        new JMenuBuilder("Help", KeyCode.H)
+        new JMenuBuilder(Texts.t("Help"), KeyCode.H)
             .addMenuItem(
-                "User Guide",
+                Texts.t("User Guide"),
                 KeyCode.U,
                 () ->
                     SwingComponents.newOpenUrlConfirmationDialog(
                         lobbyFrame, UrlConstants.USER_GUIDE))
             .addMenuItem(
-                "View Forums",
+                Texts.t("View Forums"),
                 KeyCode.F,
                 () ->
                     SwingComponents.newOpenUrlConfirmationDialog(
                         lobbyFrame, UrlConstants.TRIPLEA_FORUM))
             .addMenuItem(
-                "Send Bug Report",
+                Texts.t("Send Bug Report"),
                 KeyCode.B,
                 () ->
                     SwingComponents.newOpenUrlConfirmationDialog(

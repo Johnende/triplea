@@ -22,6 +22,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JLabelBuilder;
 import org.triplea.swing.JScrollPaneBuilder;
@@ -68,7 +69,7 @@ public enum SettingsWindow {
   public void open(final Frame owner) {
     Preconditions.checkState(SwingUtilities.isEventDispatchThread());
     if (dialog == null) {
-      dialog = new JDialog(owner, "Engine Preferences");
+      dialog = new JDialog(owner, Texts.t("Engine Preferences"));
       dialog.setContentPane(newContentPane());
       dialog.setMinimumSize(new Dimension(400, 50));
       dialog.pack();
@@ -89,7 +90,7 @@ public enum SettingsWindow {
         .forEach(
             settingType ->
                 tabbedPane.add(
-                    settingType.tabTitle, buildTabPanel(getSettingsByType(settingType))));
+                    Texts.t(settingType.tabTitle), buildTabPanel(getSettingsByType(settingType))));
 
     return new JPanelBuilder()
         .border(10)
@@ -124,7 +125,7 @@ public enum SettingsWindow {
               setting, ClientSettingSwingUiBinding::newSelectionComponent);
       final int topInset = (row == 0) ? 0 : 10;
       panel.add(
-          JLabelBuilder.builder().text(setting.getTitle()).build(),
+          JLabelBuilder.builder().text(Texts.t(setting.getTitle())).build(),
           new GridBagConstraints(
               0,
               row,
@@ -154,7 +155,7 @@ public enum SettingsWindow {
       panel.add(
           new JScrollPaneBuilder(
                   JTextAreaBuilder.builder()
-                      .text(setting.getDescription())
+                      .text(Texts.t(setting.getDescription()))
                       .rows(2)
                       .readOnly()
                       .build())
@@ -201,19 +202,19 @@ public enum SettingsWindow {
         .horizontalAlignmentCenter()
         .boxLayoutHorizontal()
         .addHorizontalGlue()
-        .add(new JButtonBuilder().title("Save").actionListener(this::saveSettings).build())
+        .add(new JButtonBuilder().title(Texts.t("Save")).actionListener(this::saveSettings).build())
         .addHorizontalStrut(5)
-        .add(new JButtonBuilder().title("Close").actionListener(this::close).build())
+        .add(new JButtonBuilder().title(Texts.t("Close")).actionListener(this::close).build())
         .addHorizontalStrut(5)
         .add(
             new JButtonBuilder()
-                .title("Reset to Saved")
+                .title(Texts.t("Reset to Saved"))
                 .actionListener(this::resetSettings)
                 .build())
         .addHorizontalStrut(5)
         .add(
             new JButtonBuilder()
-                .title("Reset to Default")
+                .title(Texts.t("Reset to Default"))
                 .actionListener(this::resetSettingsToDefault)
                 .build())
         .addHorizontalGlue()
@@ -223,7 +224,8 @@ public enum SettingsWindow {
   private void saveSettings() {
     final SaveFunction.SaveResult saveResult =
         SaveFunction.saveSettings(getSelectedSelectionComponents(), ClientSetting::flush);
-    JOptionPane.showMessageDialog(dialog, saveResult.message, "Results", saveResult.dialogType);
+    JOptionPane.showMessageDialog(
+        dialog, saveResult.message, Texts.t("Results"), saveResult.dialogType);
   }
 
   private void resetSettings() {

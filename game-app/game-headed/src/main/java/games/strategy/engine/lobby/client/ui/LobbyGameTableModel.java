@@ -9,6 +9,7 @@ import java.time.format.FormatStyle;
 import javax.swing.SwingUtilities;
 import javax.swing.table.AbstractTableModel;
 import org.triplea.http.client.lobby.game.lobby.watcher.LobbyGameListing;
+import org.triplea.i18n.Texts;
 import org.triplea.lobby.common.GameDescription;
 import org.triplea.lobby.common.LobbyGameUpdateListener;
 
@@ -59,7 +60,7 @@ class LobbyGameTableModel extends AbstractTableModel {
 
   @Override
   public String getColumnName(final int column) {
-    return Column.values()[column].toString();
+    return Texts.t(Column.values()[column].toString());
   }
 
   @Override
@@ -101,7 +102,7 @@ class LobbyGameTableModel extends AbstractTableModel {
           // Only override to "Available" before the game has started (round 0) so a bot game
           // already in progress keeps its real status instead of looking joinable-and-empty.
           (lobbyGame.getPlayerCount() == 0 && lobbyGame.getGameRound() == 0)
-              ? "Available"
+              ? Texts.t("Available")
               : lobbyGame.getStatus();
       case Comments -> lobbyGame.getComments();
       case Started -> new StartTime(lobbyGame.getEpochMilliTimeStarted());

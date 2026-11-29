@@ -23,6 +23,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.LobbyConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Sha512Hasher;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JCheckBoxBuilder;
@@ -43,18 +44,20 @@ final class LoginPanel extends JPanel {
   private final JPasswordField password = new JPasswordField();
   private final JTextField username = new JTextField();
   private final JCheckBox rememberPassword =
-      new JCheckBoxBuilder("Remember Password").bind(ClientSetting.rememberLoginPassword).build();
+      new JCheckBoxBuilder(Texts.t("Remember Password"))
+          .bind(ClientSetting.rememberLoginPassword)
+          .build();
   private final JCheckBox anonymousLogin =
-      new JCheckBoxBuilder("Login Without An Account")
+      new JCheckBoxBuilder(Texts.t("Login Without An Account"))
           .bind(ClientSetting.loginAnonymously)
           .actionListener(selected -> updateComponents())
           .build();
-  private final JButton createAccount = new JButton("Create Account");
-  private final JButton forgotPassword = new JButton("Forgot Password");
+  private final JButton createAccount = new JButton(Texts.t("Create Account"));
+  private final JButton forgotPassword = new JButton(Texts.t("Forgot Password"));
   private ReturnValue returnValue = ReturnValue.CANCEL;
-  private final JButton logon = new JButtonBuilder("Login").biggerFont().build();
-  private final JButton cancel = new JButton("Cancel");
-  private final JLabel passwordLabel = new JLabel("Password:");
+  private final JButton logon = new JButtonBuilder(Texts.t("Login")).biggerFont().build();
+  private final JButton cancel = new JButton(Texts.t("Cancel"));
+  private final JLabel passwordLabel = new JLabel(Texts.t("Password:"));
 
   LoginPanel(final LoginMode loginMode) {
     username.setText(String.valueOf(ClientSetting.lobbyLoginName.getValue().orElse(new char[0])));
@@ -71,7 +74,7 @@ final class LoginPanel extends JPanel {
     main.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
     main.setLayout(new GridBagLayout());
     main.add(
-        new JLabel("Username:"),
+        new JLabel(Texts.t("Username:")),
         new GridBagConstraints(
             0,
             0,
@@ -224,19 +227,26 @@ final class LoginPanel extends JPanel {
 
     if (optionalValidationMessage.isPresent()) {
       JOptionPane.showMessageDialog(
-          this, optionalValidationMessage.get(), "Invalid Username", JOptionPane.ERROR_MESSAGE);
+          this,
+          optionalValidationMessage.get(),
+          Texts.t("Invalid Username"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     } else if (password.getPassword().length == 0 && !anonymousLogin.isSelected()) {
       JOptionPane.showMessageDialog(
-          this, "You must enter a password", "No Password", JOptionPane.ERROR_MESSAGE);
+          this,
+          Texts.t("You must enter a password"),
+          Texts.t("No Password"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     } else if (password.getPassword().length < LobbyConstants.PASSWORD_MIN_LENGTH
         && !anonymousLogin.isSelected()) {
       JOptionPane.showMessageDialog(
           this,
           String.format(
-              "Passwords must be at least %s characters long", LobbyConstants.PASSWORD_MIN_LENGTH),
-          "Invalid Password",
+              Texts.t("Passwords must be at least %s characters long"),
+              LobbyConstants.PASSWORD_MIN_LENGTH),
+          Texts.t("Invalid Password"),
           JOptionPane.ERROR_MESSAGE);
       return;
     }

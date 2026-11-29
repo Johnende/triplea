@@ -5,3 +5,5 @@ texte/einheiten.csv
 texte/startmenue.csv
 texte/spiel.csv
 texte/aktionen.csv
+texte/netzwerk.csv
+texte/sonstiges.csv

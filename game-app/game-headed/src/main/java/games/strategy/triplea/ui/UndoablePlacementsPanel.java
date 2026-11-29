@@ -1,6 +1,7 @@
 package games.strategy.triplea.ui;
 
 import games.strategy.triplea.delegate.AbstractUndoableMove;
+import org.triplea.i18n.Texts;
 
 class UndoablePlacementsPanel extends AbstractUndoableMovesPanel {
   private static final long serialVersionUID = -8905646288832196354L;
@@ -11,7 +12,7 @@ class UndoablePlacementsPanel extends AbstractUndoableMovesPanel {
 
   @Override
   protected String getLabelText() {
-    return "Placements:";
+    return Texts.t("Placements:");
   }
 
   @Override

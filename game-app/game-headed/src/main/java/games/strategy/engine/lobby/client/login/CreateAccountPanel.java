@@ -26,6 +26,7 @@ import javax.swing.JTextField;
 import org.triplea.domain.data.PlayerEmailValidation;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.LobbyConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Sha512Hasher;
 import org.triplea.swing.JCheckBoxBuilder;
 import org.triplea.swing.JTextFieldBuilder;
@@ -64,7 +65,7 @@ public final class CreateAccountPanel extends JPanel {
     main.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
     main.setLayout(new GridBagLayout());
     main.add(
-        new JLabel("Username:"),
+        new JLabel(Texts.t("Username:")),
         new GridBagConstraints(
             0,
             0,
@@ -92,7 +93,7 @@ public final class CreateAccountPanel extends JPanel {
             0,
             0));
     main.add(
-        new JLabel("Password:"),
+        new JLabel(Texts.t("Password:")),
         new GridBagConstraints(
             0,
             1,
@@ -120,7 +121,7 @@ public final class CreateAccountPanel extends JPanel {
             0,
             0));
     main.add(
-        new JLabel("Confirm Password:"),
+        new JLabel(Texts.t("Confirm Password:")),
         new GridBagConstraints(
             0,
             2,
@@ -148,7 +149,7 @@ public final class CreateAccountPanel extends JPanel {
             0,
             0));
     main.add(
-        new JLabel("Email:"),
+        new JLabel(Texts.t("Email:")),
         new GridBagConstraints(
             0,
             3,
@@ -190,7 +191,9 @@ public final class CreateAccountPanel extends JPanel {
             0,
             0));
     final JCheckBox rememberPasswordCheckbox =
-        new JCheckBoxBuilder("Remember Password").bind(ClientSetting.rememberLoginPassword).build();
+        new JCheckBoxBuilder(Texts.t("Remember Password"))
+            .bind(ClientSetting.rememberLoginPassword)
+            .build();
     main.add(
         rememberPasswordCheckbox,
         new GridBagConstraints(
@@ -231,7 +234,7 @@ public final class CreateAccountPanel extends JPanel {
     final JButton okButton = new JButton("OK");
     okButton.setEnabled(false);
     buttons.add(okButton);
-    final JButton cancelButton = new JButton("Cancel");
+    final JButton cancelButton = new JButton(Texts.t("Cancel"));
     buttons.add(cancelButton);
 
     cancelButton.addActionListener(e -> close());
@@ -257,7 +260,8 @@ public final class CreateAccountPanel extends JPanel {
                           if (valid) {
                             validationLabel.setText(" ");
                             okButton.setEnabled(true);
-                            okButton.setToolTipText("Click to create an account and login");
+                            okButton.setToolTipText(
+                                Texts.t("Click to create an account and login"));
                           } else {
                             okButton.setEnabled(false);
 
@@ -281,19 +285,20 @@ public final class CreateAccountPanel extends JPanel {
 
   private Optional<String> validationMessage() {
     if (!Arrays.equals(passwordField.getPassword(), passwordConfirmField.getPassword())) {
-      return Optional.of("Passwords must match");
+      return Optional.of(Texts.t("Passwords must match"));
     } else if (!PlayerEmailValidation.isValid(emailField.getText())) {
-      return Optional.of("Email must be valid");
+      return Optional.of(Texts.t("Email must be valid"));
     } else if (!UserName.isValid(usernameField.getText())) {
       return UserName.validate(usernameField.getText());
     } else if (emailField.getText().isEmpty()) {
-      return Optional.of("You must enter an email");
+      return Optional.of(Texts.t("You must enter an email"));
     } else if (passwordField.getPassword().length == 0) {
-      return Optional.of("You must enter a password");
+      return Optional.of(Texts.t("You must enter a password"));
     } else if (passwordField.getPassword().length < ACCOUNT_PASSWORD_MIN_LENGTH) {
       return Optional.of(
           String.format(
-              "Passwords must be at least %s characters long", LobbyConstants.PASSWORD_MIN_LENGTH));
+              Texts.t("Passwords must be at least %s characters long"),
+              LobbyConstants.PASSWORD_MIN_LENGTH));
     }
     return Optional.empty();
   }

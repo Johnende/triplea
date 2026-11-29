@@ -12,6 +12,7 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JMenuBuilder;
 import org.triplea.swing.JMenuItemBuilder;
 import org.triplea.swing.key.binding.KeyCode;
@@ -57,7 +58,7 @@ public final class TripleAMenuBar {
 
   private static JMenu getLobbyMenu(
       final TripleAFrame frame, final InGameLobbyWatcherWrapper watcher) {
-    return new JMenuBuilder("Lobby", Mnemonic.LOBBY.getMnemonicCode())
+    return new JMenuBuilder(Texts.t("Lobby"), Mnemonic.LOBBY.getMnemonicCode())
         .addMenuItem(new JMenuItemBuilder(new EditGameCommentAction(watcher, frame), KeyCode.E))
         .addMenuItem(new JMenuItemBuilder(new RemoveGameFromLobbyAction(watcher), KeyCode.R))
         .build();

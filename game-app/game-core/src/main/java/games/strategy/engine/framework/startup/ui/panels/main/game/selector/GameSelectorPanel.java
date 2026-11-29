@@ -33,6 +33,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import org.triplea.config.product.ProductVersionReader;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.DialogBuilder;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.SwingAction;
@@ -55,22 +56,23 @@ public final class GameSelectorPanel extends JPanel implements Observer {
 
   private final JButton loadNewGame =
       new JButtonBuilder()
-          .title("Select Game")
-          .toolTip("Start a new game (autosaves on bot servers will appear here)")
+          .title(Texts.t("Select Game"))
+          .toolTip(Texts.t("Start a new game (autosaves on bot servers will appear here)"))
           .build();
 
   private final JButton loadSavedGame =
       new JButtonBuilder()
-          .title("Saved Game")
-          .toolTip("Open a game saved on your computer.")
+          .title(Texts.t("Saved Game"))
+          .toolTip(Texts.t("Open a game saved on your computer."))
           .build();
 
   private final JButton mapOptions =
       new JButtonBuilder()
-          .title("Game Options")
+          .title(Texts.t("Game Options"))
           .toolTip(
-              "<html>Set options for the currently selected game, <br>such as enabling/disabling "
-                  + "Low Luck, or Technology</html>")
+              Texts.t(
+                  "<html>Set options for the currently selected game, <br>such as "
+                      + "enabling/disabling Low Luck, or Technology</html>"))
           .build();
 
   public GameSelectorPanel(final GameSelectorModel model) {
@@ -96,27 +98,27 @@ public final class GameSelectorPanel extends JPanel implements Observer {
             .build());
     row++;
 
-    add(new JLabel("Java Version:"), buildGridCell(0, row, new Insets(10, 10, 3, 5)));
+    add(new JLabel(Texts.t("Java Version:")), buildGridCell(0, row, new Insets(10, 10, 3, 5)));
     add(
         new JLabel(SystemProperties.getJavaVersion()),
         buildGridCell(1, row, new Insets(10, 0, 3, 0)));
     row++;
 
-    add(new JLabel("Engine Version:"), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
+    add(new JLabel(Texts.t("Engine Version:")), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
     add(
         new JLabel(ProductVersionReader.getCurrentVersion().toString()),
         buildGridCell(1, row, new Insets(0, 0, 3, 0)));
     row++;
 
-    add(new JLabel("Game Name:"), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
+    add(new JLabel(Texts.t("Game Name:")), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
     add(nameText, buildGridCell(1, row, new Insets(0, 0, 3, 0)));
     row++;
 
-    add(new JLabel("Game Round:"), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
+    add(new JLabel(Texts.t("Game Round:")), buildGridCell(0, row, new Insets(0, 10, 3, 5)));
     add(roundText, buildGridCell(1, row, new Insets(0, 0, 3, 0)));
     row++;
 
-    add(new JLabel("Loaded Savegame:"), buildGridCell(0, row, new Insets(20, 10, 3, 5)));
+    add(new JLabel(Texts.t("Loaded Savegame:")), buildGridCell(0, row, new Insets(20, 10, 3, 5)));
     row++;
 
     add(saveGameText, buildGridRow(0, row, new Insets(0, 10, 3, 5)));
@@ -130,8 +132,8 @@ public final class GameSelectorPanel extends JPanel implements Observer {
 
     final JButton downloadMapButton =
         new JButtonBuilder()
-            .title("Download Maps")
-            .toolTip("Click this button to install additional maps")
+            .title(Texts.t("Download Maps"))
+            .toolTip(Texts.t("Click this button to install additional maps"))
             .actionListener(DownloadMapsWindow::showDownloadMapsWindow)
             .build();
     add(downloadMapButton, buildGridRow(0, row, new Insets(0, 10, 10, 10)));
@@ -239,13 +241,13 @@ public final class GameSelectorPanel extends JPanel implements Observer {
     scroll.setBorder(null);
     scroll.getViewport().setBorder(null);
     final JOptionPane pane = new JOptionPane(scroll, JOptionPane.PLAIN_MESSAGE);
-    final String ok = "OK";
-    final String cancel = "Cancel";
-    final String makeDefault = "Make Default";
-    final String reset = "Reset";
+    final String ok = Texts.t("OK");
+    final String cancel = Texts.t("Cancel");
+    final String makeDefault = Texts.t("Make Default");
+    final String reset = Texts.t("Reset");
     pane.setOptions(new Object[] {ok, makeDefault, reset, cancel});
     final JDialog window =
-        pane.createDialog(JOptionPane.getFrameForComponent(this), "Game Options");
+        pane.createDialog(JOptionPane.getFrameForComponent(this), Texts.t("Game Options"));
     window.setVisible(true);
     final Object buttonPressed = pane.getValue();
     if (buttonPressed == null || buttonPressed.equals(cancel)) {
@@ -307,8 +309,8 @@ public final class GameSelectorPanel extends JPanel implements Observer {
             file ->
                 DialogBuilder.builder()
                     .parent(this)
-                    .title("Save Game File Not Found")
-                    .errorMessage("File does not exist: " + file.toAbsolutePath())
+                    .title(Texts.t("Save Game File Not Found"))
+                    .errorMessage(Texts.t("File does not exist: {0}", file.toAbsolutePath()))
                     .showDialog())
         .build()
         .selectGameFile(JOptionPane.getFrameForComponent(this))
@@ -317,21 +319,23 @@ public final class GameSelectorPanel extends JPanel implements Observer {
 
   public void loadSaveFile(final Path file) {
     TaskRunner.builder()
-        .waitDialogTitle("Loading Save Game")
+        .waitDialogTitle(Texts.t("Loading Save Game"))
         .exceptionHandler(
             e ->
                 SwingComponents.showDialogWithLinks(
                     DialogWithLinksParams.builder()
-                        .title("Failed To Load Save Game")
+                        .title(Texts.t("Failed To Load Save Game"))
                         .dialogType(DialogWithLinksTypes.ERROR)
                         .dialogText(
                             String.format(
-                                "<html>Error: %s<br/><br/>"
-                                    + "If this is not expected, please "
-                                    + "file a <a href=%s>bug report</a><br/>"
-                                    + "and attach the error message above and the "
-                                    + "save game you are trying to load.",
-                                e.getMessage(), UrlConstants.GITHUB_ISSUES))
+                                Texts.t(
+                                    "<html>Error: %s<br/><br/>"
+                                        + "If this is not expected, please "
+                                        + "file a <a href=%s>bug report</a><br/>"
+                                        + "and attach the error message above and the "
+                                        + "save game you are trying to load."),
+                                e.getMessage(),
+                                UrlConstants.GITHUB_ISSUES))
                         .build()))
         .build()
         .run(
@@ -346,7 +350,7 @@ public final class GameSelectorPanel extends JPanel implements Observer {
     try {
       final InstalledMapsListing installedMapsListing =
           BackgroundTaskRunner.runInBackgroundAndReturn(
-              "Loading all available games...", InstalledMapsListing::parseMapFiles);
+              Texts.t("Loading all available games..."), InstalledMapsListing::parseMapFiles);
 
       GameChooser.chooseGame(
           JOptionPane.getFrameForComponent(this),
@@ -360,7 +364,7 @@ public final class GameSelectorPanel extends JPanel implements Observer {
 
   public void gameSelected(final Path gameFile) {
     BackgroundTaskRunner.runInBackground(
-        "Loading map...",
+        Texts.t("Loading map..."),
         () -> {
           if (model.loadMap(gameFile)) {
             setOriginalPropertiesMap(model.getGameData());

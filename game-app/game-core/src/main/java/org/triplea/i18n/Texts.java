@@ -52,6 +52,7 @@ public final class Texts {
 
   private static final Set<String> reportedMissing = ConcurrentHashMap.newKeySet();
   @Nullable private static volatile Translations translations;
+  @Nullable private static volatile String languageInUse;
 
   private Texts() {}
 
@@ -85,8 +86,25 @@ public final class Texts {
     return languages;
   }
 
-  /** Code of the language in use: the chosen one, else the system language if known, else en. */
+  /**
+   * Code of the language in use: the chosen one, else the system language if known, else en. After
+   * {@link #fixLanguageForThisRun()} it no longer follows the setting.
+   */
   public static String currentLanguage() {
+    final String fixed = languageInUse;
+    return fixed != null ? fixed : determineLanguage();
+  }
+
+  /**
+   * Called once at program start, after the client settings are read: a changed language setting
+   * then takes effect after a restart, so texts shown before and after the change stay in one
+   * language.
+   */
+  public static void fixLanguageForThisRun() {
+    languageInUse = determineLanguage();
+  }
+
+  private static String determineLanguage() {
     final String chosen = chosenLanguage();
     final Set<String> known = translations().byLanguage.keySet();
     if (!chosen.isBlank()) {
@@ -238,7 +256,8 @@ public final class Texts {
       result.put(header.get(column).toLowerCase(Locale.ROOT), new HashMap<>());
     }
     for (final List<String> row : rows.subList(1, rows.size())) {
-      if (row.isEmpty() || row.getFirst().isEmpty() || row.getFirst().startsWith("#")) {
+      // "# ..." is a comment line; "#Rounds" is a text
+      if (row.isEmpty() || row.getFirst().isEmpty() || row.getFirst().startsWith("# ")) {
         continue;
       }
       for (int column = 1; column < Math.min(row.size(), header.size()); column++) {

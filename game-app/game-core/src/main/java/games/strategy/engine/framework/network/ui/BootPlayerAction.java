@@ -9,6 +9,7 @@ import javax.swing.AbstractAction;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;
+import org.triplea.i18n.Texts;
 
 /** An action for booting a player from a network game. */
 public class BootPlayerAction extends AbstractAction {
@@ -17,7 +18,7 @@ public class BootPlayerAction extends AbstractAction {
   private final IServerMessenger messenger;
 
   public BootPlayerAction(final Component parent, final IServerMessenger messenger) {
-    super("Remove Player");
+    super(Texts.t("Remove Player"));
     this.parent = JOptionPane.getFrameForComponent(parent);
     this.messenger = messenger;
   }
@@ -34,12 +35,15 @@ public class BootPlayerAction extends AbstractAction {
     }
     if (model.getSize() == 1) {
       JOptionPane.showMessageDialog(
-          parent, "No remote players", "No Remote Players", JOptionPane.ERROR_MESSAGE);
+          parent,
+          Texts.t("No remote players"),
+          Texts.t("No Remote Players"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     }
     final int selectedOption =
         JOptionPane.showConfirmDialog(
-            parent, combo, "Select player to remove", JOptionPane.OK_CANCEL_OPTION);
+            parent, combo, Texts.t("Select player to remove"), JOptionPane.OK_CANCEL_OPTION);
     if (selectedOption != JOptionPane.OK_OPTION) {
       return;
     }

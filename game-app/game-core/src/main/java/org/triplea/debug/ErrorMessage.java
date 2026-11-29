@@ -14,6 +14,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
 import org.triplea.debug.error.reporting.UploadDecisionModule;
 import org.triplea.http.client.error.report.ErrorReportClient;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JEditorPaneWithClickableLinks;
 import org.triplea.swing.JFrameBuilder;
@@ -41,15 +42,15 @@ public enum ErrorMessage {
 
   private final JButton uploadButton =
       new JButtonBuilder()
-          .title("Report To TripleA")
-          .toolTip("Upload error report to TripleA support.")
+          .title(Texts.t("Report To TripleA"))
+          .toolTip(Texts.t("Upload error report to TripleA support."))
           .build();
 
   ErrorMessage() {
     errorMessagePane.setBorder(new EmptyBorder(5, 20, 5, 10));
     windowReference =
         new JFrameBuilder()
-            .title(("Error"))
+            .title(Texts.t("Error"))
             .iconImage(EngineImageLoader.loadFrameIcon())
             .alwaysOnTop()
             .minSize(350, 150)

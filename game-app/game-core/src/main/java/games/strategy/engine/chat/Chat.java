@@ -19,6 +19,7 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.web.socket.messages.envelopes.chat.ChatParticipant;
+import org.triplea.i18n.Texts;
 
 /**
  * chat logic.
@@ -102,7 +103,8 @@ public class Chat implements ChatClient {
     chatters.add(chatParticipant);
     updateConnections();
     chatMessageListeners.forEach(
-        listener -> listener.playerJoined(chatParticipant.getUserName() + " has joined"));
+        listener ->
+            listener.playerJoined(Texts.t("{0} has joined", chatParticipant.getUserName())));
   }
 
   @Override
@@ -113,7 +115,7 @@ public class Chat implements ChatClient {
               chatters.remove(node);
               updateConnections();
               chatMessageListeners.forEach(
-                  listener -> listener.playerLeft(node.getUserName() + " has left"));
+                  listener -> listener.playerLeft(Texts.t("{0} has left", node.getUserName())));
             });
   }
 

@@ -10,6 +10,7 @@ import org.triplea.domain.data.PlayerChatId;
 import org.triplea.domain.data.UserName;
 import org.triplea.http.client.lobby.moderator.PlayerSummary;
 import org.triplea.http.client.web.socket.client.connections.PlayerToLobbyConnection;
+import org.triplea.i18n.Texts;
 import org.triplea.java.concurrency.AsyncRunner;
 import org.triplea.swing.SwingAction;
 
@@ -28,7 +29,7 @@ public class ShowPlayerInformationAction {
 
   public Action toSwingAction() {
     return SwingAction.of(
-        "Show Player Info",
+        Texts.t("Show Player Info"),
         () ->
             AsyncRunner.runAsync(this::fetchPlayerInfoAndShowDisplay)
                 .exceptionally(this::logFetchError));

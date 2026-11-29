@@ -19,6 +19,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.TitledBorder;
 import org.triplea.awt.OpenFileUtility;
 import org.triplea.domain.data.PlayerEmailValidation;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.DocumentListenerBuilder;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JTextFieldBuilder;
@@ -31,36 +32,38 @@ public class DiceServerEditor extends JPanel {
   private static final long serialVersionUID = -451810815037661114L;
   public static final int ADDRESS_FIELD_MAX_LENGTH = 512;
   private final JButton registerButton =
-      new JButtonBuilder("Register")
+      new JButtonBuilder(Texts.t("Register"))
           .actionListener(() -> OpenFileUtility.openUrl(this, UrlConstants.MARTI_REGISTRATION))
           .toolTip(
-              "<html>Opens email registration page to register with MARTI dice-roller.<br>"
-                  + "Needs to be done once before MARTI dice server can be used.</html>")
+              Texts.t(
+                  "<html>Opens email registration page to register with MARTI dice-roller.<br>"
+                      + "Needs to be done once before MARTI dice server can be used.</html>"))
           .build();
   private final JButton helpButton =
-      new JButtonBuilder("Help")
+      new JButtonBuilder(Texts.t("Help"))
           .actionListener(
               () ->
                   JOptionPane.showMessageDialog(
                       this,
                       new JLabel(
-                          "<html><p style='width: 400px;'>"
-                              + "Enter your email address in the \"To\" field, and your "
-                              + "opponent's in the \"CC\" field. Click the register "
-                              + "button to register your email addresses, this must be done "
-                              + "to receive dice emails."
-                              + "</p></html>"),
-                      "Dice Server Help",
+                          Texts.t(
+                              "<html><p style='width: 400px;'>"
+                                  + "Enter your email address in the \"To\" field, and your "
+                                  + "opponent's in the \"CC\" field. Click the register "
+                                  + "button to register your email addresses, this must be done "
+                                  + "to receive dice emails."
+                                  + "</p></html>")),
+                      Texts.t("Dice Server Help"),
                       JOptionPane.INFORMATION_MESSAGE))
-          .toolTip("Click this button to show help text")
+          .toolTip(Texts.t("Click this button to show help text"))
           .build();
-  private final JButton testDiceButton = new JButton("Test Server");
+  private final JButton testDiceButton = new JButton(Texts.t("Test Server"));
   private final JTextField toAddress =
       JTextFieldBuilder.builder().maxLength(ADDRESS_FIELD_MAX_LENGTH).build();
   private final JTextField ccAddress =
       JTextFieldBuilder.builder().maxLength(ADDRESS_FIELD_MAX_LENGTH).build();
-  private final JLabel toLabel = new JLabel("To:");
-  private final JLabel ccLabel = new JLabel("Cc:");
+  private final JLabel toLabel = new JLabel(Texts.t("To:"));
+  private final JLabel ccLabel = new JLabel(Texts.t("Cc:"));
   private final Runnable readyCallback;
 
   public DiceServerEditor(final Runnable readyCallback) {
@@ -70,7 +73,7 @@ public class DiceServerEditor extends JPanel {
 
     final JPanel diceRollerOptions = new JPanel();
     diceRollerOptions.setLayout(new GridBagLayout());
-    diceRollerOptions.setBorder(new TitledBorder("Dice Server Options"));
+    diceRollerOptions.setBorder(new TitledBorder(Texts.t("Dice Server Options")));
     add(diceRollerOptions);
 
     int row = 0;
@@ -79,7 +82,7 @@ public class DiceServerEditor extends JPanel {
         .getValueOrThrow()
         .equals(ClientSetting.diceRollerUri.getDefaultValue().orElseThrow())) {
       diceRollerOptions.add(
-          new JLabel("Dice Server"),
+          new JLabel(Texts.t("Dice Server")),
           new GridBagConstraints(
               0,
               row,
@@ -236,8 +239,8 @@ public class DiceServerEditor extends JPanel {
     testDiceButton.setEnabled(allValid);
     testDiceButton.setToolTipText(
         allValid
-            ? "Send a verified dice roll test email"
-            : "First enter a valid 'to' and 'cc' email address");
+            ? Texts.t("Send a verified dice roll test email")
+            : Texts.t("First enter a valid 'to' and 'cc' email address"));
 
     SwingUtilities.invokeLater(
         () -> {

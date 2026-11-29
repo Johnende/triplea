@@ -26,6 +26,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.sound.SoundPath;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
@@ -45,12 +46,13 @@ public class UserActionPanel extends ActionPanel {
    * trigger waitForRelease().
    */
   private final Action selectUserActionAction =
-      new AbstractAction("Take Action...") {
+      new AbstractAction(Texts.t("Take Action...")) {
         @Serial private static final long serialVersionUID = 2389485901611958851L;
 
         @Override
         public void actionPerformed(final ActionEvent event) {
-          final JDialog userChoiceDialog = new JDialog(frame, "Actions and Operations", true);
+          final JDialog userChoiceDialog =
+              new JDialog(frame, Texts.t("Actions and Operations"), true);
 
           final JPanel userChoicePanel = new JPanel();
           userChoicePanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
@@ -76,7 +78,8 @@ public class UserActionPanel extends ActionPanel {
                   0));
 
           final JButton noActionButton =
-              new JButton(SwingAction.of("No Actions", e -> userChoiceDialog.setVisible(false)));
+              new JButton(
+                  SwingAction.of(Texts.t("No Actions"), e -> userChoiceDialog.setVisible(false)));
           SwingUtilities.invokeLater(noActionButton::requestFocusInWindow);
           userChoicePanel.add(
               noActionButton,
@@ -118,7 +121,7 @@ public class UserActionPanel extends ActionPanel {
     SwingUtilities.invokeLater(
         () -> {
           removeAll();
-          actionLabel.setText(gamePlayer.getName() + " Actions and Operations");
+          actionLabel.setText(Texts.t("{0} Actions and Operations", gamePlayer.getName()));
           add(SwingComponents.leftBox(actionLabel));
 
           selectUserActionButton = new JButton(selectUserActionAction);
@@ -137,8 +140,8 @@ public class UserActionPanel extends ActionPanel {
     if (!firstRun
         || JOptionPane.showConfirmDialog(
                 JOptionPane.getFrameForComponent(UserActionPanel.this),
-                "Are you sure you don't want to do anything?",
-                "End Actions",
+                Texts.t("Are you sure you don't want to do anything?"),
+                Texts.t("End Actions"),
                 JOptionPane.YES_NO_OPTION)
             == JOptionPane.YES_OPTION) {
       choice = null;

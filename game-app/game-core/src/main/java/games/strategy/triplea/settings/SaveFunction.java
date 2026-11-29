@@ -7,6 +7,7 @@ import javax.annotation.Nullable;
 import javax.swing.JComponent;
 import javax.swing.JOptionPane;
 import lombok.AllArgsConstructor;
+import org.triplea.i18n.Texts;
 
 /**
  * Executes a 'save' action.
@@ -74,7 +75,7 @@ final class SaveFunction {
     final String fail = failMsg.toString();
 
     if (success.isEmpty() && fail.isEmpty()) {
-      return new SaveResult("No changes saved", JOptionPane.WARNING_MESSAGE);
+      return new SaveResult(Texts.t("No changes saved"), JOptionPane.WARNING_MESSAGE);
     }
     if (!success.isEmpty() && !fail.isEmpty()) {
       return new SaveResult(

@@ -154,6 +154,7 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.tree.DefaultMutableTreeNode;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.java.collections.CollectionUtils;
@@ -250,7 +251,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
   @Getter
   private final Action showHistoryAction =
       SwingAction.of(
-          "Show history",
+          Texts.t("Show history"),
           e -> {
             if (!inHistory.get()) {
               showHistoryOffEdt();
@@ -260,7 +261,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
 
   @Getter
   private final Action showGameAction =
-      new AbstractAction("Show current game") {
+      new AbstractAction(Texts.t("Show current game")) {
         @Serial private static final long serialVersionUID = -7551760679570164254L;
 
         {
@@ -468,7 +469,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
             g.setColor(new Color(255, 255, 255, 175));
             final Dimension size = mapPanel.getSize();
             g.drawString(
-                "Edit Mode",
+                Texts.t("Edit Mode"),
                 (int) ((size.getWidth() - 200) / 2),
                 (int) ((size.getHeight() - 100) / 2));
           }
@@ -542,27 +543,27 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
 
   private void addTabs(HistoryDetailsPanel historyDetailPanel) {
     if (historyDetailPanel != null) {
-      tabsPanel.add("History", historyDetailPanel);
+      tabsPanel.add(Texts.t("History"), historyDetailPanel);
     } else {
-      addTab("Actions", actionButtonsPanel, KeyCode.C);
+      addTab(Texts.t("Actions"), actionButtonsPanel, KeyCode.C);
     }
-    addTab("Players", statsPanel, KeyCode.P);
+    addTab(Texts.t("Players"), statsPanel, KeyCode.P);
     if (!TechAdvance.getTechAdvances(data.getTechnologyFrontier(), null).isEmpty()) {
-      addTab("Technology", technologyPanel, KeyCode.Y);
+      addTab(Texts.t("Technology"), technologyPanel, KeyCode.Y);
     }
-    addTab("Resources", economyPanel, KeyCode.R);
+    addTab(Texts.t("Resources"), economyPanel, KeyCode.R);
     if (objectivePanel != null) {
       String objectivePanelName = new ObjectiveProperties(uiContext.getResourceLoader()).getName();
       addTab(objectivePanelName, objectivePanel, KeyCode.O);
     }
-    addTab("Territory", territoryDetailPanel, KeyCode.T);
+    addTab(Texts.t("Territory"), territoryDetailPanel, KeyCode.T);
     if (mapPanel.getEditMode()) {
       showEditMode();
     }
   }
 
   private void addTab(final String title, final Component component, final KeyCode hotkey) {
-    tabsPanel.addTab(title, null, component, "Hotkey: CTRL+" + hotkey);
+    tabsPanel.addTab(title, null, component, Texts.t("Hotkey: CTRL+{0}", hotkey));
     SwingKeyBinding.addKeyBindingWithMetaAndCtrlMasks(
         this,
         hotkey,
@@ -599,8 +600,8 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
       final boolean confirmed =
           EventThreadJOptionPane.showConfirmDialog(
               this,
-              "Are you sure you want to exit TripleA?\nUnsaved game data will be lost.",
-              "Exit Program",
+              Texts.t("Are you sure you want to exit TripleA?\nUnsaved game data will be lost."),
+              Texts.t("Exit Program"),
               ConfirmDialogType.YES_NO);
       if (!confirmed) {
         return false;
@@ -620,8 +621,9 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     final boolean confirmed =
         EventThreadJOptionPane.showConfirmDialog(
             this,
-            "Are you sure you want to leave the current game?\nUnsaved game data will be lost.",
-            "Leave Game",
+            Texts.t(
+                "Are you sure you want to leave the current game?\nUnsaved game data will be lost."),
+            Texts.t("Leave Game"),
             ConfirmDialogType.YES_NO);
     if (!confirmed) {
       return;
@@ -912,7 +914,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
   public void notifyErrorOffEdt(final String message) {
     final String displayMessage =
         LocalizeHtml.localizeImgLinksInHtml(message, uiContext.getMapLocation());
-    showMessageDialogOffEdt(displayMessage, "Error", JOptionPane.ERROR_MESSAGE);
+    showMessageDialogOffEdt(displayMessage, Texts.t("Error"), JOptionPane.ERROR_MESSAGE);
   }
 
   private void showMessageDialogOffEdt(String displayMessage, String title, int type) {
@@ -940,17 +942,12 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
    */
   public boolean getStrategicBombingRaid(final Territory location) {
     messageAndDialogThreadPool.waitForAll();
-    final String message =
-        (Properties.getRaidsMayBePreceededByAirBattles(data.getProperties())
-                ? "Bomb/Escort"
-                : "Bomb")
-            + " in "
-            + location.getName();
     final String bomb =
         (Properties.getRaidsMayBePreceededByAirBattles(data.getProperties())
-            ? "Bomb/Escort"
-            : "Bomb");
-    final String normal = "Attack";
+            ? Texts.t("Bomb/Escort")
+            : Texts.t("Bomb"));
+    final String message = Texts.t("{0} in {1}", bomb, location.getName());
+    final String normal = Texts.t("Attack");
     final String[] choices = {bomb, normal};
     int choice = -1;
     while (choice < 0 || choice > 1) {
@@ -958,7 +955,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           EventThreadJOptionPane.showOptionDialog(
               this,
               message,
-              "Bomb?",
+              Texts.t("Bomb?"),
               JOptionPane.OK_CANCEL_OPTION,
               JOptionPane.INFORMATION_MESSAGE,
               null,
@@ -986,7 +983,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     }
     messageAndDialogThreadPool.waitForAll();
     final AtomicReference<Unit> selected = new AtomicReference<>();
-    final String message = "Select bombing target in " + territory.getName();
+    final String message = Texts.t("Select bombing target in {0}", territory.getName());
     final Supplier<Tuple<JPanel, JList<Unit>>> action =
         () -> {
           final JList<Unit> list = new JList<>(SwingComponents.newListModel(potentialTargets));
@@ -997,7 +994,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           panel.setLayout(new BorderLayout());
           if (bombers != null) {
             panel.add(
-                new JLabel("For Units: " + MyFormatter.unitsToTextNoOwner(bombers)),
+                new JLabel(Texts.t("For Units: {0}", MyFormatter.unitsToTextNoOwner(bombers))),
                 BorderLayout.NORTH);
           }
           final JScrollPane scroll = new JScrollPane(list);
@@ -1010,7 +1007,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
             comps -> {
               final JPanel panel = comps.getFirst();
               final JList<?> list = comps.getSecond();
-              final String[] options = {"OK", "Cancel"};
+              final String[] options = {Texts.t("OK"), Texts.t("Cancel")};
               final int selection =
                   EventThreadJOptionPane.showOptionDialog(
                       this,
@@ -1126,10 +1123,11 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
         .result
         .map(
             panel -> {
-              final String[] options = {"OK"};
+              final String[] options = {Texts.t("OK")};
               final String title =
-                  "Select territory for air units to land, current territory is "
-                      + currentTerritory.getName();
+                  Texts.t(
+                      "Select territory for air units to land, current territory is {0}",
+                      currentTerritory.getName());
               EventThreadJOptionPane.showOptionDialog(
                   this,
                   panel,
@@ -1211,13 +1209,14 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
               new IndividualUnitPanelGrouped(
                   possibleUnitsToAttackFromTerritoryName,
                   uiContext,
-                  "Select Units to Suicide Attack using " + attackResourceToken.getName(),
+                  Texts.t(
+                      "Select Units to Suicide Attack using {0}", attackResourceToken.getName()),
                   maxNumberOfAttacksAllowed,
                   true,
                   false);
           unitPanels.add(unitPanel);
-          final String optionAttack = "Attack";
-          final String optionNone = "None";
+          final String optionAttack = Texts.t("Attack");
+          final String optionNone = Texts.t("None");
           final Object[] options = {optionAttack, optionNone};
           final JOptionPane optionPane =
               new JOptionPane(
@@ -1230,7 +1229,8 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           final JDialog dialog =
               new JDialog(
                   (Frame) getParent(),
-                  "Select units to Suicide Attack using " + attackResourceToken.getName());
+                  Texts.t(
+                      "Select units to Suicide Attack using {0}", attackResourceToken.getName()));
           dialog.setContentPane(optionPane);
           dialog.setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
           dialog.setLocationRelativeTo(getParent());
@@ -1329,13 +1329,13 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
         () -> {
           mapPanel.centerOn(scrambleTo);
           final JDialog dialog =
-              new JDialog(this, "Select units to scramble to " + scrambleTo.getName());
+              new JDialog(this, Texts.t("Select units to scramble to {0}", scrambleTo.getName()));
           final JPanel panel = new JPanel();
           panel.setLayout(new BorderLayout());
-          final JButton scrambleButton = new JButton("Scramble");
+          final JButton scrambleButton = new JButton(Texts.t("Scramble"));
           scrambleButton.addActionListener(
               e -> getOptionPane((JComponent) e.getSource()).setValue(scrambleButton));
-          final JButton noneButton = new JButton("None");
+          final JButton noneButton = new JButton(Texts.t("None"));
           noneButton.addActionListener(
               e -> getOptionPane((JComponent) e.getSource()).setValue(noneButton));
           final Object[] options = {scrambleButton, noneButton};
@@ -1347,7 +1347,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
                   null,
                   options,
                   options[1]);
-          final JLabel whereTo = new JLabel("Scramble To: " + scrambleTo.getName());
+          final JLabel whereTo = new JLabel(Texts.t("Scramble To: {0}", scrambleTo.getName()));
           whereTo.setFont(new Font(MapImage.FONT_FAMILY_DEFAULT, Font.ITALIC, UIScale.scale(12)));
           panel.add(whereTo, BorderLayout.NORTH);
           final JPanel panel2 = new JPanel();
@@ -1359,7 +1359,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
             final JPanel panelChooser = new JPanel();
             panelChooser.setLayout(new BoxLayout(panelChooser, BoxLayout.Y_AXIS));
             panelChooser.setBorder(BorderFactory.createLineBorder(getBackground()));
-            final JLabel whereFrom = new JLabel("From: " + from.getName());
+            final JLabel whereFrom = new JLabel(Texts.t("From: {0}", from.getName()));
             whereFrom.setHorizontalAlignment(SwingConstants.LEFT);
             whereFrom.setFont(new Font(MapImage.FONT_FAMILY_DEFAULT, Font.BOLD, UIScale.scale(12)));
             panelChooser.add(whereFrom);
@@ -1508,7 +1508,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           final JPanel panelChooser = new JPanel();
           panelChooser.setLayout(new BoxLayout(panelChooser, BoxLayout.Y_AXIS));
           panelChooser.setBorder(BorderFactory.createLineBorder(getBackground()));
-          final JLabel whereFrom = new JLabel("From: " + current.getName());
+          final JLabel whereFrom = new JLabel(Texts.t("From: {0}", current.getName()));
           whereFrom.setHorizontalAlignment(SwingConstants.LEFT);
           whereFrom.setFont(new Font(MapImage.FONT_FAMILY_DEFAULT, Font.BOLD, UIScale.scale(12)));
           panelChooser.add(whereFrom);
@@ -1520,8 +1520,8 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           panelChooser.add(chooser);
           final JScrollPane chooserScrollPane = new JScrollPane(panelChooser);
           panel.add(chooserScrollPane, BorderLayout.CENTER);
-          final String optionSelect = "Select";
-          final String optionNone = "None";
+          final String optionSelect = Texts.t("Select");
+          final String optionNone = Texts.t("None");
           final Object[] options = {optionSelect, optionNone};
           final JOptionPane optionPane =
               new JOptionPane(
@@ -1591,7 +1591,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
       return true;
     }
     messageAndDialogThreadPool.waitForAll();
-    final StringBuilder sb = new StringBuilder("<html>Air units cannot land in:<ul> ");
+    final StringBuilder sb = new StringBuilder(Texts.t("<html>Air units cannot land in:<ul> "));
     for (final Territory t : airCantLand) {
       sb.append("<li>").append(t.getName()).append("</li>");
     }
@@ -1607,21 +1607,20 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
             .sum();
     final boolean canProduceCarriersUnderFighter = lhtrProd && carrierCount != 0;
     if (canProduceCarriersUnderFighter && carrierCount > 0) {
-      sb.append("\nYou have ")
-          .append(carrierCount)
-          .append(" ")
-          .append(MyFormatter.pluralize("carrier", carrierCount))
-          .append(" on which planes can land");
+      sb.append(
+          carrierCount == 1
+              ? Texts.t("\nYou have {0} carrier on which planes can land", carrierCount)
+              : Texts.t("\nYou have {0} carriers on which planes can land", carrierCount));
     }
-    final String ok = movePhase ? "End Move Phase" : "Kill Planes";
-    final String cancel = movePhase ? "Keep Moving" : "Change Placement";
+    final String ok = movePhase ? Texts.t("End Move Phase") : Texts.t("Kill Planes");
+    final String cancel = movePhase ? Texts.t("Keep Moving") : Texts.t("Change Placement");
     final String[] options = {cancel, ok};
     mapPanel.centerOn(CollectionUtils.getAny(airCantLand));
     final int choice =
         EventThreadJOptionPane.showOptionDialog(
             this,
             sb.toString(),
-            "Air cannot land",
+            Texts.t("Air cannot land"),
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE,
             null,
@@ -1650,16 +1649,18 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     final String message =
         unitsCantFight.stream()
             .map(DefaultNamed::getName)
-            .collect(Collectors.joining(" ", "Units in the following territories will die: ", ""));
-    final String ok = "Done Moving";
-    final String cancel = "Keep Moving";
+            .collect(
+                Collectors.joining(
+                    " ", Texts.t("Units in the following territories will die: "), ""));
+    final String ok = Texts.t("Done Moving");
+    final String cancel = Texts.t("Keep Moving");
     final String[] options = {cancel, ok};
     this.mapPanel.centerOn(CollectionUtils.getAny(unitsCantFight));
     final int choice =
         EventThreadJOptionPane.showOptionDialog(
             this,
             message,
-            "Units cannot fight",
+            Texts.t("Units cannot fight"),
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE,
             null,
@@ -1679,11 +1680,9 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     return EventThreadJOptionPane.showConfirmDialog(
         this,
         acceptanceQuestion,
-        "Accept "
-            + (politics ? "Political " : "")
-            + "Proposal from "
-            + playerSendingProposal.getName()
-            + "?",
+        politics
+            ? Texts.t("Accept Political Proposal from {0}?", playerSendingProposal.getName())
+            : Texts.t("Accept Proposal from {0}?", playerSendingProposal.getName()),
         ConfirmDialogType.YES_NO);
   }
 
@@ -1708,10 +1707,12 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           final JScrollPane scroll = new JScrollPane(list);
           panel.add(scroll, BorderLayout.CENTER);
           if (from != null) {
-            panel.add(BorderLayout.NORTH, new JLabel("Targets for rocket in " + from.getName()));
+            panel.add(
+                BorderLayout.NORTH,
+                new JLabel(Texts.t("Targets for rocket in {0}", from.getName())));
           }
-          final String[] options = {"OK", "Don't attack"};
-          final String message = "Select Rocket Target";
+          final String[] options = {Texts.t("OK"), Texts.t("Don't attack")};
+          final String message = Texts.t("Select Rocket Target");
           final int selection =
               JOptionPane.showOptionDialog(
                   TripleAFrame.this,
@@ -1748,12 +1749,12 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
                       EventThreadJOptionPane.showOptionDialog(
                           TripleAFrame.this,
                           display,
-                          "Tech roll",
+                          Texts.t("Tech roll"),
                           JOptionPane.OK_OPTION,
                           JOptionPane.PLAIN_MESSAGE,
                           null,
-                          new String[] {"OK"},
-                          "OK",
+                          new String[] {Texts.t("OK")},
+                          Texts.t("OK"),
                           getUiContext().getCountDownLatchHandler());
                     }));
   }
@@ -1980,7 +1981,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
   }
 
   private void showEditMode() {
-    tabsPanel.addTab("Edit", editPanel);
+    tabsPanel.addTab(Texts.t("Edit"), editPanel);
     if (editDelegate != null) {
       tabsPanel.setSelectedComponent(editPanel);
     }
@@ -2019,34 +2020,39 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
         new HistoryPanel(clonedGameData, historyDetailPanel, uiContext);
     final JPopupMenu popup =
         new HistoryPanelPopupMenuBuilder()
-            .add("Show Summary Log", () -> showHistoryLog(popupHistoryPanel, false, clonedGameData))
-            .add("Show Detailed Log", () -> showHistoryLog(popupHistoryPanel, true, clonedGameData))
             .add(
-                "Export Gameboard Picture",
+                Texts.t("Show Summary Log"),
+                () -> showHistoryLog(popupHistoryPanel, false, clonedGameData))
+            .add(
+                Texts.t("Show Detailed Log"),
+                () -> showHistoryLog(popupHistoryPanel, true, clonedGameData))
+            .add(
+                Texts.t("Export Gameboard Picture"),
                 () -> {
                   ScreenshotExporter.exportScreenshot(
                       TripleAFrame.this, clonedGameData, popupHistoryPanel.getCurrentPopupNode());
                   popupHistoryPanel.clearCurrentPopupNode();
                 })
             .add(
-                "Save Game at this point (BETA)",
+                Texts.t("Save Game at this point (BETA)"),
                 () -> {
                   JOptionPane.showMessageDialog(
                       TripleAFrame.this,
-                      "Please first left click on the spot you want to save from, "
-                          + "Then right click and select 'Save Game From History'"
-                          + "\n\nIt is recommended that when saving the game from the "
-                          + "History panel:"
-                          + "\n * Your CURRENT GAME is at the start of some player's turn, "
-                          + "and that no moves have been made and no actions taken yet."
-                          + "\n * The point in HISTORY that you are trying to save at, is at the "
-                          + "beginning of a player's turn, or the beginning of a round."
-                          + "\nSaving at any other point, could potentially create errors."
-                          + "\nFor example, saving while your current game is in the middle of a "
-                          + "move or battle phase will always create errors in the save game."
-                          + "\nAnd you will also get errors in the save game if you try to create a "
-                          + "save at a point in history such as a move or battle phase.",
-                      "Save Game from History",
+                      Texts.t(
+                          "Please first left click on the spot you want to save from, "
+                              + "Then right click and select 'Save Game From History'"
+                              + "\n\nIt is recommended that when saving the game from the "
+                              + "History panel:"
+                              + "\n * Your CURRENT GAME is at the start of some player's turn, "
+                              + "and that no moves have been made and no actions taken yet."
+                              + "\n * The point in HISTORY that you are trying to save at, is at the "
+                              + "beginning of a player's turn, or the beginning of a round."
+                              + "\nSaving at any other point, could potentially create errors."
+                              + "\nFor example, saving while your current game is in the middle of a "
+                              + "move or battle phase will always create errors in the save game."
+                              + "\nAnd you will also get errors in the save game if you try to create a "
+                              + "save at a point in history such as a move or battle phase."),
+                      Texts.t("Save Game from History"),
                       JOptionPane.INFORMATION_MESSAGE);
 
                   final Optional<Path> f =
@@ -2058,8 +2064,8 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
                       GameDataManager.saveGame(fileOutputStream, gameDataForSave);
                       JOptionPane.showMessageDialog(
                           TripleAFrame.this,
-                          "Game Saved",
-                          "Game Saved",
+                          Texts.t("Game Saved"),
+                          Texts.t("Game Saved"),
                           JOptionPane.INFORMATION_MESSAGE);
                     } catch (final IOException e) {
                       log.error("Failed to save game: {}", f.get().toAbsolutePath(), e);
@@ -2179,9 +2185,9 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
                   if (inGame.compareAndSet(false, true)) {
                     showGameOffEdt();
                   }
-                  if (tabsPanel.indexOfTab("Actions") == -1) {
+                  if (tabsPanel.indexOfComponent(actionButtonsPanel) == -1) {
                     // add actions tab
-                    tabsPanel.insertTab("Actions", null, actionButtonsPanel, null, 0);
+                    tabsPanel.insertTab(Texts.t("Actions"), null, actionButtonsPanel, null, 0);
                   }
                   tabsPanel.setSelectedIndex(0);
                 }));
@@ -2189,7 +2195,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     final Tuple<Territory, Set<Unit>> territoryAndUnits =
         actionButtonsPanel.waitForPickTerritoryAndUnits(
             territoryChoices, unitChoices, unitsPerPick);
-    final int index = tabsPanel.indexOfTab("Actions");
+    final int index = tabsPanel.indexOfComponent(actionButtonsPanel);
     if (index != -1 && inHistory.get()) {
       // remove actions tab
       Interruptibles.await(() -> SwingAction.invokeAndWait(() -> tabsPanel.remove(index)));
@@ -2247,12 +2253,12 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
         EventThreadJOptionPane.showOptionDialog(
             this,
             panelRef.get(),
-            "Move air units to carrier",
+            Texts.t("Move air units to carrier"),
             JOptionPane.PLAIN_MESSAGE,
             JOptionPane.OK_CANCEL_OPTION,
             null,
-            new String[] {"OK", "Cancel"},
-            "OK",
+            new String[] {Texts.t("OK"), Texts.t("Cancel")},
+            Texts.t("OK"),
             getUiContext().getCountDownLatchHandler());
     if (option == JOptionPane.OK_OPTION) {
       return chooserRef.get().getSelected();
