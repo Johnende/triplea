@@ -12,12 +12,13 @@ import javax.swing.UIManager;
 public final class DefaultSubstanceLookAndFeelManager implements SubstanceLookAndFeelManager {
   @Override
   public String getDefaultLookAndFeelClassName() {
-    return FlatDarkLaf.class.getName();
+    return TripleaDarkLaf.class.getName();
   }
 
   @Override
   public Collection<UIManager.LookAndFeelInfo> getInstalledLookAndFeels() {
     return List.of(
+        new UIManager.LookAndFeelInfo(TripleaDarkLaf.NAME, TripleaDarkLaf.class.getName()),
         new UIManager.LookAndFeelInfo("FlatLaf Light", FlatLightLaf.class.getName()),
         new UIManager.LookAndFeelInfo("FlatLaf Dark", FlatDarkLaf.class.getName()),
         new UIManager.LookAndFeelInfo("FlatLaf IntelliJ", FlatIntelliJLaf.class.getName()),

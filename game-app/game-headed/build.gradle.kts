@@ -32,6 +32,7 @@ dependencies {
     implementation(project(":swing-lib"))
     implementation(project(":websocket-client"))
     implementation(libs.opencv)
+    implementation(libs.flatlaf.fonts.inter)
     testImplementation(project(":test-common"))
 }
 
