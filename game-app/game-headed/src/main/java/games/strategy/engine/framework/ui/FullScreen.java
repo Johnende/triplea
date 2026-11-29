@@ -6,6 +6,8 @@ import java.awt.GraphicsConfiguration;
 import java.awt.GraphicsEnvironment;
 import java.awt.Rectangle;
 import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import javax.swing.AbstractAction;
 import javax.swing.JComponent;
 import javax.swing.JFrame;
@@ -23,7 +25,9 @@ public class FullScreen {
   private static final String NORMAL_BOUNDS = "FullScreen.normalBounds";
   private static final String NORMAL_STATE = "FullScreen.normalState";
 
-  /** Binds F11 and, if full screen is switched on, makes the not yet shown frame full screen. */
+  /**
+   * Binds F11 and, if full screen is switched on, makes the (not yet visible) frame full screen.
+   */
   public static void install(final JFrame frame) {
     frame
         .getRootPane()
@@ -42,8 +46,23 @@ public class FullScreen {
                 toggle(frame);
               }
             });
+    // The title bar can only be removed while the frame is not displayable (before pack() or
+    // setVisible()). Disposing here instead would make TripleA quit: no window would be open.
     if (ClientSetting.fullScreen.getValueOrThrow() && !frame.isDisplayable()) {
-      enter(frame);
+      frame.getRootPane().putClientProperty(NORMAL_STATE, Frame.MAXIMIZED_BOTH);
+      frame.setUndecorated(true);
+      // callers may still pack or resize the frame, so cover the screen once it is shown
+      frame.addWindowListener(
+          new WindowAdapter() {
+            @Override
+            public void windowOpened(final WindowEvent e) {
+              frame.removeWindowListener(this);
+              if (isFullScreen(frame)) {
+                frame.setExtendedState(Frame.NORMAL);
+                frame.setBounds(screenBounds(frame));
+              }
+            }
+          });
     }
   }
 
@@ -66,6 +85,10 @@ public class FullScreen {
     return frame.isUndecorated();
   }
 
+  /**
+   * Only called by {@link #toggle} while the frame is visible: the WINDOW_CLOSED event of its
+   * dispose() is handled after the frame is visible again, so nobody takes it for a closed game.
+   */
   private static void enter(final JFrame frame) {
     frame.getRootPane().putClientProperty(NORMAL_BOUNDS, frame.getBounds());
     frame.getRootPane().putClientProperty(NORMAL_STATE, frame.getExtendedState());

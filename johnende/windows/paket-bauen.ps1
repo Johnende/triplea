@@ -23,7 +23,10 @@ if (-not (Test-Path "$Runtime\bin\javaw.exe")) { throw "Keine Java-Laufzeit unte
 $env:JAVA_HOME = $JavaHome
 Push-Location $repo
 try {
-    & .\gradlew.bat :game-headed:shadowJar --console=plain
+    # Hinweise des Compilers auf stderr sind keine Fehler: nur der Exit-Code zählt
+    $ErrorActionPreference = 'Continue'
+    & .\gradlew.bat :game-headed:shadowJar --console=plain 2>&1 | ForEach-Object { "$_" }
+    $ErrorActionPreference = 'Stop'
     if ($LASTEXITCODE -ne 0) { throw 'Gradle-Build fehlgeschlagen' }
 } finally { Pop-Location }
 $headed = Join-Path $repo 'game-app\game-headed'

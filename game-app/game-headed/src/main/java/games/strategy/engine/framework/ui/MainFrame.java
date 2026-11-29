@@ -49,6 +49,7 @@ public class MainFrame {
             .windowClosedAction(HeadedGameRunner::exitGameIfNoWindowsVisible)
             .build();
     BackgroundTaskRunner.setMainFrame(mainJFrame);
+    FullScreen.install(mainJFrame); // before pack(), while the title bar can still be removed
 
     LookAndFeelSwingFrameListener.register(mainJFrame);
 
@@ -82,7 +83,6 @@ public class MainFrame {
             ClientSetting.launchWindowHeight.setValue(isDefault ? null : mainJFrame.getHeight());
           }
         });
-    FullScreen.install(mainJFrame);
 
     headedServerSetupModel.setUi(mainJFrame);
   }
