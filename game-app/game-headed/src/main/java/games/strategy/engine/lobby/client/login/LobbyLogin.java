@@ -29,7 +29,6 @@ import org.triplea.swing.SwingComponents;
  */
 @Slf4j
 public class LobbyLogin {
-  private static final String CONNECTING_TO_LOBBY = "Connecting to lobby...";
   private final JFrame parentWindow;
 
   private final LobbyLoginClient lobbyLoginClient;
@@ -96,7 +95,7 @@ Use the account menu to reset your password.""")
 
       final LobbyLoginResponse loginResponse =
           BackgroundTaskRunner.runInBackgroundAndReturn(
-              CONNECTING_TO_LOBBY,
+              Texts.t("Connecting to lobby..."),
               () -> lobbyLoginClient.login(panel.getUserName(), panel.getPassword()));
 
       if (loginResponse.getFailReason() == null) {
@@ -199,7 +198,7 @@ Use the account menu to reset your password.""")
   private LobbyLoginResponse sendLoginRequest(final CreateAccountPanel panel)
       throws InterruptedException {
     return BackgroundTaskRunner.runInBackgroundAndReturn(
-        CONNECTING_TO_LOBBY,
+        Texts.t("Connecting to lobby..."),
         () -> lobbyLoginClient.login(panel.getUsername(), panel.getPassword()));
   }
 

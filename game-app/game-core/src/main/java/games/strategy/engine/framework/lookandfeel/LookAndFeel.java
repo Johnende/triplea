@@ -25,6 +25,7 @@ import javax.swing.plaf.FontUIResource;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NonNls;
 import org.triplea.game.client.ui.swing.laf.SubstanceLookAndFeelManager;
+import org.triplea.i18n.Texts;
 import org.triplea.util.Services;
 
 /** Provides methods for working with the Swing Look-And-Feel. */
@@ -53,10 +54,11 @@ public final class LookAndFeel {
           SettingsWindow.updateLookAndFeel();
           JOptionPane.showMessageDialog(
               null,
+              Texts.t(
 """
 Look and feel changes can cause instability.
-Please restart all running TripleA instances.""",
-              "Close TripleA and Restart",
+Please restart all running TripleA instances."""),
+              Texts.t("Close TripleA and Restart"),
               JOptionPane.WARNING_MESSAGE);
         });
     // Unlike a theme change, a scale change applies live: re-install, then repaint open windows.

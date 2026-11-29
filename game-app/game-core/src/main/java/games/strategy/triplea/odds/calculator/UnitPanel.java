@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 
 /** Panel showing a unit image. */
@@ -32,13 +33,11 @@ public class UnitPanel extends JPanel {
     textField.addChangeListener(field -> notifyListeners());
 
     final String toolTipText =
-        "<html>"
-            + category.getType().getName()
-            + ":  "
-            + costs.getInt(category.getType())
-            + " cost, <br /> &nbsp;&nbsp;&nbsp;&nbsp; "
-            + uiContext.getTooltipProperties().getTooltip(category.getType(), category.getOwner())
-            + "</html>";
+        Texts.t(
+            "<html>{0}:  {1} cost, <br /> &nbsp;&nbsp;&nbsp;&nbsp; {2}</html>",
+            Texts.t(category.getType().getName()),
+            costs.getInt(category.getType()),
+            uiContext.getTooltipProperties().getTooltip(category.getType(), category.getOwner()));
     setCount(category.getUnits().size());
     setLayout(new GridBagLayout());
 

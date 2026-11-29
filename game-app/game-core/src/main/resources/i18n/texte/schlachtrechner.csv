@@ -1,0 +1,43 @@
+en;de
+Pls Wait, Copying Data...;Bitte warten, Daten werden kopiert...
+One attacking land must live;Eine angreifende Landeinheit muss überleben
+Add amphibious attack modifiers;Amphibische Angriffsmodifikatoren hinzufügen
+Land battle;Landschlacht
+Retreat when only air left;Rückzug, wenn nur noch Lufteinheiten übrig sind
+-1 means never.;-1 bedeutet nie.
+Applies amphibious attack modifiers to all attacking land units;Wendet die amphibischen Angriffsmodifikatoren auf alle angreifenden Landeinheiten an
+Attacker: ;Angreifer: 
+Defender: ;Verteidiger: 
+Attacker Wins:;Angreifer gewinnt:
+Draw:;Unentschieden:
+Defender Wins:;Verteidiger gewinnt:
+Ave. Defender Units Left:;Ø übrige Verteidiger-Einheiten:
+Units Left If Def Won:;Übrige Einheiten bei Verteidigersieg:
+Ave. Attacker Units Left:;Ø übrige Angreifer-Einheiten:
+Units Left If Att Won:;Übrige Einheiten bei Angreifersieg:
+Average TUV Swing:;Ø TUV-Veränderung:
+Average Rounds:;Ø Runden:
+Simulation Count:;Anzahl Simulationen:
+Time:;Zeit:
+Clear;Leeren
+Run Count:;Anzahl Durchläufe:
+Retreat After Round:;Rückzug nach Runde:
+Retreat When X Units Left:;Rückzug, wenn X Einheiten übrig:
+Swap Sides;Seiten tauschen
+Order Of Losses;Verlustreihenfolge
+Create Order Of Losses for each side;Verlustreihenfolge für jede Seite festlegen
+Calculate Odds;Chancen berechnen
+Calculating Odds... (this may take a while);Chancen werden berechnet... (das kann eine Weile dauern)
+Units: ;Einheiten: 
+TUV: ;TUV: 
+HP: ;TP: 
+Power: ;Stärke: 
+-1 means never. If positive and 'retreat when only air left' is also selected, then we will retreat when X of non-air units is left.;-1 bedeutet nie. Wenn positiv und 'Rückzug, wenn nur noch Lufteinheiten übrig sind' ebenfalls gewählt ist, ziehen wir uns zurück, sobald nur noch X Nicht-Lufteinheiten übrig sind.
+Units Left does not include AA guns and other infrastructure, and does not include Bombarding sea units for land battles.;Übrige Einheiten zählen keine Flugabwehrkanonen und andere Infrastruktur und bei Landschlachten keine beschießenden Seeeinheiten.
+TUV Swing does not include captured AA guns and other infrastructure, and does not include Bombarding sea units for land battles.;Die TUV-Veränderung zählt keine eroberten Flugabwehrkanonen und andere Infrastruktur und bei Landschlachten keine beschießenden Seeeinheiten.
+We retreat if only air is left, and if 'retreat when x units left' is positive we will retreat when x of non-air is left too.;Wir ziehen uns zurück, wenn nur noch Lufteinheiten übrig sind. Ist 'Rückzug, wenn X Einheiten übrig' positiv, ziehen wir uns auch zurück, sobald nur noch X Nicht-Lufteinheiten übrig sind.
+Totals do not include AA guns and other infrastructure, and does not include Bombarding sea units for land battles.;Die Summen zählen keine Flugabwehrkanonen und andere Infrastruktur und bei Landschlachten keine beschießenden Seeeinheiten.
+Attacker Units:;Angreifer-Einheiten:
+Defender Units:;Verteidiger-Einheiten:
+<html>Here you can specify the 'Order of Losses' (OOL) for each side.<br />Damageable units will be damaged first always. If the player label is red, your OOL is invalid.<br />The engine will take your input and add all units to a list starting on the RIGHT side of your text line.<br />Then, during combat, casualties will be chosen starting on the LEFT side of your OOL.<br />{0} separates unit types.<br />{1} is in front of the unit type and describes the number of units.<br />{2} means all units of that type.<br />Examples:<br />{2}{1}infantry{0}{2}{1}artillery{0}{2}{1}fighter<br />The above will take all infantry, then all artillery, then all fighters, then all other units as casualty.<br /><br />1{1}infantry{0}2{1}artillery{0}6{1}fighter<br />The above will take 1 infantry, then 2 artillery, then 6 fighters, then all other units as casualty.<br /><br />{2}{1}infantry{0}{2}{1}fighter{0}1{1}infantry<br />The above will take all except 1 infantry casualty, then all fighters, then the last infantry, then all other units casualty.</html>;<html>Hier kannst du die 'Verlustreihenfolge' (OOL) für jede Seite festlegen.<br />Beschädigbare Einheiten werden immer zuerst beschädigt. Wenn die Spielerbezeichnung rot ist, ist deine OOL ungültig.<br />Die Engine nimmt deine Eingabe und legt alle Einheiten in eine Liste, beginnend auf der RECHTEN Seite deiner Textzeile.<br />Im Kampf werden die Verluste dann beginnend auf der LINKEN Seite deiner OOL gewählt.<br />{0} trennt Einheitentypen.<br />{1} steht vor dem Einheitentyp und gibt die Anzahl der Einheiten an.<br />{2} bedeutet alle Einheiten dieses Typs.<br />Beispiele:<br />{2}{1}infantry{0}{2}{1}artillery{0}{2}{1}fighter<br />Das obige nimmt zuerst alle Infanterie, dann alle Artillerie, dann alle Jäger und dann alle anderen Einheiten als Verluste.<br /><br />1{1}infantry{0}2{1}artillery{0}6{1}fighter<br />Das obige nimmt zuerst 1 Infanterie, dann 2 Artillerie, dann 6 Jäger und dann alle anderen Einheiten als Verluste.<br /><br />{2}{1}infantry{0}{2}{1}fighter{0}1{1}infantry<br />Das obige nimmt zuerst alle Infanterie außer 1 als Verluste, dann alle Jäger, dann die letzte Infanterie und dann alle anderen Einheiten.</html>
+"<html>{0}:  {1} cost, <br /> &nbsp;&nbsp;&nbsp;&nbsp; {2}</html>";"<html>{0}:  {1} Kosten, <br /> &nbsp;&nbsp;&nbsp;&nbsp; {2}</html>"

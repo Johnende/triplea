@@ -3,6 +3,7 @@ package games.strategy.engine.lobby.client.ui.action;
 import games.strategy.engine.framework.startup.ui.InGameLobbyWatcherWrapper;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
+import org.triplea.i18n.Texts;
 
 /**
  * A UI action that removes the selected game host from the lobby. There is no prompt to confirm the
@@ -13,7 +14,7 @@ public class RemoveGameFromLobbyAction extends AbstractAction {
   private final InGameLobbyWatcherWrapper lobbyWatcher;
 
   public RemoveGameFromLobbyAction(final InGameLobbyWatcherWrapper watcher) {
-    super("Remove Game From Lobby");
+    super(Texts.t("Remove Game From Lobby"));
     lobbyWatcher = watcher;
   }
 

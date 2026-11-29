@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 import lombok.AllArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.awt.OpenFileUtility;
+import org.triplea.i18n.Texts;
 import org.triplea.util.ExitStatus;
 
 /** Interface to communicate lobby watcher events to user. */
@@ -50,10 +51,24 @@ And that your Router is configured to send TCP traffic the correct port  to your
             final Frame parentComponent = JOptionPane.getFrameForComponent(parent);
             if (JOptionPane.showConfirmDialog(
                     parentComponent,
-                    COMPUTER_NOT_REACHABLE_ERROR_MESSAGE
-                        + "\nWould you like to view the TripleA user-guide which has a "
-                        + "tutorial on how to host?",
-                    "View Help Website?",
+                    Texts.t("Your computer is not reachable from the internet.")
+                        + "\n"
+                        + Texts.t(
+                            "Please make sure your Firewall allows incoming connections "
+                                + "(hosting) for TripleA.")
+                        + "\n"
+                        + Texts.t(
+                            "(The firewall exception must be updated every time a new version "
+                                + "of TripleA comes out.)")
+                        + "\n"
+                        + Texts.t(
+                            "And that your Router is configured to send TCP traffic the correct "
+                                + "port to your local ip address.")
+                        + "\n"
+                        + Texts.t(
+                            "Would you like to view the TripleA user-guide which has a "
+                                + "tutorial on how to host?"),
+                    Texts.t("View Help Website?"),
                     JOptionPane.YES_NO_OPTION)
                 == JOptionPane.YES_OPTION) {
               OpenFileUtility.openUrl(parentComponent, UrlConstants.USER_GUIDE);

@@ -1,0 +1,77 @@
+en;de
+Could not join game: {0};Beitritt zum Spiel nicht möglich: {0}
+Invalid Port: {0};Ungültiger Port: {0}
+Error Connecting to Host;Fehler beim Verbinden mit dem Host
+Check:;Bitte prüfe:
+The host is running;Der Host läuft
+You have the right port and IP address;Du hast den richtigen Port und die richtige IP-Adresse
+The host should check their public IP address on 'whatismyip.com';Der Host sollte seine öffentliche IP-Adresse auf 'whatismyip.com' nachschauen
+The host can check that they are able to connect to their own game;Der Host kann prüfen, ob er sich mit seinem eigenen Spiel verbinden kann,
+using their public IP;und zwar über seine öffentliche IP
+Additional help can be found on the user-guide: {0};Weitere Hilfe findest du im Benutzerhandbuch: {0}
+Welcome to an automated dedicated host service (a host bot).;Willkommen bei einem automatischen Hostdienst (einem Host-Bot).
+If anyone disconnects, the autosave will be reloaded.;Wenn jemand die Verbindung verliert, wird der Autosave neu geladen.
+(A save might be loaded right now.);(Möglicherweise wird gerade ein Spielstand geladen.)
+You can get the current save, or you can load a save.;Du kannst den aktuellen Spielstand abrufen oder einen Spielstand laden.
+"Connection to game host lost.
+Please save and restart.";"Verbindung zum Spiel-Host verloren.
+Bitte speichere und starte neu."
+Connection Lost!;Verbindung verloren!
+Server options;Server-Optionen
+Select server options;Server-Optionen wählen
+Require Password:;Passwort erforderlich:
+Name:;Name:
+Comments:;Kommentare:
+Client options;Client-Optionen
+Select client options;Client-Optionen wählen
+Server Port:;Server-Port:
+Server Address:;Server-Adresse:
+Connect;Verbinden
+Error Posting to Forum;Fehler beim Posten im Forum
+Success, sent to {0};Erfolgreich gesendet an {0}
+Failed! Error {0};Fehlgeschlagen! Fehler: {0}
+Post {0} and save game to {1}?;{0} und Spielstand in {1} posten?
+Post {0} to {1}?;{0} in {1} posten?
+Send email to {0}?;E-Mail an {0} senden?
+Post {0}?;{0} posten?
+Posting {0}...;{0} wird gepostet ...
+Summary Text: {0};Zusammenfassungstext: {0}
+Emails: {0};E-Mails: {0}
+{0} Posted;{0} gepostet
+Manual Gamesave Post;Spielstand manuell posten
+Roll Again;Nochmal würfeln
+Dice roller;Würfeln
+Contacting {0};Kontaktiere {0}
+Nothing could be read from dice server;Vom Würfelserver konnte nichts gelesen werden
+Please check your firewall settings;Bitte prüfe deine Firewall-Einstellungen
+Contacted: {0};Kontaktiert: {0}
+Success!;Erfolg!
+Connection failure:;Verbindungsfehler:
+Please ensure your Internet connection is working, and try again.;Bitte stelle sicher, dass deine Internetverbindung funktioniert, und versuche es erneut.
+Visit {0} for extra help;Weitere Hilfe findest du unter {0}
+The dice server reported an issue with your request!;Der Würfelserver hat ein Problem mit deiner Anfrage gemeldet!
+Error Message:;Fehlermeldung:
+Unexpected error:;Unerwarteter Fehler:
+Your computer is not reachable from the internet.;Dein Computer ist aus dem Internet nicht erreichbar.
+Please make sure your Firewall allows incoming connections (hosting) for TripleA.;Bitte stelle sicher, dass deine Firewall eingehende Verbindungen (Hosten) für TripleA erlaubt.
+(The firewall exception must be updated every time a new version of TripleA comes out.);(Die Firewall-Ausnahme muss bei jeder neuen TripleA-Version angepasst werden.)
+And that your Router is configured to send TCP traffic the correct port to your local ip address.;Außerdem muss dein Router TCP-Verkehr auf dem richtigen Port an deine lokale IP-Adresse weiterleiten.
+Would you like to view the TripleA user-guide which has a tutorial on how to host?;Möchtest du das TripleA-Benutzerhandbuch ansehen? Dort gibt es eine Anleitung zum Hosten.
+View Help Website?;Hilfe-Webseite ansehen?
+Include territory summary;Gebietszusammenfassung einbeziehen
+Include Production Summary;Produktionszusammenfassung einbeziehen
+Show dice/battle details;Würfel-/Kampfdetails anzeigen
+Include Overall Dice Statistics;Gesamte Würfelstatistik einbeziehen
+Include SaveGame;Spielstand einbeziehen
+Repost {0};{0} erneut posten
+Post {0};{0} posten
+View {0};{0} ansehen
+Connection problem;Verbindungsproblem
+Do you want to continue?;Möchtest du fortfahren?
+Continue Game?  ({0});Spiel fortsetzen?  ({0})
+Change Email;E-Mail ändern
+Change Password;Passwort ändern
+Connecting to lobby...;Verbindung zur Lobby wird hergestellt ...
+Set Lobby Comment...;Lobby-Kommentar festlegen ...
+Not connected to Lobby;Nicht mit der Lobby verbunden
+Edit the comments for the game;Kommentare zum Spiel bearbeiten

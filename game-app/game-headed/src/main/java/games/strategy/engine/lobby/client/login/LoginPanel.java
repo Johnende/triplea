@@ -66,7 +66,7 @@ final class LoginPanel extends JPanel {
 
     setLayout(new BorderLayout());
 
-    final JLabel label = new JLabel(new ImageIcon(Util.getBanner("Login")));
+    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(Texts.t("Login"))));
     add(label, BorderLayout.NORTH);
 
     final JPanel main = new JPanel();

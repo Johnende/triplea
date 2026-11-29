@@ -5,6 +5,7 @@ import java.awt.Component;
 import java.awt.event.ActionEvent;
 import javax.swing.AbstractAction;
 import javax.swing.JOptionPane;
+import org.triplea.i18n.Texts;
 
 /**
  * A UI action that prompts the user to change the comment displayed in the lobby game list for the
@@ -16,7 +17,7 @@ public class EditGameCommentAction extends AbstractAction {
   private final Component parent;
 
   public EditGameCommentAction(final InGameLobbyWatcherWrapper watcher, final Component parent) {
-    super("Set Lobby Comment...");
+    super(Texts.t("Set Lobby Comment..."));
     this.parent = parent;
     lobbyWatcher = watcher;
   }
@@ -26,13 +27,15 @@ public class EditGameCommentAction extends AbstractAction {
     if (!lobbyWatcher.isActive()) {
       setEnabled(false);
       JOptionPane.showMessageDialog(
-          JOptionPane.getFrameForComponent(parent), "Not connected to Lobby");
+          JOptionPane.getFrameForComponent(parent), Texts.t("Not connected to Lobby"));
       return;
     }
     final String current = lobbyWatcher.getComments();
     final String gameComments =
         JOptionPane.showInputDialog(
-            JOptionPane.getFrameForComponent(parent), "Edit the comments for the game", current);
+            JOptionPane.getFrameForComponent(parent),
+            Texts.t("Edit the comments for the game"),
+            current);
     if (gameComments != null) {
       lobbyWatcher.setGameComments(gameComments);
     }

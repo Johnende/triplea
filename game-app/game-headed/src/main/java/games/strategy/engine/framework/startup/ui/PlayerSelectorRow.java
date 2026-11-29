@@ -17,6 +17,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
+import org.triplea.i18n.Texts;
 import org.triplea.i18n.TranslatingListCellRenderer;
 
 /**
@@ -111,7 +112,7 @@ public class PlayerSelectorRow implements PlayerCountrySelection {
     incomePercentageLabel = new JLabel("%");
 
     puIncomeBonus = gameProperties.ensurePropertyPuIncomeBonusFor(player).getEditorComponent();
-    puIncomeBonusLabel = new JLabel("PUs");
+    puIncomeBonusLabel = new JLabel(Texts.t("PUs"));
 
     setWidgetActivation();
   }

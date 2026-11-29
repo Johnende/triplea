@@ -7,3 +7,10 @@ texte/spiel.csv
 texte/aktionen.csv
 texte/netzwerk.csv
 texte/sonstiges.csv
+texte/schlachtrechner.csv
+texte/einstellungen.csv
+texte/bearbeiten.csv
+texte/spielzug.csv
+texte/anzeige.csv
+texte/mehrspieler.csv
+texte/rahmen.csv

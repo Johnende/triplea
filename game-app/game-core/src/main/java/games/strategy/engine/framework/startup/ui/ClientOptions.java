@@ -12,6 +12,7 @@ import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.IntTextField;
 import org.triplea.swing.SwingAction;
 
@@ -28,7 +29,7 @@ public class ClientOptions extends JDialog {
       final String defaultName,
       final int defaultPort,
       final String defaultAddress) {
-    super(JOptionPane.getFrameForComponent(parent), "Client options", true);
+    super(JOptionPane.getFrameForComponent(parent), Texts.t("Client options"), true);
     initComponents();
     layoutComponents();
     nameField.setText(defaultName);
@@ -67,7 +68,7 @@ public class ClientOptions extends JDialog {
     content.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
     setContentPane(content);
     final JPanel title = new JPanel();
-    title.add(new JLabel("Select client options"));
+    title.add(new JLabel(Texts.t("Select client options")));
     content.add(title, BorderLayout.NORTH);
     final Insets labelSpacing = new Insets(3, 7, 0, 0);
     final Insets fieldSpacing = new Insets(3, 5, 0, 7);
@@ -82,9 +83,9 @@ public class ClientOptions extends JDialog {
     final JPanel fields = new JPanel();
     final GridBagLayout layout = new GridBagLayout();
     fields.setLayout(layout);
-    final JLabel nameLabel = new JLabel("Name:");
-    final JLabel portLabel = new JLabel("Server Port:");
-    final JLabel addressLabel = new JLabel("Server Address:");
+    final JLabel nameLabel = new JLabel(Texts.t("Name:"));
+    final JLabel portLabel = new JLabel(Texts.t("Server Port:"));
+    final JLabel addressLabel = new JLabel(Texts.t("Server Address:"));
     layout.setConstraints(portLabel, labelConstraints);
     layout.setConstraints(nameLabel, labelConstraints);
     layout.setConstraints(addressLabel, labelConstraints);
@@ -102,12 +103,12 @@ public class ClientOptions extends JDialog {
     buttons.add(
         new JButton(
             SwingAction.of(
-                "Connect",
+                Texts.t("Connect"),
                 e -> {
                   setVisible(false);
                   okPressed = true;
                 })));
-    buttons.add(new JButton(SwingAction.of("Cancel", e -> setVisible(false))));
+    buttons.add(new JButton(SwingAction.of(Texts.t("Cancel"), e -> setVisible(false))));
     content.add(buttons, BorderLayout.SOUTH);
   }
 

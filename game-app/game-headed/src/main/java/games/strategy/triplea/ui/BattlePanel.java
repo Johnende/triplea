@@ -332,7 +332,7 @@ public final class BattlePanel extends ActionPanel {
     final Supplier<SelectTerritoryComponent> action =
         () -> {
           final var panel = new SelectTerritoryComponent(unitTerritory, territories, map);
-          final String unitName = unit.getType().getName() + " in " + unitTerritory;
+          final String unitName = Texts.t("{0} in {1}", unit.getType().getName(), unitTerritory);
           panel.setLabelText(Texts.t("Which territory should {0} bombard?", unitName));
           return panel;
         };

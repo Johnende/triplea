@@ -57,6 +57,7 @@ import javax.swing.SwingUtilities;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.java.concurrency.AsyncRunner;
@@ -105,7 +106,8 @@ public class ClientModel implements IMessengerErrorListener {
           SwingUtilities.invokeLater(
               () -> {
                 showSelectType.run();
-                EventThreadJOptionPane.showMessageDialog(ui, "Could not join game: " + reason);
+                EventThreadJOptionPane.showMessageDialog(
+                    ui, Texts.t("Could not join game: {0}", reason));
               });
         }
       };
@@ -220,7 +222,7 @@ public class ClientModel implements IMessengerErrorListener {
     final int port = props.getPort();
     if (port >= 65_536 || port <= 0) {
       EventThreadJOptionPane.showMessageDialog(
-          this.ui, "Invalid Port: " + port, "Error", JOptionPane.ERROR_MESSAGE);
+          this.ui, Texts.t("Invalid Port: {0}", port), Texts.t("Error"), JOptionPane.ERROR_MESSAGE);
       return false;
     }
     try {
@@ -242,23 +244,23 @@ public class ClientModel implements IMessengerErrorListener {
       log.info("Error connecting to host", ioe);
       SwingComponents.showError(
           ui,
-          "Error Connecting to Host",
-          "Error: "
-              + ioe.getMessage()
-              +
-"""
-
-
-Check:
-"""
-              + "- The host is running\n"
-              + "- You have the right port and IP address\n"
-              + "- The host should use and can check their public IP address by "
-              + "visiting 'whatismyip.com'\n"
-              + "- The host can check that they are able to connect to their own game\n"
-              + "using their public IP\n"
-              + "Additional help can be found on the user-guide: "
-              + UrlConstants.USER_GUIDE);
+          Texts.t("Error Connecting to Host"),
+          Texts.t("Error: {0}", ioe.getMessage())
+              + "\n\n"
+              + Texts.t("Check:")
+              + "\n- "
+              + Texts.t("The host is running")
+              + "\n- "
+              + Texts.t("You have the right port and IP address")
+              + "\n- "
+              + Texts.t("The host should check their public IP address on 'whatismyip.com'")
+              + "\n- "
+              + Texts.t("The host can check that they are able to connect to their own game")
+              + "\n"
+              + Texts.t("using their public IP")
+              + "\n"
+              + Texts.t(
+                  "Additional help can be found on the user-guide: {0}", UrlConstants.USER_GUIDE));
       return false;
     }
     messenger.addErrorListener(this);
@@ -274,11 +276,13 @@ Check:
       chatPanel
           .getChatMessagePanel()
           .addServerMessage(
-              "Welcome to an automated dedicated host service (a host bot). "
-                  + "\nIf anyone disconnects, the autosave will be reloaded (a save might "
-                  + "be loaded right now). "
-                  + "\nYou can get the current save, or you can load a save (only saves that "
-                  + "it has the map for).");
+              Texts.t("Welcome to an automated dedicated host service (a host bot).")
+                  + " \n"
+                  + Texts.t("If anyone disconnects, the autosave will be reloaded.")
+                  + " "
+                  + Texts.t("(A save might be loaded right now.)")
+                  + " \n"
+                  + Texts.t("You can get the current save, or you can load a save."));
     }
     messengers.registerRemote(
         observerWaitingToJoin, ServerModel.getObserverWaitingToStartName(messenger.getLocalNode()));
@@ -441,8 +445,8 @@ Check:
     }
     EventThreadJOptionPane.showMessageDialog(
         ui,
-        "Connection to game host lost.\nPlease save and restart.",
-        "Connection Lost!",
+        Texts.t("Connection to game host lost.\nPlease save and restart."),
+        Texts.t("Connection Lost!"),
         JOptionPane.ERROR_MESSAGE);
   }
 

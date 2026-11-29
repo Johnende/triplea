@@ -3,6 +3,7 @@ package games.strategy.engine.framework.map.download;
 import javax.swing.JProgressBar;
 import javax.swing.SwingUtilities;
 import org.triplea.http.client.lobby.maps.listing.MapDownloadItem;
+import org.triplea.i18n.Texts;
 
 /// A listener of map download progress events that updates the associated controls in the UI.
 /// <p>Instances of this class are thread safe.
@@ -31,7 +32,7 @@ final class MapDownloadProgressListener {
   }
 
   void downloadUpdated(final long currentLength) {
-    final String toolTipText = "Installing..";
+    final String toolTipText = Texts.t("Installing..");
 
     updateProgressBarWithPercentComplete(
         toolTipText, percentComplete(currentLength, downloadLength));
@@ -42,6 +43,6 @@ final class MapDownloadProgressListener {
   }
 
   void downloadCompleted() {
-    updateProgressBarWithPercentComplete(String.format("Installed %s", download.getMapName()), 100);
+    updateProgressBarWithPercentComplete(Texts.t("Installed {0}", download.getMapName()), 100);
   }
 }

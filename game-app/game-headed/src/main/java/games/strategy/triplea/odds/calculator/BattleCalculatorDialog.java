@@ -20,6 +20,7 @@ import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.WindowAdapterFactory;
 import org.triplea.swing.key.binding.KeyCode;
@@ -36,7 +37,7 @@ public class BattleCalculatorDialog extends JDialog {
   private final BattleCalculatorPanel panel;
 
   BattleCalculatorDialog(final BattleCalculatorPanel panel, final JFrame parent) {
-    super(parent, "Battle Calculator");
+    super(parent, Texts.t("Battle Calculator"));
     this.panel = panel;
     getContentPane().setLayout(new BorderLayout());
     getContentPane().add(panel, BorderLayout.CENTER);

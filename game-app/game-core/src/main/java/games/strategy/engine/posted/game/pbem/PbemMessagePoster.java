@@ -26,6 +26,7 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.ThreadRunner;
 import org.triplea.swing.DialogBuilder;
 import org.triplea.swing.ProgressWindow;
@@ -112,7 +113,7 @@ public class PbemMessagePoster implements Serializable {
                     e -> {
                       DialogBuilder.builder()
                           .parent(null)
-                          .title("Error Posting to Forum")
+                          .title(Texts.t("Error Posting to Forum"))
                           .errorMessage(e.getMessage())
                           .showDialog();
                       return null;
@@ -142,10 +143,11 @@ public class PbemMessagePoster implements Serializable {
                         saveGameFile,
                         saveGameName);
                     emailSendStatus =
-                        "Success, sent to " + gameProperties.get(IEmailSender.RECIPIENTS);
+                        Texts.t(
+                            "Success, sent to {0}", gameProperties.get(IEmailSender.RECIPIENTS));
                     return true;
                   } catch (final IOException e) {
-                    emailSendStatus = "Failed! Error " + e.getMessage();
+                    emailSendStatus = Texts.t("Failed! Error {0}", e.getMessage());
                     log.error("Failed to send game via email", e);
                     return false;
                   }
@@ -216,26 +218,27 @@ public class PbemMessagePoster implements Serializable {
       final JFrame frame,
       final IGame game,
       final JComponent postButton) {
-    String message = "";
     final String displayName = gameProperties.get(IForumPoster.NAME, "");
+    final String displayTitle = Texts.t(title);
     final StringBuilder sb = new StringBuilder();
     if (!displayName.isEmpty()) {
-      sb.append(message).append("Post ").append(title).append(" ");
       if (includeSaveGame) {
-        sb.append("and save game ");
+        sb.append(Texts.t("Post {0} and save game to {1}?", displayTitle, displayName));
+      } else {
+        sb.append(Texts.t("Post {0} to {1}?", displayTitle, displayName));
       }
-      sb.append("to ").append(displayName).append("?\n");
+      sb.append("\n");
     }
     final String opponent = gameProperties.get(IEmailSender.RECIPIENTS, "");
     if (!opponent.isEmpty()) {
-      sb.append("Send email to ").append(opponent).append("?\n");
+      sb.append(Texts.t("Send email to {0}?", opponent)).append("\n");
     }
-    message = sb.toString();
+    final String message = sb.toString();
     final int choice =
         JOptionPane.showConfirmDialog(
             frame,
             message,
-            "Post " + title + "?",
+            Texts.t("Post {0}?", displayTitle),
             JOptionPane.OK_CANCEL_OPTION,
             JOptionPane.PLAIN_MESSAGE,
             null);
@@ -243,7 +246,8 @@ public class PbemMessagePoster implements Serializable {
       if (postButton != null) {
         postButton.setEnabled(false);
       }
-      final ProgressWindow progressWindow = new ProgressWindow(frame, "Posting " + title + "...");
+      final ProgressWindow progressWindow =
+          new ProgressWindow(frame, Texts.t("Posting {0}...", displayTitle));
       progressWindow.setVisible(true);
       // start a new thread for posting the summary.
       ThreadRunner.runInNewThread(
@@ -282,10 +286,10 @@ public class PbemMessagePoster implements Serializable {
             }
             final StringBuilder sb1 = new StringBuilder();
             if (gameProperties.get(IForumPoster.NAME) != null && this.turnSummaryRef != null) {
-              sb1.append("\nSummary Text: ").append(this.turnSummaryRef);
+              sb1.append("\n").append(Texts.t("Summary Text: {0}", this.turnSummaryRef));
             }
             if (gameProperties.get(IEmailSender.SUBJECT) != null) {
-              sb1.append("\nEmails: ").append(emailSendStatus);
+              sb1.append("\n").append(Texts.t("Emails: {0}", emailSendStatus));
             }
             historyLog.append(sb1.toString());
             historyLog.append("\n");
@@ -312,7 +316,7 @@ public class PbemMessagePoster implements Serializable {
                   JOptionPane.showMessageDialog(
                       frame,
                       finalMessage,
-                      title + " Posted",
+                      Texts.t("{0} Posted", displayTitle),
                       finalPostOk ? JOptionPane.INFORMATION_MESSAGE : JOptionPane.ERROR_MESSAGE);
                 });
           });

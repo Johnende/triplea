@@ -28,7 +28,8 @@ Move {0} units;{0} Einheiten bewegen;Déplacer {0} unités
 - Spalte 1 `en` ist der englische Text genau so, wie er im Code steht (er ist der Schlüssel).
 - Jede weitere Spalte ist eine Sprache, die Überschrift ist der Sprachcode (`de`, `fr`, `es` …).
   **Neue Spalte = neue Sprache**, sie erscheint automatisch in der Sprachauswahl.
-- `{0}`, `{1}` sind Platzhalter, `%s` bleibt wie im Englischen.
+- `{0}`, `{1}` sind Platzhalter, `%s` bleibt wie im Englischen (oder `%1$s`, wenn die Reihenfolge
+  in der Übersetzung anders ist).
 - Eingebaute Tabellen: `game-app/game-core/src/main/resources/i18n/texte/*.csv`, eingetragen in
   `i18n/index.txt`.
 - Eigene Tabellen ohne Neubauen: `*.csv` in `%USERPROFILE%\triplea\sprachen\` ablegen. Sie
@@ -39,6 +40,14 @@ Move {0} units;{0} Einheiten bewegen;Déplacer {0} unités
 Im Code: `Texts.t("English text", args…)` für jeden sichtbaren Text. Kennungen (Spielertypen,
 Schritt-Namen, alles was gespeichert oder verglichen wird) bleiben englisch und werden nur bei der
 Anzeige übersetzt, z. B. mit `TranslatingListCellRenderer`.
+
+Bewusst englisch bleibt, was an andere Spieler oder Server geht oder im Spielstand landet:
+Chat-Nachrichten, Lobby-Kommentare, PBEM-Mails und Forenbeiträge (auch die Zugzusammenfassung),
+Einträge im Spielverlauf, Würfelserver-Anfragen. Ebenso Texte aus der Karte (Gebiete, Nationen,
+Meldungen) und Fehlermeldungen der Spiellogik, etwa warum ein Zug nicht erlaubt ist.
+
+Prüfen: `python -I johnende\tools\uebersetzungen_pruefen.py` meldet Texte ohne deutsche Zeile,
+falsche Platzhalter, doppelte Zeilen und `Texts.t` in `static final`-Feldern.
 
 ## Bauen
 

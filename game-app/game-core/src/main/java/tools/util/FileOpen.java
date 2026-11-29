@@ -9,6 +9,7 @@ import javax.swing.JFileChooser;
 import javax.swing.JOptionPane;
 import javax.swing.filechooser.FileFilter;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 
 /** A file chooser for use by map making tools to prompt the user to select a file to open. */
 @Getter
@@ -72,7 +73,10 @@ public class FileOpen {
       file = chooser.getSelectedFile().toPath();
     } catch (final Exception ex) {
       JOptionPane.showMessageDialog(
-          null, "Warning! Could not load the file!", "Warning!", JOptionPane.WARNING_MESSAGE);
+          null,
+          Texts.t("Warning! Could not load the file!"),
+          Texts.t("Warning!"),
+          JOptionPane.WARNING_MESSAGE);
       file = null;
     }
   }

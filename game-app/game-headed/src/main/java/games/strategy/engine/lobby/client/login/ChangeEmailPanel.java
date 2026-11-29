@@ -28,7 +28,6 @@ import org.triplea.swing.key.binding.SwingKeyBinding;
 
 /** Panel dedicated to changing user email. */
 public final class ChangeEmailPanel {
-  private static final String TITLE = "Change Email";
 
   private JPanel createPanel(
       final JDialog dialog, final String userExistingEmail, final Consumer<String> submitAction) {
@@ -37,13 +36,13 @@ public final class ChangeEmailPanel {
             .text(userExistingEmail)
             .maxLength(LobbyConstants.EMAIL_MAX_LENGTH)
             .build();
-    final JButton okButton = new JButton("OK");
+    final JButton okButton = new JButton(Texts.t("OK"));
     okButton.setEnabled(false);
 
     final JPanel panel =
         new JPanelBuilder()
             .borderLayout()
-            .addNorth(new JLabel(new ImageIcon(Util.getBanner(TITLE))))
+            .addNorth(new JLabel(new ImageIcon(Util.getBanner(Texts.t("Change Email")))))
             .addCenter(
                 new JPanelBuilder()
                     .border(BorderFactory.createEmptyBorder(10, 10, 10, 10))

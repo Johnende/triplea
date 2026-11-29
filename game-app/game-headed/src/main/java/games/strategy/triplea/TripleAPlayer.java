@@ -57,6 +57,7 @@ import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.java.concurrency.AsyncRunner;
@@ -599,10 +600,10 @@ public class TripleAPlayer extends AbstractBasePlayer {
       return true;
     }
     String question =
-        "Your units will be fired on in: "
-            + MyFormatter.defaultNamedToTextList(aaFiringTerritories)
-            + ".  Do you still want to move?";
-    JCheckBox dontWarnAgain = new JCheckBox("Don't show this warning again");
+        Texts.t(
+            "Your units will be fired on in: {0}.  Do you still want to move?",
+            MyFormatter.defaultNamedToTextList(aaFiringTerritories));
+    JCheckBox dontWarnAgain = new JCheckBox(Texts.t("Don't show this warning again"));
     JPanel panel =
         new JPanelBuilder()
             .borderLayout()
@@ -619,7 +620,7 @@ public class TripleAPlayer extends AbstractBasePlayer {
   @Override
   public boolean confirmMoveKamikaze() {
     final String question =
-        "Not all air units in destination territory can land, do you still want to move?";
+        Texts.t("Not all air units in destination territory can land, do you still want to move?");
     return ui.getOkOffEdt(question, question);
   }
 
@@ -632,7 +633,7 @@ public class TripleAPlayer extends AbstractBasePlayer {
         || getPlayerBridge().isGameOver()
         || ui.acceptActionOffEdt(
             playerSendingProposal,
-            "To " + getGamePlayer().getName() + ": " + acceptanceQuestion,
+            Texts.t("To {0}: {1}", getGamePlayer().getName(), acceptanceQuestion),
             politics);
   }
 

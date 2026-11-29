@@ -8,6 +8,7 @@ import java.nio.file.Path;
 import javax.swing.JFileChooser;
 import javax.swing.filechooser.FileFilter;
 import lombok.Getter;
+import org.triplea.i18n.Texts;
 
 /** A file chooser for use by map making tools to prompt the user to select a file to save. */
 @Getter
@@ -30,7 +31,7 @@ public class FileSave {
 
           @Override
           public String getDescription() {
-            return "Folder To Save In";
+            return Texts.t("Folder To Save In");
           }
         });
   }

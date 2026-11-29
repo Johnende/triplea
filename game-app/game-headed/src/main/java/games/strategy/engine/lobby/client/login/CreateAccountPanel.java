@@ -45,7 +45,6 @@ public final class CreateAccountPanel extends JPanel {
     OK
   }
 
-  private static final String TITLE = "Create Account";
   private @Nullable JDialog dialog;
   private final JTextField usernameField =
       JTextFieldBuilder.builder().maxLength(LobbyConstants.USERNAME_MAX_LENGTH).build();
@@ -57,7 +56,7 @@ public final class CreateAccountPanel extends JPanel {
 
   CreateAccountPanel() {
     setLayout(new BorderLayout());
-    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(TITLE)));
+    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(Texts.t("Create Account"))));
     add(label, BorderLayout.NORTH);
 
     final JPanel main = new JPanel();
@@ -231,7 +230,7 @@ public final class CreateAccountPanel extends JPanel {
     add(buttons, BorderLayout.SOUTH);
     buttons.setBorder(BorderFactory.createEmptyBorder(10, 5, 10, 5));
     buttons.setLayout(new FlowLayout(FlowLayout.RIGHT, 5, 0));
-    final JButton okButton = new JButton("OK");
+    final JButton okButton = new JButton(Texts.t("OK"));
     okButton.setEnabled(false);
     buttons.add(okButton);
     final JButton cancelButton = new JButton(Texts.t("Cancel"));

@@ -37,12 +37,11 @@ final class ForgotPasswordPanel extends JPanel {
     OK
   }
 
-  private static final String TITLE = "Forgot Password";
   private @Nullable JDialog dialog;
   private final JTextField userNameField = new JTextField();
   private final JTextField emailField =
       JTextFieldBuilder.builder().maxLength(LobbyConstants.EMAIL_MAX_LENGTH).build();
-  private final JButton okButton = new JButton("OK");
+  private final JButton okButton = new JButton(Texts.t("OK"));
   private final JButton cancelButton = new JButton(Texts.t("Cancel"));
   private ReturnValue returnValue = ReturnValue.CANCEL;
 
@@ -63,7 +62,7 @@ final class ForgotPasswordPanel extends JPanel {
 
   private void layoutComponents() {
     setLayout(new BorderLayout());
-    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(TITLE)));
+    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(Texts.t("Forgot Password"))));
     add(label, BorderLayout.NORTH);
 
     final JPanel main = new JPanel();
@@ -184,7 +183,8 @@ final class ForgotPasswordPanel extends JPanel {
    *     ReturnValue#CANCEL}.
    */
   ReturnValue show(final Window parent) {
-    dialog = new JDialog(JOptionPane.getFrameForComponent(parent), TITLE, true);
+    dialog =
+        new JDialog(JOptionPane.getFrameForComponent(parent), Texts.t("Forgot Password"), true);
     dialog.getContentPane().add(this);
     SwingKeyBinding.addKeyBinding(dialog, KeyCode.ESCAPE, this::close);
     dialog.pack();

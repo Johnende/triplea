@@ -22,7 +22,6 @@ import org.triplea.swing.key.binding.SwingKeyBinding;
 @Builder
 public final class ActionDurationDialog {
   private static final long serialVersionUID = 1367343948352548021L;
-  private static final String TITLE = "Select Timespan";
 
   @Builder.Default private int maxDuration = 10_000_000;
   @Builder.Default private List<ActionTimeUnit> timeUnits = List.of(ActionTimeUnit.values());
@@ -46,7 +45,7 @@ public final class ActionDurationDialog {
    * run. Not that the Date passed to the consumer can be null if the user chose forever.
    */
   public Optional<ActionDuration> prompt() {
-    final JDialog dialog = new JDialog(parent, Texts.t(TITLE), true);
+    final JDialog dialog = new JDialog(parent, Texts.t("Select Timespan"), true);
 
     final AtomicReference<Result> result = new AtomicReference<>(Result.CANCEL);
 

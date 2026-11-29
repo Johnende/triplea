@@ -33,6 +33,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.triplea.domain.data.UserName;
 import org.triplea.game.chat.ChatModel;
 import org.triplea.game.client.HeadedGameRunner;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.sound.DefaultSoundChannel;
 import org.triplea.sound.SoundPath;
@@ -149,7 +150,10 @@ public class HeadedLaunchAction implements LaunchAction {
                       final int port = options.getPort();
                       if (port >= 65_536 || port == 0) {
                         JOptionPane.showMessageDialog(
-                            ui, "Invalid Port: " + port, "Error", JOptionPane.ERROR_MESSAGE);
+                            ui,
+                            Texts.t("Invalid Port: {0}", port),
+                            Texts.t("Error"),
+                            JOptionPane.ERROR_MESSAGE);
                         return null;
                       }
                       return options;
@@ -171,7 +175,7 @@ public class HeadedLaunchAction implements LaunchAction {
 
   @Override
   public void handleError(String error) {
-    SwingComponents.showError(null, "Connection problem", error);
+    SwingComponents.showError(null, Texts.t("Connection problem"), error);
   }
 
   @Override
@@ -185,17 +189,20 @@ public class HeadedLaunchAction implements LaunchAction {
     // now tell the HOST, and see if they want to continue the game.
     String displayMessage =
         mapLocation == null ? status : LocalizeHtml.localizeImgLinksInHtml(status, mapLocation);
+    final String continueQuestion = Texts.t("Do you want to continue?");
     if (displayMessage.endsWith("</body>")) {
       displayMessage =
           displayMessage.substring(0, displayMessage.length() - "</body>".length())
-              + "</br><p>Do you want to continue?</p></body>";
+              + "</br><p>"
+              + continueQuestion
+              + "</p></body>";
     } else {
-      displayMessage += "</br><p>Do you want to continue?</p>";
+      displayMessage += "</br><p>" + continueQuestion + "</p>";
     }
     return !EventThreadJOptionPane.showConfirmDialog(
         null,
         "<html>" + displayMessage + "</html>",
-        "Continue Game?  (" + title + ")",
+        Texts.t("Continue Game?  ({0})", title),
         EventThreadJOptionPane.ConfirmDialogType.YES_NO);
   }
 

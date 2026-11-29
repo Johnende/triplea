@@ -40,11 +40,10 @@ import org.triplea.swing.key.binding.SwingKeyBinding;
 public final class ChangePasswordPanel extends JPanel {
   private static final long serialVersionUID = 1L;
 
-  private static final String TITLE = "Change Password";
   private @Nullable JDialog dialog;
   private final JPasswordField passwordField = new JPasswordField();
   private final JPasswordField passwordConfirmField = new JPasswordField();
-  private final JButton okButton = new JButton("OK");
+  private final JButton okButton = new JButton(Texts.t("OK"));
   private final JCheckBox rememberPassword =
       new JCheckBoxBuilder(Texts.t("Remember Password"))
           .bind(ClientSetting.rememberLoginPassword)
@@ -58,7 +57,7 @@ public final class ChangePasswordPanel extends JPanel {
 
   public ChangePasswordPanel(final AllowCancelMode allowCancelMode) {
     setLayout(new BorderLayout());
-    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(TITLE)));
+    final JLabel label = new JLabel(new ImageIcon(Util.getBanner(Texts.t("Change Password"))));
     add(label, BorderLayout.NORTH);
 
     final JPanel main = new JPanel();

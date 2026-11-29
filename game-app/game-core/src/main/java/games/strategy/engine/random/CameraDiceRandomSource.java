@@ -149,7 +149,7 @@ public class CameraDiceRandomSource implements IRandomSource {
     private final JLabel progressLabel = new JLabel(" ");
     private final JTextField valuesField = new JTextField(30);
     private final JButton takeButton = new JButton(Texts.t("Take detected"));
-    private final JButton okButton = new JButton("OK");
+    private final JButton okButton = new JButton(Texts.t("OK"));
     private final Timer pollTimer = new Timer(100, e -> poll());
     private List<Integer> detected = List.of();
     private int[] result;
@@ -278,7 +278,7 @@ public class CameraDiceRandomSource implements IRandomSource {
       if (roll.steps() > 1) {
         final JLabel step = new JLabel(roll.step() + " / " + roll.steps());
         step.setFont(step.getFont().deriveFont(Font.BOLD, 18f));
-        step.setToolTipText("Wurf " + roll.step() + " von " + roll.steps());
+        step.setToolTipText(Texts.t("Roll {0} of {1}", roll.step(), roll.steps()));
         step.setAlignmentX(Component.RIGHT_ALIGNMENT);
         right.add(Box.createVerticalStrut(8));
         right.add(step);

@@ -41,6 +41,7 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.debug.error.reporting.StackTraceReportModel;
+import org.triplea.i18n.Texts;
 import org.triplea.java.concurrency.CountDownLatchHandler;
 import org.triplea.sound.ClipPlayer;
 import org.triplea.swing.SwingComponents;
@@ -125,10 +126,10 @@ public class UiContext {
                   SwingUtilities.invokeLater(
                       () ->
                           SwingComponents.promptUser(
-                              "Download Map?",
-                              "Map missing: "
-                                  + mapName
-                                  + "\nWould you like to download the map now?",
+                              Texts.t("Download Map?"),
+                              Texts.t(
+                                  "Map missing: {0}\nWould you like to download the map now?",
+                                  mapName),
                               () -> DownloadMapsWindow.showDownloadMapsWindowAndDownload(mapName)));
                   return new MapNotFoundException(mapName);
                 });

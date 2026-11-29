@@ -39,7 +39,7 @@ final class SaveFunction {
                     final ValueSensitivity valueSensitivity) {
                   failMsg.append(
                       String.format(
-                          "Could not set %s to %s (%s)\n",
+                          Texts.t("Could not set %s to %s (%s)\n"),
                           gameSetting,
                           toDisplayString(
                               value, gameSetting.getDefaultValue().orElse(null), valueSensitivity),
@@ -55,7 +55,7 @@ final class SaveFunction {
                     gameSetting.setValue(value);
                     successMsg.append(
                         String.format(
-                            "%s was updated to %s\n",
+                            Texts.t("%s was updated to %s\n"),
                             gameSetting,
                             toDisplayString(
                                 value,
@@ -79,19 +79,9 @@ final class SaveFunction {
     }
     if (!success.isEmpty() && !fail.isEmpty()) {
       return new SaveResult(
-"""
-Some changes were not saved!:
-
-Saved:
-"""
-              + success
-              +
-"""
-
-
-Failed to save:
-"""
-              + fail,
+          Texts.t(
+              "Some changes were not saved!:\n\nSaved:\n{0}\n\nFailed to save:\n{1}",
+              success, fail),
           JOptionPane.WARNING_MESSAGE);
     }
 

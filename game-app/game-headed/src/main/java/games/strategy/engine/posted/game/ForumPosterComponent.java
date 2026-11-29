@@ -15,6 +15,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JPanel;
 import javax.swing.border.EmptyBorder;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.SwingAction;
 
@@ -46,17 +47,21 @@ public final class ForumPosterComponent extends JPanel {
     this.title = title;
 
     includeTerritoryCheckBox =
-        new JCheckBox(SwingAction.of("Include territory summary", e -> updateHistoryLog()));
+        new JCheckBox(
+            SwingAction.of(Texts.t("Include territory summary"), e -> updateHistoryLog()));
     includeProductionCheckBox =
-        new JCheckBox(SwingAction.of("Include Production Summary", e -> updateHistoryLog()));
+        new JCheckBox(
+            SwingAction.of(Texts.t("Include Production Summary"), e -> updateHistoryLog()));
     showDetailsCheckBox =
-        new JCheckBox(SwingAction.of("Show dice/battle details", e -> updateHistoryLog()));
+        new JCheckBox(SwingAction.of(Texts.t("Show dice/battle details"), e -> updateHistoryLog()));
     showDiceStatisticsCheckBox =
-        new JCheckBox(SwingAction.of("Include Overall Dice Statistics", e -> updateHistoryLog()));
-    includeSavegameCheckBox = new JCheckBox("Include SaveGame");
+        new JCheckBox(
+            SwingAction.of(Texts.t("Include Overall Dice Statistics"), e -> updateHistoryLog()));
+    includeSavegameCheckBox = new JCheckBox(Texts.t("Include SaveGame"));
     repostTurnSummaryCheckBox =
-        new JCheckBox(SwingAction.of("Repost " + title, e -> updateAllowPost()));
-    postButton = new JButton(SwingAction.of("Post " + title, e -> post()));
+        new JCheckBox(
+            SwingAction.of(Texts.t("Repost {0}", Texts.t(title)), e -> updateAllowPost()));
+    postButton = new JButton(SwingAction.of(Texts.t("Post {0}", Texts.t(title)), e -> post()));
   }
 
   private void updateAllowPost() {
@@ -113,12 +118,12 @@ public final class ForumPosterComponent extends JPanel {
     add(includeSavegameCheckBox);
     repostTurnSummaryCheckBox.setSelected(!hasPosted);
     add(repostTurnSummaryCheckBox);
-    add(new JButton(SwingAction.of("View " + title, e -> viewHistoryLog())));
+    add(new JButton(SwingAction.of(Texts.t("View {0}", Texts.t(title)), e -> viewHistoryLog())));
     postButton.setEnabled(!hasPosted);
     add(postButton);
     add(
         new JButtonBuilder()
-            .title("Done")
+            .title(Texts.t("Done"))
             .actionListener(doneAction)
             .toolTip(ActionButtonsPanel.DONE_BUTTON_TOOLTIP)
             .build());

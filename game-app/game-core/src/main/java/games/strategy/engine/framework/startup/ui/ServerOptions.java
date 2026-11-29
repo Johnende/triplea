@@ -16,6 +16,7 @@ import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import org.triplea.domain.data.UserName;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.IntTextField;
 import org.triplea.swing.SwingAction;
 
@@ -35,7 +36,10 @@ public class ServerOptions extends JDialog {
       final UserName defaultName,
       final int defaultPort,
       final boolean showComment) {
-    super(owner == null ? null : JOptionPane.getFrameForComponent(owner), "Server options", true);
+    super(
+        owner == null ? null : JOptionPane.getFrameForComponent(owner),
+        Texts.t("Server options"),
+        true);
     this.showComment = showComment;
     initComponents();
     layoutComponents();
@@ -89,7 +93,7 @@ public class ServerOptions extends JDialog {
     content.setBorder(BorderFactory.createEmptyBorder(12, 16, 12, 16));
     setContentPane(content);
     final JPanel title = new JPanel();
-    title.add(new JLabel("Select server options"));
+    title.add(new JLabel(Texts.t("Select server options")));
     content.add(title, BorderLayout.NORTH);
     final Insets labelSpacing = new Insets(3, 7, 0, 0);
     final Insets fieldSpacing = new Insets(3, 5, 0, 7);
@@ -102,14 +106,14 @@ public class ServerOptions extends JDialog {
     fieldConstraints.gridx = 1;
     fieldConstraints.insets = fieldSpacing;
     requirePasswordCheckBox = new JCheckBox("");
-    final JLabel passwordRequiredLabel = new JLabel("Require Password:");
+    final JLabel passwordRequiredLabel = new JLabel(Texts.t("Require Password:"));
     final JPanel fields = new JPanel();
     final GridBagLayout layout = new GridBagLayout();
     fields.setLayout(layout);
-    final JLabel nameLabel = new JLabel("Name:");
-    final JLabel portLabel = new JLabel("Port:");
-    final JLabel passwordLabel = new JLabel("Password:");
-    final JLabel commentLabel = new JLabel("Comments:");
+    final JLabel nameLabel = new JLabel(Texts.t("Name:"));
+    final JLabel portLabel = new JLabel(Texts.t("Port:"));
+    final JLabel passwordLabel = new JLabel(Texts.t("Password:"));
+    final JLabel commentLabel = new JLabel(Texts.t("Comments:"));
     layout.setConstraints(portLabel, labelConstraints);
     layout.setConstraints(nameLabel, labelConstraints);
     layout.setConstraints(passwordLabel, labelConstraints);
@@ -137,12 +141,12 @@ public class ServerOptions extends JDialog {
     buttons.add(
         new JButton(
             SwingAction.of(
-                "OK",
+                Texts.t("OK"),
                 e -> {
                   setVisible(false);
                   okPressed = true;
                 })));
-    buttons.add(new JButton(SwingAction.of("Cancel", e -> setVisible(false))));
+    buttons.add(new JButton(SwingAction.of(Texts.t("Cancel"), e -> setVisible(false))));
     content.add(buttons, BorderLayout.SOUTH);
   }
 

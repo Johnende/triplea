@@ -23,6 +23,7 @@ import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.WindowConstants;
 import lombok.extern.slf4j.Slf4j;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.swing.SwingAction;
@@ -84,9 +85,9 @@ public class PbemDiceRoller implements IRandomSource {
   /** The dialog that will show while the dice are rolling. */
   private static final class HttpDiceRollerDialog extends JDialog {
     private static final long serialVersionUID = -4802403913826489223L;
-    private final JButton exitButton = new JButton("Exit");
-    private final JButton reRollButton = new JButton("Roll Again");
-    private final JButton okButton = new JButton("OK");
+    private final JButton exitButton = new JButton(Texts.t("Exit"));
+    private final JButton reRollButton = new JButton(Texts.t("Roll Again"));
+    private final JButton okButton = new JButton(Texts.t("OK"));
     private final JTextArea textArea = new JTextArea();
     private int[] diceRoll;
     private final int count;
@@ -113,7 +114,7 @@ public class PbemDiceRoller implements IRandomSource {
         final int count,
         final String subjectMessage,
         final IRemoteDiceServer diceServer) {
-      super(owner, "Dice roller", true);
+      super(owner, Texts.t("Dice roller"), true);
       this.owner = owner;
       this.sides = sides;
       this.count = count;
@@ -217,33 +218,34 @@ public class PbemDiceRoller implements IRandomSource {
       waitForWindowToBecomeVisible();
 
       appendText(subjectMessage + "\n");
-      appendText("Contacting " + diceServer.getDisplayName() + "\n");
+      appendText(Texts.t("Contacting {0}", diceServer.getDisplayName()) + "\n");
       try {
         final String text = diceServer.postRequest(sides, count);
         if (text.isEmpty()) {
-          appendText("Nothing could be read from dice server\n");
-          appendText("Please check your firewall settings");
+          appendText(Texts.t("Nothing could be read from dice server") + "\n");
+          appendText(Texts.t("Please check your firewall settings"));
           notifyError();
         }
         if (!test) {
-          appendText("Contacted: " + text + "\n");
+          appendText(Texts.t("Contacted: {0}", text) + "\n");
         }
         diceRoll = diceServer.getDice(text, count);
-        appendText("Success!");
+        appendText(Texts.t("Success!"));
         if (!test) {
           closeAndReturn();
         }
       } catch (final IOException e) {
-        appendText("Connection failure:\n");
+        appendText(Texts.t("Connection failure:") + "\n");
         final StringWriter writer = new StringWriter();
         e.printStackTrace(new PrintWriter(writer));
         appendText(writer.toString());
-        appendText("\nPlease ensure your Internet connection is working, and try again.");
-        appendText("Visit " + UrlConstants.TRIPLEA_FORUM + " for extra help\n");
+        appendText(
+            "\n" + Texts.t("Please ensure your Internet connection is working, and try again."));
+        appendText(Texts.t("Visit {0} for extra help", UrlConstants.TRIPLEA_FORUM) + "\n");
         notifyError();
       } catch (final DiceServerException e) {
-        appendText("The dice server reported an issue with your request!\n");
-        appendText("Error Message:\n");
+        appendText(Texts.t("The dice server reported an issue with your request!") + "\n");
+        appendText(Texts.t("Error Message:") + "\n");
         appendText(e.getMessage());
         appendText("\n");
         notifyError();
@@ -252,7 +254,7 @@ public class PbemDiceRoller implements IRandomSource {
         // so a rethrow would be silently dropped and downstream battle logic would receive
         // no dice.
         log.error("Unexpected error rolling dice via {}", diceServer.getDisplayName(), e);
-        appendText("Unexpected error:\n");
+        appendText(Texts.t("Unexpected error:") + "\n");
         final StringWriter writer = new StringWriter();
         e.printStackTrace(new PrintWriter(writer));
         appendText(writer.toString());

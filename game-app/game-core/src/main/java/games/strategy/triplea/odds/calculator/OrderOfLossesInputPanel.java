@@ -29,6 +29,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
+import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.DocumentListenerBuilder;
 import org.triplea.util.Tuple;
@@ -49,8 +50,8 @@ class OrderOfLossesInputPanel extends JPanel {
   private final List<UnitCategory> defenderCategories;
   private final JTextField attackerTextField;
   private final JTextField defenderTextField;
-  private final JLabel attackerLabel = new JLabel("Attacker Units:");
-  private final JLabel defenderLabel = new JLabel("Defender Units:");
+  private final JLabel attackerLabel = new JLabel(Texts.t("Attacker Units:"));
+  private final JLabel defenderLabel = new JLabel(Texts.t("Defender Units:"));
   private final JButton clear;
   private final boolean land;
 
@@ -76,7 +77,7 @@ class OrderOfLossesInputPanel extends JPanel {
     new DocumentListenerBuilder(() -> turnToRedIfNotValidOrderOfLoss(defenderTextField))
         .attachTo(defenderTextField);
 
-    clear = new JButton("Clear");
+    clear = new JButton(Texts.t("Clear"));
     clear.addActionListener(
         e -> {
           attackerTextField.setText("");
@@ -171,64 +172,28 @@ class OrderOfLossesInputPanel extends JPanel {
     setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
     final JLabel instructions =
         new JLabel(
-            "<html>Here you can specify the 'Order of Losses' (OOL) for each side."
-                + "<br />Damageable units will be damaged first always. If the player label is "
-                + "red, your OOL is invalid."
-                + "<br />The engine will take your input and add all units to a list starting "
-                + "on the RIGHT side of your text line."
-                + "<br />Then, during combat, casualties will be chosen starting on the LEFT side "
-                + "of your OOL."
-                + "<br />"
-                + OOL_SEPARATOR
-                + " separates unit types."
-                + "<br />"
-                + OOL_AMOUNT_DESCRIPTOR
-                + " is in front of the unit type and describes the number of units."
-                + "<br />"
-                + OOL_ALL
-                + " means all units of that type."
-                + "<br />Examples:"
-                + "<br />"
-                + OOL_ALL
-                + OOL_AMOUNT_DESCRIPTOR
-                + "infantry"
-                + OOL_SEPARATOR
-                + OOL_ALL
-                + OOL_AMOUNT_DESCRIPTOR
-                + "artillery"
-                + OOL_SEPARATOR
-                + OOL_ALL
-                + OOL_AMOUNT_DESCRIPTOR
-                + "fighter"
-                + "<br />The above will take all infantry, then all artillery, then all fighters, "
-                + "then all other units as casualty."
-                + "<br /><br />1"
-                + OOL_AMOUNT_DESCRIPTOR
-                + "infantry"
-                + OOL_SEPARATOR
-                + "2"
-                + OOL_AMOUNT_DESCRIPTOR
-                + "artillery"
-                + OOL_SEPARATOR
-                + "6"
-                + OOL_AMOUNT_DESCRIPTOR
-                + "fighter"
-                + "<br />The above will take 1 infantry, then 2 artillery, then 6 fighters, "
-                + "then all other units as casualty."
-                + "<br /><br />"
-                + OOL_ALL
-                + OOL_AMOUNT_DESCRIPTOR
-                + "infantry"
-                + OOL_SEPARATOR
-                + OOL_ALL
-                + OOL_AMOUNT_DESCRIPTOR
-                + "fighter"
-                + OOL_SEPARATOR
-                + "1"
-                + OOL_AMOUNT_DESCRIPTOR
-                + "infantry"
-                + "<br />The above will take all except 1 infantry casualty, then all fighters, "
-                + "then the last infantry, then all other units casualty.</html>");
+            Texts.t(
+                "<html>Here you can specify the 'Order of Losses' (OOL) for each side."
+                    + "<br />Damageable units will be damaged first always. If the player label is "
+                    + "red, your OOL is invalid."
+                    + "<br />The engine will take your input and add all units to a list starting on "
+                    + "the RIGHT side of your text line."
+                    + "<br />Then, during combat, casualties will be chosen starting on the LEFT side "
+                    + "of your OOL."
+                    + "<br />{0} separates unit types."
+                    + "<br />{1} is in front of the unit type and describes the number of units."
+                    + "<br />{2} means all units of that type."
+                    + "<br />Examples:"
+                    + "<br />{2}{1}infantry{0}{2}{1}artillery{0}{2}{1}fighter"
+                    + "<br />The above will take all infantry, then all artillery, then all fighters, "
+                    + "then all other units as casualty."
+                    + "<br /><br />1{1}infantry{0}2{1}artillery{0}6{1}fighter"
+                    + "<br />The above will take 1 infantry, then 2 artillery, then 6 fighters, then "
+                    + "all other units as casualty."
+                    + "<br /><br />{2}{1}infantry{0}{2}{1}fighter{0}1{1}infantry"
+                    + "<br />The above will take all except 1 infantry casualty, then all fighters, "
+                    + "then the last infantry, then all other units casualty.</html>",
+                OOL_SEPARATOR, OOL_AMOUNT_DESCRIPTOR, OOL_ALL));
     instructions.setAlignmentX(Component.CENTER_ALIGNMENT);
     add(instructions);
     add(Box.createVerticalStrut(30));
@@ -270,7 +235,7 @@ class OrderOfLossesInputPanel extends JPanel {
         final String unitName = OOL_ALL + OOL_AMOUNT_DESCRIPTOR + category.getType().getName();
         final String toolTipText =
             "<html>"
-                + category.getType().getName()
+                + Texts.t(category.getType().getName())
                 + ":  "
                 + uiContext
                     .getTooltipProperties()

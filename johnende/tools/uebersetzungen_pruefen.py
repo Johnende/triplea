@@ -67,6 +67,26 @@ def unescape(s):
              .replace("\\'", "'").replace("\\\\", "\\"))
 
 
+def string_constants(text):
+    """static final String NAME = "literal" (also "a" + "b") in one file."""
+    result = {}
+    for m in re.finditer(r'static\s+final\s+String\s+([A-Z][A-Z0-9_]*)\s*=\s*', text):
+        parsed = java_string_at(text, m.end())
+        if parsed is None:
+            continue
+        value, end = parsed
+        while True:
+            cm = re.match(r'\s*\+\s*', text[end:end + 200])
+            nxt = java_string_at(text, end + cm.end()) if cm else None
+            if nxt is None:
+                break
+            value += nxt[0]
+            end = nxt[1]
+        if re.match(r'\s*;', text[end:end + 5]):
+            result[m.group(1)] = value
+    return result
+
+
 def code_texts():
     found = {}
     static_problems = []
@@ -78,10 +98,16 @@ def code_texts():
             continue
         for m in STATIC_FIELD.finditer(text):
             static_problems.append(f"{path.relative_to(ROOT)}: {m.group(0)[:90]!r}")
+        constants = string_constants(text)
         for m in CALL.finditer(text):
             parsed = java_string_at(text, m.end())
             if parsed is None:
-                continue  # Texts.t(CONSTANT) or computed text
+                # Texts.t(CONSTANT): a String constant of the same file with a literal value
+                name = re.match(r'([A-Z][A-Z0-9_]*)\s*[,)]', text[m.end():m.end() + 80])
+                if name and name.group(1) in constants:
+                    found.setdefault(constants[name.group(1)], set()).add(
+                        str(path.relative_to(ROOT)))
+                continue  # computed text
             value, end = parsed
             # "a" + "b" concatenated literals
             while True:

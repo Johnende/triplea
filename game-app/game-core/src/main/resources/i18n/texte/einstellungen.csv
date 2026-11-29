@@ -1,0 +1,27 @@
+en;de
+Sound Options;Soundoptionen
+Enable Sound;Sound aktivieren
+No audio device detected on your system;Auf deinem System wurde kein Audiogerät gefunden
+"Look and feel changes can cause instability.
+Please restart all running TripleA instances.";"Änderungen am Erscheinungsbild können zu Instabilität führen.
+Bitte starte alle laufenden TripleA-Instanzen neu."
+Close TripleA and Restart;TripleA schließen und neu starten
+"Could not set %s to %s (%s)
+";"%s konnte nicht auf %s gesetzt werden (%s)
+"
+"%s was updated to %s
+";"%s wurde auf %s geändert
+"
+"Some changes were not saved!:
+
+Saved:
+{0}
+
+Failed to save:
+{1}";"Einige Änderungen wurden nicht gespeichert!
+
+Gespeichert:
+{0}
+
+Nicht gespeichert:
+{1}"
