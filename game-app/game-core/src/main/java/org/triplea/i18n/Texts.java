@@ -110,7 +110,9 @@ public final class Texts {
     if (!chosen.isBlank()) {
       return chosen.equals(ENGLISH) || known.contains(chosen) ? chosen : ENGLISH;
     }
-    final String system = Locale.getDefault().getLanguage();
+    // user.language: the language of the operating system; Locale.getDefault() may have been set to
+    // en-US at start-up for the old resource bundles
+    final String system = System.getProperty("user.language", Locale.getDefault().getLanguage());
     return known.contains(system) ? system : ENGLISH;
   }
 
