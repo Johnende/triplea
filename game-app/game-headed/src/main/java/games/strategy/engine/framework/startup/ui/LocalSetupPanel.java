@@ -4,25 +4,61 @@ import games.strategy.engine.framework.startup.launcher.ILauncher;
 import games.strategy.engine.framework.startup.launcher.LocalLauncher;
 import games.strategy.engine.framework.startup.mc.HeadedLaunchAction;
 import games.strategy.engine.framework.startup.ui.panels.main.game.selector.GameSelectorModel;
+import games.strategy.engine.random.CameraDiceRandomSource;
+import games.strategy.engine.random.DiceCamera;
+import games.strategy.engine.random.IRandomSource;
+import games.strategy.engine.random.PlainRandomSource;
+import java.awt.GridBagConstraints;
+import java.awt.Insets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Observable;
 import java.util.Observer;
 import java.util.Optional;
 import javax.swing.Action;
+import javax.swing.JCheckBox;
+import org.triplea.game.client.dice.OpenCvDiceCamera;
 import org.triplea.game.startup.SetupModel;
 import org.triplea.swing.SwingAction;
 
 /** Setup panel when hosting a local game. */
 public class LocalSetupPanel extends SetupPanel implements Observer {
   private static final long serialVersionUID = 2284030734590389060L;
+
+  /** One camera for the whole session, so it stays open between games and rolls. */
+  private static final DiceCamera DICE_CAMERA = new OpenCvDiceCamera();
+
   private final GameSelectorModel gameSelectorModel;
   private final List<PlayerSelectorRow> playerTypes = new ArrayList<>();
+  private final JCheckBox cameraDiceCheckBox = new JCheckBox("Echte Würfel per Kamera");
 
   public LocalSetupPanel(final GameSelectorModel model) {
     gameSelectorModel = model;
-    layoutPlayerComponents(this, playerTypes, gameSelectorModel.getGameData());
+    cameraDiceCheckBox.setToolTipText(
+        "Würfe mit echten Würfeln, erkannt per Webcam oder als Webcam angeschlossenem Handy");
+    layoutComponents();
     setupListeners();
+  }
+
+  private void layoutComponents() {
+    layoutPlayerComponents(this, playerTypes, gameSelectorModel.getGameData());
+    if (gameSelectorModel.getGameData() != null) {
+      // below the player rows, which layoutPlayerComponents places from row 0 on
+      add(
+          cameraDiceCheckBox,
+          new GridBagConstraints(
+              0,
+              1000,
+              GridBagConstraints.REMAINDER,
+              1,
+              0,
+              0,
+              GridBagConstraints.WEST,
+              GridBagConstraints.NONE,
+              new Insets(10, 5, 5, 0),
+              0,
+              0));
+    }
   }
 
   private void setupListeners() {
@@ -55,13 +91,17 @@ public class LocalSetupPanel extends SetupPanel implements Observer {
 
   @Override
   public void update(final Observable o, final Object arg) {
-    SwingAction.invokeNowOrLater(
-        () -> layoutPlayerComponents(this, playerTypes, gameSelectorModel.getGameData()));
+    SwingAction.invokeNowOrLater(this::layoutComponents);
   }
 
   @Override
   public Optional<ILauncher> getLauncher() {
+    final IRandomSource randomSource =
+        cameraDiceCheckBox.isSelected()
+            ? new CameraDiceRandomSource(DICE_CAMERA)
+            : new PlainRandomSource();
     return Optional.of(
-        LocalLauncher.create(gameSelectorModel, playerTypes, this, new HeadedLaunchAction(this)));
+        LocalLauncher.create(
+            gameSelectorModel, playerTypes, this, new HeadedLaunchAction(this), randomSource));
   }
 }

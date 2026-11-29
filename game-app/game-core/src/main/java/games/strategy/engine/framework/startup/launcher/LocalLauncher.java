@@ -106,6 +106,19 @@ public class LocalLauncher implements ILauncher {
       final Collection<? extends PlayerCountrySelection> playerRows,
       final Component parent,
       final LaunchAction launchAction) {
+    return create(gameSelectorModel, playerRows, parent, launchAction, new PlainRandomSource());
+  }
+
+  /**
+   * Creates a launcher for a single player local (no network) game that takes its dice from the
+   * given random source (e.g. real dice recognized by a camera).
+   */
+  public static LocalLauncher create(
+      final GameSelectorModel gameSelectorModel,
+      final Collection<? extends PlayerCountrySelection> playerRows,
+      final Component parent,
+      final LaunchAction launchAction,
+      final IRandomSource randomSource) {
 
     final Map<String, PlayerTypes.Type> playerTypes =
         playerRows.stream()
@@ -128,7 +141,7 @@ public class LocalLauncher implements ILauncher {
             gameSelectorModel.getGameRound());
     return new LocalLauncher(
         gameSelectorModel,
-        new PlainRandomSource(),
+        randomSource,
         playerListing,
         parent,
         launchAction,

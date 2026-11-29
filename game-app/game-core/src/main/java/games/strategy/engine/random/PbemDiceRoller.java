@@ -69,7 +69,7 @@ public class PbemDiceRoller implements IRandomSource {
     return getRandom(max, 1, annotation)[0];
   }
 
-  private static Frame getFocusedFrame() {
+  static Frame getFocusedFrame() {
     final Frame[] frames = Frame.getFrames();
     Frame focusedFrame = null;
     for (final Frame frame : frames) {

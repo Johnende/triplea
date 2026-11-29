@@ -31,6 +31,7 @@ dependencies {
     implementation(project(":java-extras"))
     implementation(project(":swing-lib"))
     implementation(project(":websocket-client"))
+    implementation(libs.opencv)
     testImplementation(project(":test-common"))
 }
 
