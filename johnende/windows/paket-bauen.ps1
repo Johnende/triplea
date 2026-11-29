@@ -27,7 +27,7 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Gradle-Build fehlgeschlagen' }
 } finally { Pop-Location }
 $headed = Join-Path $repo 'game-app\game-headed'
-$jar = Get-ChildItem "$headed\build\libs" -Filter 'triplea-game-headed-*.jar' |
+$jar = Get-ChildItem "$headed\build\libs" -Filter 'game-headed-*.jar' |
     Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $jar) { throw 'shadowJar nicht gefunden' }
 
@@ -68,6 +68,14 @@ Copy-Item "$tmp\TripleA.exe" $pkg
 Copy-Item "$headed\.triplea-root" $pkg
 Copy-Item "$here\LIESMICH.txt" $pkg
 Copy-Item $jar.FullName "$pkg\bin\triplea.jar"
+# OpenCV bringt Bibliotheken für alle Systeme mit (~260 MB); im Windows-Paket reicht Windows x64
+Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
+$zipJar = [IO.Compression.ZipFile]::Open("$pkg\bin\triplea.jar", 'Update')
+try {
+    $fremd = @($zipJar.Entries |
+        Where-Object { $_.FullName -match '^nu/pattern/opencv/(linux|osx|windows/x86_32)/' })
+    foreach ($eintrag in $fremd) { $eintrag.Delete() }
+} finally { $zipJar.Dispose() }
 Copy-Item "$headed\build\assets" "$pkg\assets" -Recurse
 Copy-Item $Runtime "$pkg\runtime" -Recurse
 
