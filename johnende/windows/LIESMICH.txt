@@ -16,9 +16,11 @@ Echte Wuerfel:
   3. Bei jedem Wurf oeffnet sich ein Fenster mit dem Kamerabild.
      Oben rechts die richtige Kamera waehlen (meist "Kamera 2" fuers Handy,
      wird gemerkt).
-  4. Wuerfeln, warten bis die Wuerfel still liegen,
-     "Erkannte uebernehmen" klicken, dann OK.
-     Bei vielen Wuerfeln mehrmals wuerfeln und jeweils uebernehmen.
+  4. Wuerfeln und warten, bis die Wuerfel still liegen: die erkannten Werte
+     stehen dann automatisch im Feld, nur noch OK (oder Enter) druecken.
+     Gewuerfelt wird wie am Brett gruppenweise, staerkste Einheiten zuerst;
+     oben steht, fuer wen gerade gewuerfelt wird.
+     Bei vielen Wuerfeln mehrmals wuerfeln und jeweils "Erkannte uebernehmen".
      Werte koennen im Feld auch korrigiert oder eingetippt werden.
 
 Tipps fuer gute Erkennung:

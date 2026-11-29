@@ -141,6 +141,11 @@ public class CameraDiceRandomSource implements IRandomSource {
     private List<Integer> detected = List.of();
     private int[] result;
 
+    /** True once the player typed or took over values; then detection no longer overwrites them. */
+    private boolean manualValues;
+
+    private boolean settingValues;
+
     CameraDiceDialog(
         @Nullable final Frame owner, final int max, final int count, final String annotation) {
       super(owner, "Echte Würfel", true);
@@ -206,17 +211,17 @@ public class CameraDiceRandomSource implements IRandomSource {
               new DocumentListener() {
                 @Override
                 public void insertUpdate(final DocumentEvent e) {
-                  updateState();
+                  valuesEdited();
                 }
 
                 @Override
                 public void removeUpdate(final DocumentEvent e) {
-                  updateState();
+                  valuesEdited();
                 }
 
                 @Override
                 public void changedUpdate(final DocumentEvent e) {
-                  updateState();
+                  valuesEdited();
                 }
               });
       updateState();
@@ -272,6 +277,35 @@ public class CameraDiceRandomSource implements IRandomSource {
       setValues(values);
     }
 
+    private void valuesEdited() {
+      if (!settingValues) {
+        manualValues = true;
+      }
+      updateState();
+    }
+
+    /**
+     * Puts the stable detected dice into the values field, as long as the player did not edit it,
+     * so a correct detection only needs OK (or Enter).
+     */
+    private void autoFillDetected() {
+      if (manualValues || detected.isEmpty()) {
+        return;
+      }
+      final List<Integer> values = detected.subList(0, Math.min(count, detected.size()));
+      if (!values.equals(enteredValues())) {
+        settingValues = true;
+        try {
+          setValues(values);
+        } finally {
+          settingValues = false;
+        }
+        if (isValidInput()) {
+          okButton.requestFocusInWindow();
+        }
+      }
+    }
+
     private void setValues(final List<Integer> values) {
       valuesField.setText(values.stream().map(String::valueOf).collect(Collectors.joining(", ")));
     }
@@ -301,6 +335,7 @@ public class CameraDiceRandomSource implements IRandomSource {
         return;
       }
       detected = snapshot.stable() ? List.copyOf(snapshot.dice()) : List.of();
+      autoFillDetected();
       detectedLabel.setText(
           "Erkannt: "
               + (snapshot.dice().isEmpty() ? "-" : snapshot.dice())
