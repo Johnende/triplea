@@ -56,7 +56,7 @@ public class RolledDice {
             .toList();
     final int[] random =
         DiceRollGroups.rollInGroups(
-            strengthGroups(activeUnits, rollCount, diceSides),
+            strengthGroups(activeUnits, rollCount),
             () ->
                 diceGenerator.apply(
                     diceSides, rollCount, player, IRandomStats.DiceType.COMBAT, annotation));
@@ -76,14 +76,14 @@ public class RolledDice {
   }
 
   /**
-   * Splits the dice into one group per strength, in the order of {@code sortedUnits}. Empty if
-   * there is only one group or the rolls of the units do not add up to the total (special cases):
-   * then all dice are rolled at once.
+   * Splits the dice into one group per strength, in the order of {@code sortedUnits}. Empty if the
+   * rolls of the units do not add up to the total (special cases): then the random source only
+   * knows the number of dice.
    *
    * @param sortedUnits active units, strongest first
    */
   private static List<DiceRollGroups.Group> strengthGroups(
-      final List<UnitPowerStrengthAndRolls> sortedUnits, final int rollCount, final int diceSides) {
+      final List<UnitPowerStrengthAndRolls> sortedUnits, final int rollCount) {
     final Map<Integer, List<UnitPowerStrengthAndRolls>> byStrength =
         sortedUnits.stream()
             .filter(unit -> unit.getRolls() > 0)
@@ -97,28 +97,20 @@ public class RolledDice {
             .flatMap(List::stream)
             .mapToInt(UnitPowerStrengthAndRolls::getRolls)
             .sum();
-    if (byStrength.size() <= 1 || groupedRolls != rollCount) {
+    if (groupedRolls != rollCount) {
       return List.of();
     }
-
-    final List<DiceRollGroups.Group> groups = new ArrayList<>();
-    for (final Map.Entry<Integer, List<UnitPowerStrengthAndRolls>> group : byStrength.entrySet()) {
-      groups.add(
-          new DiceRollGroups.Group(
-              group.getValue().stream().mapToInt(UnitPowerStrengthAndRolls::getRolls).sum(),
-              "Wurf "
-                  + (groups.size() + 1)
-                  + " von "
-                  + byStrength.size()
-                  + ": "
-                  + countUnitsByType(group.getValue())
-                  + " – "
-                  + describeHit(group.getKey(), diceSides)));
-    }
-    return groups;
+    return byStrength.entrySet().stream()
+        .map(
+            group ->
+                new DiceRollGroups.Group(
+                    group.getValue().stream().mapToInt(UnitPowerStrengthAndRolls::getRolls).sum(),
+                    group.getKey(),
+                    countUnitsByType(group.getValue())))
+        .toList();
   }
 
-  /** E.g. "2× infantry, 1× artillery". */
+  /** E.g. "2× infantry · 1× artillery". */
   private static String countUnitsByType(final Collection<UnitPowerStrengthAndRolls> units) {
     return units.stream()
         .collect(
@@ -129,18 +121,7 @@ public class RolledDice {
         .entrySet()
         .stream()
         .map(entry -> entry.getValue() + "× " + entry.getKey())
-        .collect(Collectors.joining(", "));
-  }
-
-  @VisibleForTesting
-  static String describeHit(final int strength, final int diceSides) {
-    if (strength <= 0) {
-      return "trifft nie";
-    }
-    if (strength >= diceSides) {
-      return "trifft immer";
-    }
-    return strength == 1 ? "trifft bei 1" : "trifft bei 1-" + strength;
+        .collect(Collectors.joining(" · "));
   }
 
   /**

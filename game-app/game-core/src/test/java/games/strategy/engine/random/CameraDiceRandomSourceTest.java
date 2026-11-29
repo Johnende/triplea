@@ -31,9 +31,11 @@ class CameraDiceRandomSourceTest {
   }
 
   @Test
-  void withGroupShowsTheGroupAsSecondBoldLineAndEscapesHtml() {
-    assertThat(CameraDiceRandomSource.withGroup("A <x> & B", "Wurf 1 von 2: 1× armour"))
-        .isEqualTo("<html>A &lt;x&gt; &amp; B<br><b>Wurf 1 von 2: 1× armour</b></html>");
+  void hitTextNamesThePipsThatHit() {
+    assertThat(CameraDiceRandomSource.hitText(0, 6)).isEqualTo("trifft nie");
+    assertThat(CameraDiceRandomSource.hitText(1, 6)).isEqualTo("trifft 1");
+    assertThat(CameraDiceRandomSource.hitText(3, 6)).isEqualTo("trifft 1–3");
+    assertThat(CameraDiceRandomSource.hitText(6, 6)).isEqualTo("trifft immer");
   }
 
   @Test

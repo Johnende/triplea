@@ -50,8 +50,8 @@ class RolledDiceStrengthGroupsTest {
     assertThat(groupsSeen.getFirst())
         .contains(
             List.of(
-                new DiceRollGroups.Group(1, "Wurf 1 von 2: 1× armour – trifft bei 1-3"),
-                new DiceRollGroups.Group(1, "Wurf 2 von 2: 1× infantry – trifft bei 1")));
+                new DiceRollGroups.Group(1, 3, "1× armour"),
+                new DiceRollGroups.Group(1, 1, "1× infantry")));
     assertThat(roll.getRolls())
         .extracting(Die::getRolledAt, Die::getType)
         .containsExactly(tuple(3, Die.DieType.HIT), tuple(1, Die.DieType.MISS));
@@ -61,21 +61,26 @@ class RolledDiceStrengthGroupsTest {
   @Test
   void groupsAreOrderedStrongestFirstAndCountUnitsPerType() {
     RolledDice.calculate(
-        total(4, unit("infantry", 1), unit("bomber", 4), unit("armour", 3), unit("infantry", 1)),
+        total(
+            5,
+            unit("infantry", 1),
+            unit("bomber", 4),
+            unit("armour", 2),
+            unit("infantry", 1),
+            unit("artillery", 2)),
         player,
-        answering(new int[] {0, 0, 0, 0}),
+        answering(new int[] {0, 0, 0, 0, 0}),
         ANNOTATION);
 
     assertThat(groupsSeen.getFirst().orElseThrow())
-        .extracting(DiceRollGroups.Group::count, DiceRollGroups.Group::description)
         .containsExactly(
-            tuple(1, "Wurf 1 von 3: 1× bomber – trifft bei 1-4"),
-            tuple(1, "Wurf 2 von 3: 1× armour – trifft bei 1-3"),
-            tuple(2, "Wurf 3 von 3: 2× infantry – trifft bei 1"));
+            new DiceRollGroups.Group(1, 4, "1× bomber"),
+            new DiceRollGroups.Group(2, 2, "1× armour · 1× artillery"),
+            new DiceRollGroups.Group(2, 1, "2× infantry"));
   }
 
   @Test
-  void oneStrengthMeansNoGroups() {
+  void oneStrengthIsOneGroup() {
     RolledDice.calculate(
         total(3, unit("infantry", 1), unit("infantry", 1), unit("infantry", 1)),
         player,
@@ -83,7 +88,8 @@ class RolledDiceStrengthGroupsTest {
         ANNOTATION);
 
     assertThat(requestedCounts).containsExactly(3);
-    assertThat(groupsSeen.getFirst()).isEmpty();
+    assertThat(groupsSeen.getFirst())
+        .contains(List.of(new DiceRollGroups.Group(3, 1, "3× infantry")));
   }
 
   @Test

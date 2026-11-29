@@ -7,7 +7,9 @@ import org.junit.jupiter.api.Test;
 
 class DiceRollGroupsTest {
   private static final List<DiceRollGroups.Group> TANK_AND_INFANTRY =
-      List.of(new DiceRollGroups.Group(1, "tank"), new DiceRollGroups.Group(2, "infantry"));
+      List.of(
+          new DiceRollGroups.Group(1, 3, "1× armour"),
+          new DiceRollGroups.Group(2, 1, "2× infantry"));
 
   @Test
   void groupsAreVisibleOnlyInsideTheRoll() {
@@ -25,11 +27,8 @@ class DiceRollGroupsTest {
   }
 
   @Test
-  void aSingleGroupIsNoGrouping() {
-    assertThat(
-            DiceRollGroups.rollInGroups(
-                List.of(new DiceRollGroups.Group(3, "infantry")), () -> DiceRollGroups.current(3)))
-        .isEmpty();
+  void noGroupsMeansEmpty() {
+    assertThat(DiceRollGroups.rollInGroups(List.of(), () -> DiceRollGroups.current(3))).isEmpty();
   }
 
   @Test

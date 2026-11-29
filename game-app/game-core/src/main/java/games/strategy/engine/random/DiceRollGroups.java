@@ -22,9 +22,10 @@ public class DiceRollGroups {
    * One group of dice.
    *
    * @param count number of dice in this group
-   * @param description what the group is for, e.g. "Wurf 1 von 2: 1× armour – trifft bei 1-3"
+   * @param strength attack or defense value of the group: a die hits if it shows at most this
+   * @param units the units rolling, e.g. "2× armour · 3× infantry"
    */
-  public record Group(int count, String description) {}
+  public record Group(int count, int strength, String units) {}
 
   /**
    * Runs {@code roll} (which requests the dice from the random source) with the given groups
@@ -45,13 +46,13 @@ public class DiceRollGroups {
   }
 
   /**
-   * The groups of the dice request that is running on this thread, if there are at least two and
-   * they add up to {@code diceCount}.
+   * The groups of the dice request that is running on this thread, if there are any and they add up
+   * to {@code diceCount}.
    */
   public static Optional<List<Group>> current(final int diceCount) {
     final List<Group> groups = CURRENT.get();
     if (groups == null
-        || groups.size() < 2
+        || groups.isEmpty()
         || groups.stream().mapToInt(Group::count).sum() != diceCount) {
       return Optional.empty();
     }

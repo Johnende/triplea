@@ -1,6 +1,5 @@
 package games.strategy.triplea.delegate.dice.calculator;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -23,13 +22,5 @@ class RolledDiceTest {
     assertThrows(
         IllegalStateException.class,
         () -> RolledDice.calculate(totalPowerAndTotalRolls, player, emptyGenerator, "test"));
-  }
-
-  @Test
-  void describeHitNamesThePipsThatHit() {
-    assertThat(RolledDice.describeHit(0, 6)).isEqualTo("trifft nie");
-    assertThat(RolledDice.describeHit(1, 6)).isEqualTo("trifft bei 1");
-    assertThat(RolledDice.describeHit(3, 6)).isEqualTo("trifft bei 1-3");
-    assertThat(RolledDice.describeHit(6, 6)).isEqualTo("trifft immer");
   }
 }

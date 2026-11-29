@@ -3,8 +3,11 @@ package games.strategy.engine.random;
 import com.google.common.annotations.VisibleForTesting;
 import games.strategy.triplea.settings.ClientSetting;
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
 import java.awt.Frame;
 import java.awt.GridLayout;
 import java.awt.Image;
@@ -17,6 +20,8 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
@@ -26,6 +31,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.Timer;
+import javax.swing.UIManager;
 import javax.swing.WindowConstants;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -53,40 +59,46 @@ public class CameraDiceRandomSource implements IRandomSource {
    */
   @Override
   public int[] getRandom(final int max, final int count, final String annotation) {
-    final List<int[]> rolls =
-        DiceRollGroups.current(count)
-            .map(
-                groups ->
-                    groups.stream()
-                        .map(
-                            group ->
-                                rollInDialog(
-                                    max, group.count(), withGroup(annotation, group.description())))
-                        .toList())
-            .orElseGet(() -> List.of(rollInDialog(max, count, annotation)));
+    final List<DiceRollGroups.Group> groups = DiceRollGroups.current(count).orElse(List.of());
+    final List<int[]> rolls = new ArrayList<>();
+    if (groups.isEmpty()) {
+      rolls.add(rollInDialog(new Roll(max, count, annotation, null, 1, 1)));
+    }
+    for (int i = 0; i < groups.size(); i++) {
+      final DiceRollGroups.Group group = groups.get(i);
+      rolls.add(
+          rollInDialog(new Roll(max, group.count(), annotation, group, i + 1, groups.size())));
+    }
     return toZeroBased(rolls.stream().flatMapToInt(IntStream::of).toArray());
   }
 
-  private int[] rollInDialog(final int max, final int count, final String annotation) {
+  /** What one dialog asks for: {@code count} dice, optionally for one strength group. */
+  record Roll(
+      int max,
+      int count,
+      String annotation,
+      @Nullable DiceRollGroups.Group group,
+      int step,
+      int steps) {}
+
+  private int[] rollInDialog(final Roll roll) {
     final Supplier<int[]> action =
-        () -> new CameraDiceDialog(PbemDiceRoller.getFocusedFrame(), max, count, annotation).roll();
+        () -> new CameraDiceDialog(PbemDiceRoller.getFocusedFrame(), roll).roll();
     return Interruptibles.awaitResult(() -> SwingAction.invokeAndWaitResult(action))
         .result
         .orElseThrow(() -> new RuntimeException("Dice roll interrupted before completing"));
   }
 
-  /** Two lines in the dialog header: the engine's annotation and, in bold, the current group. */
+  /** The pips that hit, e.g. "trifft 1–2". */
   @VisibleForTesting
-  static String withGroup(final String annotation, final String groupDescription) {
-    return "<html>"
-        + escapeHtml(annotation)
-        + "<br><b>"
-        + escapeHtml(groupDescription)
-        + "</b></html>";
-  }
-
-  private static String escapeHtml(final String text) {
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+  static String hitText(final int strength, final int max) {
+    if (strength <= 0) {
+      return "trifft nie";
+    }
+    if (strength >= max) {
+      return "trifft immer";
+    }
+    return strength == 1 ? "trifft 1" : "trifft 1–" + strength;
   }
 
   @Override
@@ -146,11 +158,10 @@ public class CameraDiceRandomSource implements IRandomSource {
 
     private boolean settingValues;
 
-    CameraDiceDialog(
-        @Nullable final Frame owner, final int max, final int count, final String annotation) {
+    CameraDiceDialog(@Nullable final Frame owner, final Roll roll) {
       super(owner, "Echte Würfel", true);
-      this.max = max;
-      this.count = count;
+      this.max = roll.max();
+      this.count = roll.count();
       setDefaultCloseOperation(WindowConstants.DO_NOTHING_ON_CLOSE);
 
       final JComboBox<String> cameraChooser =
@@ -167,22 +178,14 @@ public class CameraDiceRandomSource implements IRandomSource {
             camera.start(cameraChooser.getSelectedIndex());
           });
 
-      final JPanel header = new JPanel(new BorderLayout());
-      header.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
-      final JPanel texts = new JPanel(new GridLayout(0, 1));
-      texts.add(new JLabel(annotation));
-      texts.add(new JLabel("Bitte " + count + " Würfel (" + max + " Seiten) werfen."));
-      texts.add(progressLabel);
-      header.add(texts, BorderLayout.CENTER);
-      final JPanel cameraPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
-      cameraPanel.add(cameraChooser);
-      header.add(cameraPanel, BorderLayout.EAST);
+      final JPanel header = header(roll, cameraChooser);
 
       imageLabel.setPreferredSize(new Dimension(640, 480));
 
       final JPanel values = new JPanel(new FlowLayout(FlowLayout.LEFT));
       values.add(new JLabel("Werte:"));
       values.add(valuesField);
+      values.add(progressLabel);
 
       final JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT));
       final JButton randomButton = new JButton("Rest per Computer");
@@ -229,6 +232,73 @@ public class CameraDiceRandomSource implements IRandomSource {
       setLocationRelativeTo(owner);
     }
 
+    /**
+     * Big and at a glance: which value hits (e.g. "2" = all units at 2), how many dice and which
+     * units. The engine's sentence stays small underneath for context.
+     */
+    private JPanel header(final Roll roll, final JComboBox<String> cameraChooser) {
+      final JPanel header = new JPanel(new BorderLayout(16, 0));
+      header.setBorder(BorderFactory.createEmptyBorder(10, 14, 8, 10));
+
+      if (roll.group() != null) {
+        final JPanel badge = new JPanel(new BorderLayout());
+        badge.setOpaque(false);
+        final JLabel strength =
+            new JLabel(
+                roll.group().strength() > 0 ? String.valueOf(roll.group().strength()) : "–",
+                SwingConstants.CENTER);
+        strength.setFont(strength.getFont().deriveFont(Font.BOLD, 52f));
+        strength.setForeground(accentColor());
+        badge.add(strength, BorderLayout.CENTER);
+        final JLabel hits =
+            new JLabel(hitText(roll.group().strength(), max), SwingConstants.CENTER);
+        hits.setForeground(UIManager.getColor("Label.disabledForeground"));
+        badge.add(hits, BorderLayout.SOUTH);
+        header.add(badge, BorderLayout.WEST);
+      }
+
+      final JPanel center = new JPanel();
+      center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
+      center.setOpaque(false);
+      final JLabel dice = new JLabel(count + " Würfel");
+      dice.setFont(dice.getFont().deriveFont(Font.BOLD, 30f));
+      center.add(dice);
+      final JLabel units =
+          new JLabel(roll.group() != null ? roll.group().units() : roll.annotation());
+      units.setFont(units.getFont().deriveFont(roll.group() != null ? 20f : 14f));
+      center.add(units);
+      header.add(center, BorderLayout.CENTER);
+
+      final JPanel right = new JPanel();
+      right.setLayout(new BoxLayout(right, BoxLayout.Y_AXIS));
+      right.setOpaque(false);
+      cameraChooser.setAlignmentX(Component.RIGHT_ALIGNMENT);
+      right.add(cameraChooser);
+      if (roll.steps() > 1) {
+        final JLabel step = new JLabel(roll.step() + " / " + roll.steps());
+        step.setFont(step.getFont().deriveFont(Font.BOLD, 18f));
+        step.setToolTipText("Wurf " + roll.step() + " von " + roll.steps());
+        step.setAlignmentX(Component.RIGHT_ALIGNMENT);
+        right.add(Box.createVerticalStrut(8));
+        right.add(step);
+      }
+      header.add(right, BorderLayout.EAST);
+
+      if (roll.group() != null) {
+        final JLabel context = new JLabel(roll.annotation());
+        context.setFont(context.getFont().deriveFont(11f));
+        context.setForeground(UIManager.getColor("Label.disabledForeground"));
+        context.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
+        header.add(context, BorderLayout.SOUTH);
+      }
+      return header;
+    }
+
+    private Color accentColor() {
+      final Color accent = UIManager.getColor("Component.accentColor");
+      return accent != null ? accent : new Color(0xE9A23B);
+    }
+
     int[] roll() {
       camera.start(selectedCameraIndex());
       pollTimer.start();
@@ -253,9 +323,7 @@ public class CameraDiceRandomSource implements IRandomSource {
     private void updateState() {
       final Optional<List<Integer>> parsed = parseFaceValues(valuesField.getText(), max);
       progressLabel.setText(
-          parsed
-              .map(values -> "Erfasst: " + values.size() + " / " + count)
-              .orElse("Ungültige Eingabe (erlaubt: 1-" + max + ")"));
+          parsed.map(values -> values.size() + " / " + count).orElse("nur 1–" + max));
       okButton.setEnabled(isValidInput());
       takeButton.setEnabled(
           !detected.isEmpty() && parsed.isPresent() && parsed.get().size() < count);
