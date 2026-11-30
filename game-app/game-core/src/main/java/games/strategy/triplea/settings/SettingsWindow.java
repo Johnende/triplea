@@ -19,6 +19,7 @@ import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTabbedPane;
+import javax.swing.JTextArea;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 import javax.swing.border.Border;
@@ -44,6 +45,12 @@ import org.triplea.swing.key.binding.SwingKeyBinding;
 @SuppressWarnings("ImmutableEnumChecker") // Enum singleton pattern
 public enum SettingsWindow {
   INSTANCE;
+
+  /**
+   * Width of a setting's description, in widths of the letter m: narrow enough that the widest tab
+   * (Testing, with its radio buttons and URI field) fits the window without scrolling sideways.
+   */
+  private static final int DESCRIPTION_COLUMNS = 30;
 
   private @Nullable JDialog dialog;
   private @Nullable JTabbedPane tabbedPane;
@@ -153,12 +160,7 @@ public enum SettingsWindow {
               0,
               0));
       panel.add(
-          new JScrollPaneBuilder(
-                  JTextAreaBuilder.builder()
-                      .text(Texts.t(setting.getDescription()))
-                      .rows(2)
-                      .readOnly()
-                      .build())
+          new JScrollPaneBuilder(newDescription(Texts.t(setting.getDescription())))
               .border(descriptionScrollPaneBorder)
               .build(),
           new GridBagConstraints(
@@ -168,8 +170,8 @@ public enum SettingsWindow {
               1,
               1.0,
               0.0,
-              GridBagConstraints.WEST,
-              GridBagConstraints.BOTH,
+              GridBagConstraints.NORTHWEST,
+              GridBagConstraints.NONE,
               new Insets(topInset, 10, 0, 0),
               0,
               0));
@@ -194,6 +196,23 @@ public enum SettingsWindow {
             0));
 
     return SwingComponents.newJScrollPane(panel);
+  }
+
+  /**
+   * The description of a setting, wrapped at a fixed width and exactly as high as the wrapped text,
+   * so it is never cut off (translations are often longer than the English text).
+   */
+  private static JTextArea newDescription(final String text) {
+    final JTextArea textArea = JTextAreaBuilder.builder().text(text).readOnly().build();
+    // without rows and columns the scroll pane takes the preferred size set below
+    textArea.setRows(0);
+    textArea.setColumns(0);
+    final int width =
+        textArea.getFontMetrics(textArea.getFont()).charWidth('m') * DESCRIPTION_COLUMNS;
+    // with a size set, the preferred height is the one of the text wrapped at that width
+    textArea.setSize(width, Short.MAX_VALUE);
+    textArea.setPreferredSize(new Dimension(width, textArea.getPreferredSize().height));
+    return textArea;
   }
 
   private JComponent buildButtonPanel() {

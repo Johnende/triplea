@@ -41,9 +41,11 @@ Play By Email;Spiel per E-Mail
 Starts a game which will be emailed back and forth between all players.;Startet ein Spiel, das per E-Mail zwischen allen Spielern hin- und hergeschickt wird.
 Starts a game which will be posted to an online forum or a message board.;Startet ein Spiel, das in einem Online-Forum gepostet wird.
 Play Online;Online spielen
-Hosts a network game, which people can connect to.;Hostet ein Netzwerkspiel, mit dem sich andere verbinden können.
-Find Games Online on the Lobby Server.;Spiele online auf dem Lobby-Server finden.
+Hosts a network game, which people can connect to.<br/>Anyone on a LAN will be able to connect.<br/>Anyone from the internet can connect as well, but only if the host has configured port forwarding correctly.;Hostet ein Netzwerkspiel, mit dem sich andere verbinden können.<br/>Jeder im selben Netzwerk (LAN) kann sich verbinden.<br/>Aus dem Internet geht das auch, aber nur, wenn beim Host die Portweiterleitung richtig eingerichtet ist.
+Connects to someone's hosted game<br/>so long as you know their IP address.;Verbindet sich mit einem Spiel, das jemand anderes hostet,<br/>sofern du dessen IP-Adresse kennst.
+Find Games Online on the Lobby Server.<br/>TripleA is MEANT to be played Online against other humans.<br/>Any other way is not as fun!;Spiele online auf dem Lobby-Server finden.<br/>TripleA ist dafür gedacht, online gegen andere Menschen gespielt zu werden.<br/>Alles andere macht nur halb so viel Spaß!
 Singleplayer;Einzelspieler
+Start a game on this computer.<br/>You can play against a friend sitting beside you (hotseat mode),<br/>or against one of the AIs.;Startet ein Spiel auf diesem Computer.<br/>Du kannst gegen jemanden spielen, der neben dir sitzt (Hotseat-Modus),<br/>oder gegen eine der KIs.
 User Guide & Help;Anleitung & Hilfe
 Port:;Port:
 Use;Nutzen
