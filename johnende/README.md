@@ -51,12 +51,16 @@ falsche Platzhalter, doppelte Zeilen und `Texts.t` in `static final`-Feldern.
 
 ## Bauen
 
-Voraussetzung: JDK 25 (z. B. die JBR aus PhpStorm), siehe auch [AGENTS.md](../AGENTS.md).
+Voraussetzung: JDK 25 (z. B. die JBR aus PhpStorm oder Temurin 25), siehe auch
+[AGENTS.md](../AGENTS.md).
 
 ```powershell
 $env:JAVA_HOME = 'C:\Program Files\JetBrains\PhpStorm 2026.1.4\jbr'
 .\gradlew.bat :game-headed:run
 ```
+
+Das Repo nicht nach `%USERPROFILE%\triplea` klonen: Dort legt das Spiel Spielstände, Karten, Log
+und den Ordner `sprachen` ab (außer es gibt `Dokumente\triplea`).
 
 ### Windows-Paket
 
@@ -65,9 +69,16 @@ $env:JAVA_HOME = 'C:\Program Files\JetBrains\PhpStorm 2026.1.4\jbr'
 .\johnende\windows\paket-bauen.ps1 -Installieren # und spielt es nach C:\TripleA ein
 ```
 
-Das Skript braucht zusätzlich eine Java-Laufzeit für das Paket (Standard: `C:\TripleA\runtime`)
-und MinGW-w64 für den Starter (Standard: `C:\Strawberry\c\bin`). Spielstände und Karten liegen
-in `%USERPROFILE%\triplea` und werden nicht angefasst.
+Das Skript sucht selbst, was es braucht, und zeigt am Anfang, was es gefunden hat:
+
+- **JDK 25:** `JAVA_HOME`, die JBR einer JetBrains-IDE, `C:\Tools\jdk25` oder Eclipse Adoptium.
+- **Java-Laufzeit fürs Paket:** `C:\TripleA\runtime`; gibt es die nicht, baut es sie einmal mit
+  jlink aus dem JDK (`build\windows\runtime`).
+- **MinGW-w64 für den Starter:** `gcc` im PATH, Strawberry Perl oder WinLibs
+  (`winget install BrechtSanders.WinLibs.POSIX.UCRT`).
+
+Mit `-JavaHome`, `-Runtime` und `-MingwBin` lässt sich jeder Pfad auch selbst angeben.
+Spielstände und Karten liegen in `%USERPROFILE%\triplea` und werden nicht angefasst.
 
 ## Original-TripleA nachziehen
 

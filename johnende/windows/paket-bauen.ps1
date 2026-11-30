@@ -1,13 +1,18 @@
-# Baut das portable Windows-Paket (TripleA.exe + bin\triplea.jar + assets + runtime) als Ordner
+﻿# Baut das portable Windows-Paket (TripleA.exe + bin\triplea.jar + assets + runtime) als Ordner
 # und ZIP unter build\windows\. Mit -Installieren wird der Ordner zusätzlich nach C:\TripleA kopiert
 # (Spielstände und Karten liegen in %USERPROFILE%\triplea und bleiben unberührt).
+#
+# Ohne Angaben sucht das Skript selbst:
+#   JDK 25:   JAVA_HOME, JBR einer JetBrains-IDE, C:\Tools\jdk25, Eclipse Adoptium
+#   Laufzeit: C:\TripleA\runtime, sonst wird sie mit jlink aus dem JDK gebaut (build\windows\runtime)
+#   MinGW:    gcc im PATH, Strawberry Perl, WinLibs aus winget
 param(
     # JDK 25 zum Bauen (Gradle)
-    [string]$JavaHome = $(if ($env:JAVA_HOME) { $env:JAVA_HOME } else { 'C:\Program Files\JetBrains\PhpStorm 2026.1.4\jbr' }),
+    [string]$JavaHome,
     # Java-Laufzeit, die ins Paket kommt (muss javaw.exe unter bin\ haben)
-    [string]$Runtime = 'C:\TripleA\runtime',
-    # MinGW-w64 für den Starter TripleA.exe (z. B. aus Strawberry Perl)
-    [string]$MingwBin = 'C:\Strawberry\c\bin',
+    [string]$Runtime,
+    # MinGW-w64 für den Starter TripleA.exe (Ordner mit gcc.exe und windres.exe)
+    [string]$MingwBin,
     [switch]$Installieren,
     [string]$Ziel = 'C:\TripleA'
 )
@@ -17,7 +22,58 @@ $here = $PSScriptRoot
 $out = Join-Path $repo 'build\windows'
 $pkg = Join-Path $out 'TripleA'
 
+function Test-Jdk25([string]$ordner) {
+    $release = Join-Path $ordner 'release'
+    (Test-Path "$ordner\bin\javac.exe") -and (Test-Path $release) -and
+        (Select-String -Path $release -Pattern '^JAVA_VERSION="25[."]' -Quiet)
+}
+
+if (-not $JavaHome) {
+    $kandidaten = @($env:JAVA_HOME) +
+        @(Get-ChildItem 'C:\Program Files\JetBrains\*\jbr' -Directory -ErrorAction SilentlyContinue |
+            Sort-Object FullName -Descending | ForEach-Object FullName) +
+        @('C:\Tools\jdk25') +
+        @(Get-ChildItem 'C:\Program Files\Eclipse Adoptium\jdk-25*' -Directory -ErrorAction SilentlyContinue |
+            Sort-Object FullName -Descending | ForEach-Object FullName)
+    $JavaHome = $kandidaten | Where-Object { $_ -and (Test-Jdk25 $_) } | Select-Object -First 1
+    if (-not $JavaHome) { throw 'Kein JDK 25 gefunden. Bitte mit -JavaHome angeben.' }
+}
+Write-Host "JDK:      $JavaHome"
+
+if (-not $MingwBin) {
+    $gcc = Get-Command gcc.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+    $kandidaten = @($(if ($gcc) { Split-Path $gcc.Source })) +
+        @('C:\Strawberry\c\bin') +
+        @(Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs*\mingw64\bin" -Directory -ErrorAction SilentlyContinue |
+            ForEach-Object FullName)
+    $MingwBin = $kandidaten | Where-Object { $_ -and (Test-Path "$_\gcc.exe") -and (Test-Path "$_\windres.exe") } |
+        Select-Object -First 1
+    if (-not $MingwBin) {
+        throw 'Kein MinGW-w64 gefunden (z. B. winget install BrechtSanders.WinLibs.POSIX.UCRT). Bitte mit -MingwBin angeben.'
+    }
+}
+Write-Host "MinGW:    $MingwBin"
+
+if (-not $Runtime) {
+    $Runtime = 'C:\TripleA\runtime'
+    if (-not (Test-Path "$Runtime\bin\javaw.exe")) {
+        # Laufzeit ohne Entwicklerwerkzeuge aus dem JDK schneiden (einmal, danach wiederverwendet)
+        $Runtime = Join-Path $out 'runtime'
+        if (-not (Test-Path "$Runtime\bin\javaw.exe")) {
+            if (Test-Path $Runtime) { Remove-Item $Runtime -Recurse -Force }
+            $module = (& "$JavaHome\bin\java.exe" --list-modules) | ForEach-Object { ($_ -split '@')[0] } |
+                Where-Object { $_ -notmatch '^jdk\.(jcmd|jconsole|jdeps|jlink|jpackage|jshell|javadoc|jdi|jdwp|hotspot\.agent|compiler|editpad|internal\.(ed|jshell|opt|le))' }
+            # jlink warnt auf stderr (Inkubator-Module): nur der Exit-Code zählt
+            $ErrorActionPreference = 'Continue'
+            & "$JavaHome\bin\jlink.exe" --add-modules ($module -join ',') --strip-debug --no-man-pages `
+                --no-header-files --output $Runtime 2>&1 | ForEach-Object { "$_" }
+            $ErrorActionPreference = 'Stop'
+            if ($LASTEXITCODE -ne 0) { throw 'jlink fehlgeschlagen' }
+        }
+    }
+}
 if (-not (Test-Path "$Runtime\bin\javaw.exe")) { throw "Keine Java-Laufzeit unter $Runtime" }
+Write-Host "Laufzeit: $Runtime"
 
 # 1. Spiel bauen
 $env:JAVA_HOME = $JavaHome
