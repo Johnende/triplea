@@ -41,6 +41,7 @@ import javax.swing.SwingUtilities;
 import lombok.Getter;
 import org.triplea.game.chat.ChatModel;
 import org.triplea.game.startup.SetupModel;
+import org.triplea.i18n.TranslatingListCellRenderer;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.swing.SwingComponents;
 
@@ -403,6 +404,7 @@ public class ServerSetupPanel extends SetupPanel implements IRemoteModelListener
       nameLabel = new JLabel(playerName);
       playerLabel = new JLabel(model.getMessenger().getLocalNode().getName());
       type = new JComboBox<>(SwingComponents.newComboBoxModel(playerTypes));
+      type.setRenderer(new TranslatingListCellRenderer());
       type.setSelectedItem(playerType);
       model.setLocalPlayerType(nameLabel.getText(), playerType);
       localCheckBox = new JCheckBox();

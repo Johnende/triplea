@@ -1,7 +1,6 @@
 # Eingebaute Übersetzungstabellen (unter /i18n/). Eigene Sprachen/Texte: *.csv in
 # %USERPROFILE%\triplea\sprachen ablegen, Spalte 1 = en, jede weitere Spalte = eine Sprache.
 texte/allgemein.csv
-texte/einheiten.csv
 texte/startmenue.csv
 texte/spiel.csv
 texte/aktionen.csv
@@ -14,3 +13,4 @@ texte/spielzug.csv
 texte/anzeige.csv
 texte/mehrspieler.csv
 texte/rahmen.csv
+texte/meldungen.csv

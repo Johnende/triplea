@@ -633,7 +633,7 @@ public class TripleAPlayer extends AbstractBasePlayer {
         || getPlayerBridge().isGameOver()
         || ui.acceptActionOffEdt(
             playerSendingProposal,
-            Texts.t("To {0}: {1}", getGamePlayer().getName(), acceptanceQuestion),
+            Texts.t("To {0}: {1}", getGamePlayer().getName(), Texts.message(acceptanceQuestion)),
             politics);
   }
 

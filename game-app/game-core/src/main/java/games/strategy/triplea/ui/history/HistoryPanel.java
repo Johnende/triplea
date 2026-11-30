@@ -419,13 +419,17 @@ public class HistoryPanel extends JPanel {
         final boolean leaf,
         final int row,
         final boolean haveFocus) {
+      // the history keeps the English texts of the game logic, they are translated when shown;
+      // steps are named by the map and stay as they are
+      final String shown =
+          value instanceof Step ? String.valueOf(value) : Texts.message(String.valueOf(value));
       if (value instanceof Step step) {
         final Optional<GamePlayer> optionalGamePlayer = step.getPlayerId();
         if (optionalGamePlayer.isPresent()) {
           final GamePlayer player = optionalGamePlayer.get();
-          final String text = value + " (" + player.getName() + ")";
+          final String text = shown + " (" + player.getName() + ")";
           if (uiContext != null) {
-            super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, haveFocus);
+            super.getTreeCellRendererComponent(tree, shown, sel, expanded, leaf, row, haveFocus);
             icon.setImage(uiContext.getFlagImageFactory().getSmallFlag(player));
             setIcon(icon);
             setToolTipText(text);
@@ -433,10 +437,10 @@ public class HistoryPanel extends JPanel {
             super.getTreeCellRendererComponent(tree, text, sel, expanded, leaf, row, haveFocus);
           }
         } else {
-          super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, haveFocus);
+          super.getTreeCellRendererComponent(tree, shown, sel, expanded, leaf, row, haveFocus);
         }
       } else {
-        super.getTreeCellRendererComponent(tree, value, sel, expanded, leaf, row, haveFocus);
+        super.getTreeCellRendererComponent(tree, shown, sel, expanded, leaf, row, haveFocus);
       }
       return this;
     }

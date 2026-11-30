@@ -81,6 +81,27 @@ public final class Texts {
     return fill(translate(english), args);
   }
 
+  /**
+   * A text the game logic built in English, e.g. "Russians retreat?" or an HTML report, in the
+   * selected language, translated through the template it was built from ("{0} retreat?").
+   *
+   * <p>The game logic keeps its texts English: they also go over the network, into the history and
+   * into saved games. Only what is shown is translated. Names from the map (players, territories,
+   * units) stay as the map has them. A text without matching template stays English and, as its
+   * names and numbers vary, is not listed as missing. {@code null} stays {@code null}.
+   */
+  @Nullable
+  public static String message(@Nullable final String english) {
+    if (english == null || english.isBlank()) {
+      return english;
+    }
+    final String language = currentLanguage();
+    if (language.equals(ENGLISH)) {
+      return english;
+    }
+    return translations().templates(language).translate(english);
+  }
+
   /** The languages there are translations for, English first. */
   public static List<Language> availableLanguages() {
     final List<Language> languages = new ArrayList<>();
@@ -225,13 +246,30 @@ public final class Texts {
     }
   }
 
+  /**
+   * Tables named {@code meldungen*.csv} hold the texts and templates of the game logic, the only
+   * ones {@link #message} uses: the other tables have templates of the user interface, such as "{0}
+   * win", that would also match texts a map brings.
+   */
+  private static TableKind tableKind(final String fileName) {
+    final String name = fileName.substring(fileName.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT);
+    return name.startsWith("meldungen") ? TableKind.GAME_LOGIC : TableKind.USER_INTERFACE;
+  }
+
+  private enum TableKind {
+    USER_INTERFACE,
+    GAME_LOGIC
+  }
+
   private static void readResource(final String name, final Translations into) {
     try (InputStream in = Texts.class.getResourceAsStream("/i18n/" + name)) {
       if (in == null) {
         log.warn("Translation file /i18n/{} not found", name);
         return;
       }
-      into.add(parse(new StringReader(new String(in.readAllBytes(), StandardCharsets.UTF_8))));
+      into.add(
+          parse(new StringReader(new String(in.readAllBytes(), StandardCharsets.UTF_8))),
+          tableKind(name));
     } catch (final IOException | IllegalArgumentException e) {
       log.warn("Could not read translation file /i18n/{}", name, e);
     }
@@ -239,7 +277,9 @@ public final class Texts {
 
   private static void readFile(final Path file, final Translations into) {
     try {
-      into.add(parse(new StringReader(Files.readString(file, StandardCharsets.UTF_8))));
+      into.add(
+          parse(new StringReader(Files.readString(file, StandardCharsets.UTF_8))),
+          tableKind(file.getFileName().toString()));
     } catch (final IOException | IllegalArgumentException e) {
       log.warn("Could not read translation file {}", file, e);
     }
@@ -344,10 +384,25 @@ public final class Texts {
   private static final class Translations {
     private final Map<String, Map<String, String>> byLanguage = new LinkedHashMap<>();
 
-    void add(final Map<String, Map<String, String>> table) {
+    /** Only the tables of the game logic, see {@link #tableKind}. */
+    private final Map<String, Map<String, String>> gameLogicByLanguage = new HashMap<>();
+
+    private final Map<String, MessageTemplates> templatesByLanguage = new ConcurrentHashMap<>();
+
+    void add(final Map<String, Map<String, String>> table, final TableKind kind) {
       table.forEach(
-          (language, texts) ->
-              byLanguage.computeIfAbsent(language, code -> new HashMap<>()).putAll(texts));
+          (language, texts) -> {
+            byLanguage.computeIfAbsent(language, code -> new HashMap<>()).putAll(texts);
+            if (kind == TableKind.GAME_LOGIC) {
+              gameLogicByLanguage.computeIfAbsent(language, code -> new HashMap<>()).putAll(texts);
+            }
+          });
+    }
+
+    /** Built on first use, after all tables are added. */
+    MessageTemplates templates(final String language) {
+      return templatesByLanguage.computeIfAbsent(
+          language, code -> new MessageTemplates(gameLogicByLanguage.getOrDefault(code, Map.of())));
     }
   }
 

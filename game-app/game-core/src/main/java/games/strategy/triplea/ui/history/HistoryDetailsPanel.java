@@ -6,6 +6,7 @@ import games.strategy.engine.data.Territory;
 import games.strategy.engine.data.Unit;
 import games.strategy.engine.history.HistoryNode;
 import games.strategy.engine.history.Renderable;
+import games.strategy.engine.history.Step;
 import games.strategy.triplea.delegate.DiceRoll;
 import games.strategy.triplea.delegate.data.PlacementDescription;
 import games.strategy.triplea.ui.DicePanel;
@@ -24,6 +25,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingUtilities;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.ScrollableJPanel;
 import org.triplea.swing.SwingComponents;
 
@@ -73,7 +75,8 @@ public class HistoryDetailsPanel extends JPanel {
     mapPanel.setRoute(null);
     content.removeAll();
     final Insets insets = new Insets(5, 0, 0, 0);
-    title.setText(node.getTitle());
+    // steps are named by the map, events are texts of the game logic
+    title.setText(node instanceof Step ? node.getTitle() : Texts.message(node.getTitle()));
     content.add(
         title,
         new GridBagConstraints(

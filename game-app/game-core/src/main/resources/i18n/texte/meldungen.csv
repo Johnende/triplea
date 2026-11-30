@@ -1,0 +1,459 @@
+en;de
+# Vorlagen für Texte, die die Spiellogik baut und erst beim Anzeigen übersetzt werden
+# (Texts.message). {0}, {1} ... sind Namen aus der Karte (Spieler, Gebiete, Einheiten)
+# oder Zahlen; sie bleiben, wie die Karte sie liefert.
+# Namen der Schlachtschritte (Schrittliste im Schlachtfenster)
+{0} select casualties;{0}: Verluste auswählen
+naval bombardment;Seebeschuss
+Naval bombardment;Seebeschuss
+Remove bombardment casualties;Beschuss-Verluste entfernen
+Remove casualties;Verluste entfernen
+Remove sneak attack casualties;Überraschungsangriffs-Verluste entfernen
+Remove unescorted transports;Unbegleitete Transporter entfernen
+Select naval bombardment casualties;Seebeschuss-Verluste auswählen
+Submerge subs against only air units;U-Boote vor reinen Lufteinheiten abtauchen
+Suicide and Munition units Attack;Selbstmord- und Munitionseinheiten greifen an
+Suicide and Munition units Defend;Selbstmord- und Munitionseinheiten verteidigen
+Attackers Fire;Angreifer feuern
+Attackers Withdraw?;Angreifer ziehen sich zurück?
+Defenders Fire;Verteidiger feuern
+Defenders Withdraw?;Verteidiger ziehen sich zurück?
+{0} first strike units fire;{0}: Erstschlag-Einheiten feuern
+{0} select first strike casualties;{0}: Erstschlag-Verluste auswählen
+{0} select suicide casualties;{0}: Selbstmord-Verluste auswählen
+{0} withdraw subs?;{0}: U-Boote zurückziehen?
+{0} submerge subs?;{0}: U-Boote abtauchen?
+{0} withdraw?;{0}: Rückzug?
+{0} fire;{0} feuert
+Land Paratroopers;Fallschirmjäger landen
+Air attack non subs;Luftangriff auf Nicht-U-Boote
+Air defend non subs;Luftverteidigung gegen Nicht-U-Boote
+{0} notify casualties;{0}: Verluste bekanntgeben
+{0} units {1} fire;{0}: {1} feuert
+{0} select units {1} casualties;{0}: {1} Verluste auswählen
+{0} notify units {1} casualties;{0}: {1} Verluste bekanntgeben
+{0} units suicide fire;{0}: Einheiten (Selbstmord) feuern
+{0} select units suicide casualties;{0}: Verluste auswählen (Selbstmord)
+{0} notify units suicide casualties;{0}: Verluste bekanntgeben (Selbstmord)
+{0} units suicide {1} fire;{0}: Einheiten (Selbstmord, {1}) feuern
+{0} select units suicide {1} casualties;{0}: Verluste auswählen (Selbstmord, {1})
+{0} notify units suicide {1} casualties;{0}: Verluste bekanntgeben (Selbstmord, {1})
+{0} units {1} suicide fire;{0}: Einheiten ({1}, Selbstmord) feuern
+{0} select units {1} suicide casualties;{0}: Verluste auswählen ({1}, Selbstmord)
+{0} notify units {1} suicide casualties;{0}: Verluste bekanntgeben ({1}, Selbstmord)
+{0} units {1} suicide {2} fire;{0}: Einheiten ({1}, Selbstmord, {2}) feuern
+{0} select units {1} suicide {2} casualties;{0}: Verluste auswählen ({1}, Selbstmord, {2})
+{0} notify units {1} suicide {2} casualties;{0}: Verluste bekanntgeben ({1}, Selbstmord, {2})
+{0} select first strike units casualties;{0}: Erstschlag-Verluste auswählen
+{0} notify first strike units casualties;{0}: Erstschlag-Verluste bekanntgeben
+{0} first strike units {1} fire;{0}: Erstschlag-Einheiten ({1}) feuern
+{0} select first strike units {1} casualties;{0}: Verluste auswählen (Erstschlag-Einheiten, {1})
+{0} notify first strike units {1} casualties;{0}: Verluste bekanntgeben (Erstschlag-Einheiten, {1})
+{0} first strike units suicide fire;{0}: Erstschlag-Einheiten (Selbstmord) feuern
+{0} select first strike units suicide casualties;{0}: Verluste auswählen (Erstschlag-Einheiten, Selbstmord)
+{0} notify first strike units suicide casualties;{0}: Verluste bekanntgeben (Erstschlag-Einheiten, Selbstmord)
+{0} first strike units suicide {1} fire;{0}: Erstschlag-Einheiten (Selbstmord, {1}) feuern
+{0} select first strike units suicide {1} casualties;{0}: Verluste auswählen (Erstschlag-Einheiten, Selbstmord, {1})
+{0} notify first strike units suicide {1} casualties;{0}: Verluste bekanntgeben (Erstschlag-Einheiten, Selbstmord, {1})
+{0} first strike units {1} suicide fire;{0}: Erstschlag-Einheiten ({1}, Selbstmord) feuern
+{0} select first strike units {1} suicide casualties;{0}: Verluste auswählen (Erstschlag-Einheiten, {1}, Selbstmord)
+{0} notify first strike units {1} suicide casualties;{0}: Verluste bekanntgeben (Erstschlag-Einheiten, {1}, Selbstmord)
+{0} first strike units {1} suicide {2} fire;{0}: Erstschlag-Einheiten ({1}, Selbstmord, {2}) feuern
+{0} select first strike units {1} suicide {2} casualties;{0}: Verluste auswählen (Erstschlag-Einheiten, {1}, Selbstmord, {2})
+{0} notify first strike units {1} suicide {2} casualties;{0}: Verluste bekanntgeben (Erstschlag-Einheiten, {1}, Selbstmord, {2})
+{0} air vs non subs fire;{0}: Luft gegen Nicht-U-Boote feuern
+{0} select air vs non subs casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote)
+{0} notify air vs non subs casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote)
+{0} air vs non subs {1} fire;{0}: Luft gegen Nicht-U-Boote ({1}) feuern
+{0} select air vs non subs {1} casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote, {1})
+{0} notify air vs non subs {1} casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote, {1})
+{0} air vs non subs suicide fire;{0}: Luft gegen Nicht-U-Boote (Selbstmord) feuern
+{0} select air vs non subs suicide casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote, Selbstmord)
+{0} notify air vs non subs suicide casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote, Selbstmord)
+{0} air vs non subs suicide {1} fire;{0}: Luft gegen Nicht-U-Boote (Selbstmord, {1}) feuern
+{0} select air vs non subs suicide {1} casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote, Selbstmord, {1})
+{0} notify air vs non subs suicide {1} casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote, Selbstmord, {1})
+{0} air vs non subs {1} suicide fire;{0}: Luft gegen Nicht-U-Boote ({1}, Selbstmord) feuern
+{0} select air vs non subs {1} suicide casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote, {1}, Selbstmord)
+{0} notify air vs non subs {1} suicide casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote, {1}, Selbstmord)
+{0} air vs non subs {1} suicide {2} fire;{0}: Luft gegen Nicht-U-Boote ({1}, Selbstmord, {2}) feuern
+{0} select air vs non subs {1} suicide {2} casualties;{0}: Verluste auswählen (Luft gegen Nicht-U-Boote, {1}, Selbstmord, {2})
+{0} notify air vs non subs {1} suicide {2} casualties;{0}: Verluste bekanntgeben (Luft gegen Nicht-U-Boote, {1}, Selbstmord, {2})
+{0} naval bombardment fire;{0}: Seebeschuss feuert
+{0} select naval bombardment casualties;{0}: Seebeschuss-Verluste auswählen
+{0} notify naval bombardment casualties;{0}: Seebeschuss-Verluste bekanntgeben
+{0} naval bombardment suicide fire;{0}: Seebeschuss (Selbstmord) feuert
+{0} select naval bombardment suicide casualties;{0}: Verluste auswählen (Seebeschuss, Selbstmord)
+{0} notify naval bombardment suicide casualties;{0}: Verluste bekanntgeben (Seebeschuss, Selbstmord)
+{0} naval bombardment suicide {1} fire;{0}: Seebeschuss (Selbstmord, {1}) feuert
+{0} select naval bombardment suicide {1} casualties;{0}: Verluste auswählen (Seebeschuss, Selbstmord, {1})
+{0} notify naval bombardment suicide {1} casualties;{0}: Verluste bekanntgeben (Seebeschuss, Selbstmord, {1})
+{0} AA fire;{0}: Flak feuert
+{0} select AA casualties;{0}: Flak-Verluste auswählen
+{0} notify AA casualties;{0}: Flak-Verluste bekanntgeben
+{0} AA suicide fire;{0}: Flak (Selbstmord) feuert
+{0} select AA suicide casualties;{0}: Flak-Verluste auswählen (Selbstmord)
+{0} notify AA suicide casualties;{0}: Flak-Verluste bekanntgeben (Selbstmord)
+{0} AA suicide {1} fire;{0}: Flak (Selbstmord, {1}) feuert
+{0} select AA suicide {1} casualties;{0}: Flak-Verluste auswählen (Selbstmord, {1})
+{0} notify AA suicide {1} casualties;{0}: Flak-Verluste bekanntgeben (Selbstmord, {1})
+select {0} casualties;{0}-Verluste auswählen
+notify {0} casualties;{0}-Verluste bekanntgeben
+Hits from {0},;Treffer durch {0},
+Hits from {0} suicide,;Treffer durch {0} (Selbstmord),
+Hits from {0} suicide {1},;Treffer durch {0} (Selbstmord, {1}),
+Hits from units suicide,;Treffer durch Einheiten (Selbstmord),
+Hits from units suicide {0},;Treffer durch Einheiten (Selbstmord, {0}),
+Hits from units {0},;Treffer durch Einheiten ({0}),
+Hits from units {0} suicide,;Treffer durch Einheiten ({0}, Selbstmord),
+Hits from units {0} suicide {1},;Treffer durch Einheiten ({0}, Selbstmord, {1}),
+Hits from first strike units suicide,;Treffer durch Erstschlag-Einheiten (Selbstmord),
+Hits from first strike units suicide {0},;Treffer durch Erstschlag-Einheiten (Selbstmord, {0}),
+Hits from first strike units {0},;Treffer durch Erstschlag-Einheiten ({0}),
+Hits from first strike units {0} suicide,;Treffer durch Erstschlag-Einheiten ({0}, Selbstmord),
+Hits from first strike units {0} suicide {1},;Treffer durch Erstschlag-Einheiten ({0}, Selbstmord, {1}),
+Hits from air vs non subs suicide,;Treffer durch Luft gegen Nicht-U-Boote (Selbstmord),
+Hits from air vs non subs suicide {0},;Treffer durch Luft gegen Nicht-U-Boote (Selbstmord, {0}),
+Hits from air vs non subs {0},;Treffer durch Luft gegen Nicht-U-Boote ({0}),
+Hits from air vs non subs {0} suicide,;Treffer durch Luft gegen Nicht-U-Boote ({0}, Selbstmord),
+Hits from air vs non subs {0} suicide {1},;Treffer durch Luft gegen Nicht-U-Boote ({0}, Selbstmord, {1}),
+{0} retreat?;{0}: Rückzug?
+{0} retreat non-amphibious units?;{0}: Nicht-amphibische Einheiten zurückziehen?
+{0} retreat planes?;{0}: Lufteinheiten zurückziehen?
+{0} retreat subs?;{0}: U-Boote zurückziehen?
+{0} retreats;{0} zieht sich zurück
+{0} retreats non-amphibious units;{0} zieht die nicht-amphibischen Einheiten zurück
+{0} retreats planes;{0} zieht die Lufteinheiten zurück
+{0} retreats all units to {1};{0} zieht alle Einheiten nach {1} zurück
+{0} retreats subs to {1};{0} zieht die U-Boote nach {1} zurück
+{0} submerges subs;{0} lässt die U-Boote abtauchen
+{0} retreated;{0}: Rückzug
+{0} retreated to {1};{0}: Rückzug nach {1}
+{0} submerged;{0}: abgetaucht
+# Fragen und Meldungen während der Schlacht
+Hits from naval bombardment,;Treffer durch Seebeschuss,
+Hits from naval bombardment suicide,;Treffer durch Seebeschuss (Selbstmord),
+Select {0} casualties from {1} fire in {2};{0} Verluste durch {1}-Feuer in {2} auswählen
+No {0} hits in {1};Keine {0}-Treffer in {1}
+{0} {1} hits in {2};{0} {1}-Treffer in {2}
+Select Air to Intercept;Abfangjäger auswählen
+Cannot remove enough units of those types;Von diesen Typen können nicht genug Einheiten entfernt werden
+Raid causes {0} damage total.;Der Angriff richtet insgesamt {0} Schaden an.
+Raid causes {0} damage total. To units: {1};Der Angriff richtet insgesamt {0} Schaden an. An Einheiten: {1}
+Bombing raid cost {0};Der Bombenangriff hat {0} gekostet
+Bombing raid in {0} rolls: {1} and causes: {2} damage to unit: {3};Bombenangriff in {0} würfelt: {1} und verursacht {2} Schaden an Einheit: {3}
+Bombing raid causes {0} damage to {1};Bombenangriff verursacht {0} Schaden an {1}
+{0} fixing dice to allocate cost of strategic bombing raid against {1} in {2};{0} legt die Würfel fest, um die Kosten des strategischen Bombenangriffs gegen {1} in {2} zu bestimmen
+Kamikaze Suicide Attack attacks {0} scoring {1} hits.  Rolls: {2};Kamikaze-Angriff auf {0}: {1} Treffer.  Würfe: {2}
+Kamikaze Suicide Attack attacks {0};Kamikaze-Angriff auf {0}
+Select territory for air units to land. (Current territory is {0}): {1};Gebiet für die Landung der Lufteinheiten wählen. (Aktuelles Gebiet: {0}): {1}
+Hits from units,;Treffer durch Einheiten,
+Hits from first strike units,;Treffer durch Erstschlag-Einheiten,
+Hits from air vs non subs,;Treffer durch Luft gegen Nicht-U-Boote,
+# Meldungen der Spiellogik (Einkommen, Politik, Technologie, Sieg, Auslöser ...)
+Income Summary for {0};Einkommensübersicht für {0}
+"{0} collect {1}; end with {2}";{0} erhält {1} und hat danach {2}
+"{0} collect {1} ({2} lost to blockades); end with {3}";{0} erhält {1} ({2} durch Blockaden verloren) und hat danach {3}
+"{0} collect {1} from War Bonds; end with {2}";{0} erhält {1} aus Kriegsanleihen und hat danach {2}
+{0} pays {1} in order to maintain current relationships with other players, and ends the turn with {2};{0} zahlt {1}, um die aktuellen Beziehungen zu anderen Spielern aufrechtzuerhalten, und beendet den Zug mit {2}
+{0} taxes {1} in order to maintain current relationships with other players, and ends the turn with {2};{0} besteuert {1}, um die aktuellen Beziehungen zu anderen Spielern aufrechtzuerhalten, und beendet den Zug mit {2}
+{0} rolling to resolve War Bonds: {1};{0} würfelt für die Kriegsanleihen: {1}
+{0} rolling to resolve War Bonds:;{0} würfelt für die Kriegsanleihen:
+{0} rolling to resolve War Bonds, and giving results to {1}: {2};{0} würfelt für die Kriegsanleihen und gibt das Ergebnis an {1} weiter: {2}
+{0} rolling to resolve War Bonds, and giving results to {1}:;{0} würfelt für die Kriegsanleihen und gibt das Ergebnis an {1} weiter:
+{0} rolls {1} from War Bonds, giving the total to {2}, who ends with {3} total;{0} würfelt {1} aus Kriegsanleihen, gibt die Summe an {2} weiter, der danach insgesamt {3} hat
+Some Units in {0} change ownership: {1};Einige Einheiten in {0} wechseln den Besitzer: {1}
+Units Change Ownership;Einheiten wechseln den Besitzer
+Rolling for Convoy Blockade Damage in {0};Würfeln für Geleitzug-Blockadeschaden in {0}
+Rolling for Convoy Blockade Damage in {0}. Rolls: {1};Würfeln für Geleitzug-Blockadeschaden in {0}. Würfe: {1}
+* Rolling for Convoy Blockade Damage in {0}. Rolls: {1};* Würfeln für Geleitzug-Blockadeschaden in {0}. Würfe: {1}
+Total Cost from Convoy Blockades: {0};Gesamtkosten durch Geleitzugblockaden: {0}
+{0} creates {1} in {2};{0} erzeugt {1} in {2}
+Random territory selection for creating units;Zufällige Gebietsauswahl für die Erzeugung von Einheiten
+"Units generate {0}; {1} end with {2}";"Einheiten erzeugen {0}; {1} hat danach {2}"
+"{0}: {1} met a national objective for an additional {2}; end with {3}";"{0}: {1} hat ein nationales Ziel erreicht und erhält zusätzlich {2}; danach {3}"
+"{0} collects {1}; ends with {2} total";{0} erhält {1} und hat danach insgesamt {2}
+"Giving {0} {1} PUs & {2}% income for {3}; end with {4}";"{0} erhält {1} PUs sowie {2}% Einkommen (zusammen {3}); danach {4}"
+"Giving {0} {1} PUs PUs; end with {2}";"{0} erhält {1} PUs; danach {2}"
+"Giving {0} {1}% income for {2}; end with {3}";"{0} erhält {1}% Einkommen und damit {2}; danach {3}"
+Axis achieve VP victory;Axis erringt den Sieg nach Siegpunkten
+{0} achieve TOTAL VICTORY with {1} Victory Cities!;{0} erringen den TOTALEN SIEG mit {1} Siegstädten!
+{0} achieve an HONORABLE VICTORY with {1} Victory Cities!;{0} erringen einen EHRENVOLLEN SIEG mit {1} Siegstädten!
+{0} achieve victory through a PROJECTION OF POWER with {1} Victory Cities!;{0} erringen den Sieg durch MACHTPROJEKTION mit {1} Siegstädten!
+{0} achieve economic victory;{0} erringen den Wirtschaftssieg
+{0} achieve a military victory;{0} erringen den Militärsieg
+Victory Achieved by {0};Sieg errungen durch {0}
+Victory Achieved;Sieg errungen
+Setting uses for triggers used this round.;Nutzungen der in dieser Runde verwendeten Auslöser werden zurückgesetzt.
+Notification;Benachrichtigung
+Trigger Rolling is a Success! (Rolled at {0} out of {1} Result: {2}  for {3});Auslöser-Wurf erfolgreich! (Gewürfelt bei {0} von {1}, Ergebnis: {2}, für {3})
+Trigger Rolling is a Failure! (Rolled at {0} out of {1} Result: {2}  for {3});Auslöser-Wurf fehlgeschlagen! (Gewürfelt bei {0} von {1}, Ergebnis: {2}, für {3})
+Attempting the Trigger: {0};Versuch des Auslösers: {0}
+Attempting the Condition: {0};Versuch der Bedingung: {0}
+Success changes chance for {0} to {1};Erfolg ändert die Chance für {0} auf {1}
+Failure changes chance for {0} to {1};Misserfolg ändert die Chance für {0} auf {1}
+This action isn't available anymore (this shouldn't happen!?!);Diese Aktion ist nicht mehr verfügbar (das sollte nicht passieren!?!)
+Politics is turned off in the game options;Politik ist in den Spieloptionen ausgeschaltet
+You don't have enough money, you need {0} to perform this action;Du hast nicht genug Geld, du brauchst {0}, um diese Aktion auszuführen
+rolling ({0} out of {1}) result: {2} = Success!;Würfelwurf ({0} von {1}), Ergebnis: {2} = Erfolg!
+rolling ({0} out of {1}) result: {2} = Failure!;Würfelwurf ({0} von {1}), Ergebnis: {2} = Fehlschlag!
+{0} : rolling ({1} out of {2}) result: {3} = Success!;{0} : Würfelwurf ({1} von {2}), Ergebnis: {3} = Erfolg!
+{0} : rolling ({1} out of {2}) result: {3} = Failure!;{0} : Würfelwurf ({1} von {2}), Ergebnis: {3} = Fehlschlag!
+Attempting the Political Action: {0};Versuch der politischen Aktion: {0}
+Attempting the User Action: {0};Versuch der Aktion: {0}
+{0} wants to take the following action: {1};{0} möchte die folgende Aktion ausführen: {1}
+Do you approve?;Stimmst du zu?
+{0} wants to take the following action: {1}.  Do you approve?;{0} möchte die folgende Aktion ausführen: {1}.  Stimmst du zu?
+{0} will ask {1}, the following question:;{0} wird {1} die folgende Frage stellen:
+{0} spend {1} on Political Action: {2};{0} gibt {1} für die politische Aktion aus: {2}
+{0} takes Political Action: {1};{0} führt die politische Aktion aus: {1}
+{0} fails on action: {1};{0} scheitert bei der Aktion: {1}
+{0} succeeds on action: {1}: Changing Relationship for {2} and {3} from {4} to {5};{0} hat Erfolg bei der Aktion: {1}: Beziehung zwischen {2} und {3} ändert sich von {4} zu {5}
+{0} and {1} sign a {2} treaty;{0} und {1} schließen einen Vertrag ({2})
+{0} and {1} are joined together in an {2} treaty;{0} und {1} werden durch einen Vertrag ({2}) verbunden
+{0} and {1} declare {2} on each other;{0} und {1} erklären einander: {2}
+Giving back territories to original owners;Gebiete werden an ihre ursprünglichen Besitzer zurückgegeben
+{0} spend {1} on User Action: {2};{0} gibt {1} für die Aktion aus: {2}
+{0} takes action: {1};{0} führt die Aktion aus: {1}
+{0} activates a trigger called: {1};{0} aktiviert einen Auslöser namens: {1}
+Note to players {0}: {1};Hinweis an die Spieler {0}: {1}
+Setting uses for triggers used this phase.;Nutzungen der in dieser Phase verwendeten Auslöser werden zurückgesetzt.
+{0}: has removed {1} owned by {2} in {3};{0}: {1} von {2} in {3} entfernt
+{0}: {1} has {2} placed in {3};{0}: {1} hat {2} in {3} platziert
+{0}: Setting {1} cleared for {2} attached to {3};{0}: Eigenschaft {1} wird für {2} an {3} geleert
+{0}: Setting {1} to {2} for {3} attached to {4};{0}: Eigenschaft {1} wird auf {2} gesetzt für {3} an {4}
+{0}: Changing Relationship for {1} and {2} from {3} to {4};{0}: Beziehung zwischen {1} und {2} ändert sich von {3} zu {4}
+{0}: {1} gains access to {2};{0}: {1} erhält Zugang zu {2}
+{0}: {1} loses access to {2};{0}: {1} verliert den Zugang zu {2}
+{0}: {1} activates {2};{0}: {1} aktiviert {2}
+{0}: {1} has their production frontier changed to: {2};{0}: Die Produktionsliste von {1} wird geändert zu: {2}
+{0}: {1} added to {2};{0}: {1} zu {2} hinzugefügt
+{0}: {1} removed from {2};{0}: {1} aus {2} entfernt
+{0}: {1} is added to {2};{0}: {1} wird zu {2} hinzugefügt
+{0}: {1} is removed from {2};{0}: {1} wird aus {2} entfernt
+{0}: {1} captures territory {2};{0}: {1} erobert das Gebiet {2}
+{0}: {1} takes ownership of territory {2};{0}: {1} übernimmt das Gebiet {2}
+{0}: {1} gained by {2};{0}: {2} erhält {1}
+Players: {0} have just won the game, with this victory: {1};Spieler: {0} haben das Spiel gerade gewonnen, mit diesem Sieg: {1}
+Not enough unit production territories available;Nicht genug Gebiete zur Einheitenproduktion verfügbar
+Unit Placement Canceled;Platzierung abgebrochen
+{0} placed in {1};{0} platziert in {1}
+{0} moved from {1} to {2};{0} verlegt von {1} nach {2}
+{0} were produced but were not placed;{0} wurden produziert, aber nicht platziert
+Units in {0} being upgraded or consumed: {1};Einheiten in {0} werden aufgewertet oder verbraucht: {1}
+"{0} buy {1}; Remaining resources: {2}";"{0} kauft {1}; Verbleibende Ressourcen: {2}"
+"{0} buy nothing; Remaining resources: {1}";"{0} kauft nichts; Verbleibende Ressourcen: {1}"
+"{0} repair damage of {1}; Remaining resources: {2}";"{0} repariert Schaden von {1}; Verbleibende Ressourcen: {2}"
+"{0} repair nothing; Remaining resources: {1}";"{0} repariert nichts; Verbleibende Ressourcen: {1}"
+"{0} buy {1}; {2} PU unused";"{0} kauft {1}; {2} PU nicht ausgegeben"
+"{0} buy nothing; {1} PU unused";"{0} kauft nichts; {1} PU nicht ausgegeben"
+{0} retains {1} PUS not spent in bid phase;{0} behält {1} PUs, die in der Gebotsphase nicht ausgegeben wurden
+{0} builds {1} units.;{0} baut {1} Einheiten.
+Not enough money to pay for that many tech rolls.;Nicht genug Geld für so viele Technologie-Würfe.
+No more available tech advances.;Keine weiteren Technologien verfügbar.
+{0} No more available tech advances.;{0}: Keine weiteren Technologien verfügbar.
+{0} rolling for tech.;{0} würfelt für Technologie.
+{0} roll {1} and gets {2} hit;{0} würfelt {1} und erzielt {2} Treffer
+{0} roll {1} and gets {2} hits;{0} würfelt {1} und erzielt {2} Treffer
+{0} roll {1} for {2} and gets {3} hit;{0} würfelt {1} für {2} und erzielt {3} Treffer
+{0} roll {1} for {2} and gets {3} hits;{0} würfelt {1} für {2} und erzielt {3} Treffer
+{0} rolls : {1} and gets {2} hit;{0} würfelt: {1} und erzielt {2} Treffer
+{0} rolls : {1} and gets {2} hits;{0} würfelt: {1} und erzielt {2} Treffer
+{0} rolls : {1} for {2} and gets {3} hit;{0} würfelt: {1} für {2} und erzielt {3} Treffer
+{0} rolls : {1} for {2} and gets {3} hits;{0} würfelt: {1} für {2} und erzielt {3} Treffer
+{0} removing all Technology Tokens after successful research.;{0} gibt alle Tech-Marken nach erfolgreicher Forschung ab.
+{0} removing all Technology Tokens after unsuccessful research.;{0} gibt alle Tech-Marken nach erfolgloser Forschung ab.
+{0} discover {1};{0} entdeckt {1}
+{0} spend {1} on tech rolls;{0} gibt {1} für Technologie-Würfe aus
+{0} rolling to see what tech advances are acquired;{0} würfelt, welche Technologien erworben werden
+Rolls to resolve tech hits: {0};Würfe zur Bestimmung der Technologie-Treffer: {0}
+{0} activating {1};{0} aktiviert {1}
+{0} giving technology to {1}: {2};{0} gibt Technologie an {1} weiter: {2}
+Chosen territory or units invalid!;Gewähltes Gebiet oder gewählte Einheiten ungültig!
+Assigning Territories;Gebiete werden zugewiesen
+Picking random territories;Zufällige Gebiete werden gewählt
+{0} receives territory {1} with units {2};{0} erhält das Gebiet {1} mit {2}
+{0} picks territory {1} and places in it {2};{0} wählt das Gebiet {1} und platziert dort {2}
+{0} places {1} in territory {2};{0} platziert {1} im Gebiet {2}
+Rocket attack in {0} does {1} damage to {2};Raketenangriff in {0} richtet {1} Schaden an: {2}
+Rocket attack in {0} costs: {1};Raketenangriff in {0} kostet: {1}
+{0} lost {1} PUs to rocket attack by {2};{0} verliert {1} PUs durch Raketenangriff von {2}
+Rocket fired by {0} at {1};Rakete von {0} auf {1} abgefeuert
+Rockets in {0} roll: {1};Raketen in {0} würfeln: {1}
+Rockets  roll: {0};Raketen würfeln: {0}
+Rockets in {0} do {1} damage for each rocket;Raketen in {0} richten {1} Schaden pro Rakete an
+{0} lost in {1};{0} verloren in {1}
+Rolling for Kamikaze Suicide Attack on unit: {0};Würfeln für Kamikaze-Selbstmordangriff auf Einheit: {0}
+Rolling for remainder in Kamikaze Suicide Attack on unit: {0};Würfeln für den Rest beim Kamikaze-Selbstmordangriff auf Einheit: {0}
+Bombing raid in {0} rolls: {1} and costs: {2} {3}.;Bombenangriff in {0} würfelt: {1} und kostet: {2} {3}.
+# Fehlermeldungen beim Ziehen, Platzieren, Kaufen und Bearbeiten
+Transport has already unloaded units in a previous phase;Der Transporter hat in einer früheren Phase bereits Einheiten entladen
+Transport may not unload to friendly territories until after combat is resolved;Der Transporter darf erst nach Abschluss der Kämpfe in freundlichen Gebieten entladen
+Enemy Submarine Preventing Unescorted Amphibious Assault Landing;Ein feindliches U-Boot verhindert die Landung eines unbegleiteten amphibischen Angriffs
+Transport has already unloaded units to {0};Der Transporter hat bereits Einheiten nach {0} entladen
+Cannot load and unload an allied transport in the same round;Ein verbündeter Transporter kann nicht in derselben Runde beladen und entladen werden
+Can't move through impassable territories;Unpassierbare Gebiete können nicht durchquert werden
+Can't move through restricted territories;Gesperrte Gebiete können nicht durchquert werden
+Not enough money to pay for violating neutrality;Nicht genug Geld, um den Neutralitätsbruch zu bezahlen
+Cannot violate neutrality;Die Neutralität darf nicht verletzt werden
+Transport cannot both load AND unload after being in combat;Ein Transporter, der gekämpft hat, kann nicht beladen UND entladen
+Transport cannot load after being in combat;Ein Transporter kann nach einem Kampf nicht mehr beladen werden
+Not all units can blitz;Nicht alle Einheiten können blitzen
+Cannot blitz out of a battle into enemy territory;Aus einer Schlacht heraus kann nicht in feindliches Gebiet geblitzt werden
+Not all units can blitz out of empty enemy territory;Nicht alle Einheiten können aus leerem feindlichem Gebiet blitzen
+Cannot blitz out of a battle further into enemy territory;Aus einer Schlacht heraus kann nicht weiter in feindliches Gebiet geblitzt werden
+Cannot move units out of battle zone;Einheiten können das Kampfgebiet nicht verlassen
+Player, {0}, is not owner of all the units: {1};Spieler {0} besitzt nicht alle Einheiten: {1}
+Invalid route: {0};Ungültige Route: {0}
+{0} may not move land units over land owned by {1};{0} darf keine Landeinheiten über Land von {1} bewegen
+{0} may not move air units over land owned by {1};{0} darf keine Lufteinheiten über Land von {1} bewegen
+No units;Keine Einheiten
+Not enough units in starting territory;Nicht genug Einheiten im Startgebiet
+Cannot move submerged units;Abgetauchte Einheiten können nicht bewegt werden
+Cannot move disabled units;Deaktivierte Einheiten können nicht bewegt werden
+Not enough resources to perform this move, you need: {0} for this move;Nicht genug Ressourcen für diese Bewegung, du brauchst: {0}
+Cannot move into territories owned by {0} during Combat Movement Phase;In Gebiete von {0} kann während der Kampfbewegung nicht gezogen werden
+Cannot move AA guns in combat movement phase;Flak kann in der Kampfbewegung nicht bewegt werden
+Must stop land units when passing through neutral territories;Landeinheiten müssen beim Durchqueren neutraler Gebiete anhalten
+Cannot blitz on that route;Auf dieser Route kann nicht geblitzt werden
+Air units cannot fly over neutral territories;Lufteinheiten können nicht über neutrale Gebiete fliegen
+Cannot move through newly captured territories;Frisch eroberte Gebiete können nicht durchquert werden
+Units cannot participate in multiple battles;Einheiten können nicht an mehreren Schlachten teilnehmen
+{0} can't invade from {1};{0} kann nicht von {1} aus angreifen
+Cannot advance units to battle in non combat;In der Nicht-Kampfbewegung können Einheiten nicht in eine Schlacht ziehen
+Cannot move submarines under destroyers;U-Boote können nicht unter Zerstörern hindurchziehen
+Cannot advance to battle in non combat;In der Nicht-Kampfbewegung kann nicht in eine Schlacht gezogen werden
+Air units cannot fly over neutral territories in non combat;In der Nicht-Kampfbewegung können Lufteinheiten nicht über neutrale Gebiete fliegen
+Cannot move units through neutral or enemy territories in non combat;In der Nicht-Kampfbewegung können Einheiten nicht durch neutrale oder feindliche Gebiete ziehen
+Cannot move outside restricted territories;Aus gesperrten Gebieten kann nicht herausgezogen werden
+Cannot move to restricted territories;In gesperrte Gebiete kann nicht gezogen werden
+Enemy units on path;Feindliche Einheiten auf dem Weg
+Can only move friendly units;Es können nur eigene oder verbündete Einheiten bewegt werden
+Not all units have enough movement;Nicht alle Einheiten haben genug Bewegungspunkte
+Can only move own troops;Es können nur eigene Truppen bewegt werden
+Territory Effects disallow some units into these territories;Gebietseffekte verbieten einigen Einheiten den Zutritt zu diesen Gebieten
+Territory Effects disallow some units into this territory;Gebietseffekte verbieten einigen Einheiten den Zutritt zu diesem Gebiet
+{0} doesn't have the required units to allow moving the selected units into it;In {0} fehlen die nötigen Einheiten, damit die gewählten Einheiten hineinziehen dürfen
+Not all units can end at water;Nicht alle Einheiten können auf See enden
+Sea units cannot go on land;Seeeinheiten können nicht an Land gehen
+Unit type {0} has reached stacking limit;Einheitentyp {0} hat das Stapellimit erreicht
+Unloading units must stop where they are unloaded;Entladene Einheiten müssen dort anhalten, wo sie entladen werden
+Not all units can be transported;Nicht alle Einheiten können transportiert werden
+Invalid move, only start or end can be land when route has water.;Ungültige Bewegung: Bei einer Route über Wasser dürfen nur Start oder Ziel Land sein.
+Must stop units at a transport on route;Einheiten müssen an einem Transporter auf der Route anhalten
+Transports cannot leave their units;Transporter können ihre Einheiten nicht zurücklassen
+Unit must stay with its transport while moving;Die Einheit muss beim Ziehen bei ihrem Transporter bleiben
+Units cannot move before loading onto transports;Einheiten können sich nicht bewegen, bevor sie auf Transporter geladen sind
+Cannot load when enemy sea units are present;Beladen ist nicht möglich, solange feindliche Seeeinheiten anwesend sind
+Not enough transports;Nicht genug Transporter
+Paratroops may not move during NonCombat;Fallschirmjäger dürfen sich nicht in der Nicht-Kampfbewegung bewegen
+Cannot move then transport paratroops;Erst bewegen und dann Fallschirmjäger transportieren ist nicht möglich
+Cannot paratroop units that have already moved;Einheiten, die sich schon bewegt haben, können nicht abspringen
+Paratroops must advance to battle;Fallschirmjäger müssen in eine Schlacht ziehen
+Paratroops may only airlift during Non-Combat Movement Phase;Fallschirmjäger dürfen nur in der Nicht-Kampfbewegung per Luft transportiert werden
+Must stop paratroops in first enemy territory;Fallschirmjäger müssen im ersten feindlichen Gebiet anhalten
+Not all units could be air transported;Nicht alle Einheiten konnten per Luft transportiert werden
+Can only move through {0} during non-combat move;{0} kann nur in der Nicht-Kampfbewegung durchquert werden
+Must control {0} to move through;Du musst {0} kontrollieren, um hindurchzuziehen
+Must control {0} for an entire turn to move through;Du musst {0} einen ganzen Zug lang kontrollieren, um hindurchzuziehen
+Can only move owned units;Es können nur eigene Einheiten bewegt werden
+Do Not Have Airborne Tech;Luftlande-Technologie fehlt
+Require Airborne Forces And Launch Capacity Tech;Benötigt die Technologien Luftlandetruppen und Startkapazität
+Destination Is Out Of Range;Ziel ist außer Reichweite
+Require Airborne Base At Originating Territory;Benötigt eine Luftlandebasis im Startgebiet
+Airborne Bases Must Have Launch Capacity;Luftlandebasen brauchen Startkapazität
+Airborne Base Capacity Has Been Reached;Kapazität der Luftlandebasis ist erreicht
+Must Own All Airborne Forces;Alle Luftlandetruppen müssen dir gehören
+Can Only Launch Airborne Forces;Es können nur Luftlandetruppen starten
+Must Not Be Disabled;Einheiten dürfen nicht deaktiviert sein
+Must Not Have Previously Moved Airborne Forces;Luftlandetruppen dürfen noch nicht per Luftlande bewegt worden sein
+Cannot Move Units Already Airborne;Bereits in der Luft befindliche Einheiten können nicht bewegt werden
+May Not Fly Over Impassable or Restricted Territories;Unpassierbare oder gesperrte Gebiete dürfen nicht überflogen werden
+May Only Fly Over Territories Where Air May Move;Es dürfen nur Gebiete überflogen werden, in die sich Lufteinheiten bewegen dürfen
+Cannot Mix Land and Sea Units;Land- und Seeeinheiten können nicht gemischt werden
+Cannot Move Land Units To Sea;Landeinheiten können nicht auf See bewegt werden
+Cannot Move Sea Units To Land;Seeeinheiten können nicht an Land bewegt werden
+Airborne May Only Attack Territories Already Under Assault;Luftlandetruppen dürfen nur Gebiete angreifen, die bereits angegriffen werden
+Battle Must Have Some Land Units Participating Already;An der Schlacht müssen bereits Landeinheiten teilnehmen
+Battle Must Have Some Sea Units Participating Already;An der Schlacht müssen bereits Seeeinheiten teilnehmen
+Destination Must Be Enemy Or Contain Enemy Units;Das Ziel muss feindlich sein oder feindliche Einheiten enthalten
+No Airborne Movement Allowed Yet;Luftlandebewegung ist noch nicht erlaubt
+Not all air units can land;Nicht alle Lufteinheiten können landen
+"{0}; {1} error not shown";"{0}; {1} Fehler nicht angezeigt"
+"{0}; {1} errors not shown";"{0}; {1} Fehler nicht angezeigt"
+No moves to undo;Keine Bewegung zum Rückgängigmachen
+Undo move index out of range;Index der rückgängig zu machenden Bewegung liegt außerhalb des Bereichs
+Move {0} must be undone first;Bewegung {0} muss zuerst rückgängig gemacht werden
+Placement {0} must be undone first;Platzierung {0} muss zuerst rückgängig gemacht werden
+Not enough units;Nicht genug Einheiten
+No factory in or adjacent to {0};Keine Fabrik in oder neben {0}
+{0} is not owned by you, and you have no owned neighbors which can produce;{0} gehört dir nicht, und du hast keine eigenen Nachbargebiete, die produzieren können
+{0} is not owned by you;{0} gehört dir nicht
+{0} was conquered this turn and cannot produce till next turn;{0} wurde in diesem Zug erobert und kann erst im nächsten Zug produzieren
+You do not have the required units to build in {0};Dir fehlen die nötigen Einheiten, um in {0} zu bauen
+Cannot place sea units with enemy naval units;Seeeinheiten können nicht zusammen mit feindlichen Seeeinheiten platziert werden
+No more constructions allowed in {0};In {0} sind keine weiteren Gebäude erlaubt
+Factory in {0} can''t produce until 1 turn after it is created;Die Fabrik in {0} kann erst einen Zug nach ihrer Errichtung produzieren
+No factory in {0};Keine Fabrik in {0}
+Cannot place more units which require units, than production capacity of territories with the required units;Es können nicht mehr Einheiten mit Voraussetzungen platziert werden, als die Produktionskapazität der Gebiete mit den nötigen Einheiten erlaubt
+Cannot place {0} more units in {1};{0} weitere Einheiten können nicht in {1} platziert werden
+Cannot place these units in {0};Diese Einheiten können nicht in {0} platziert werden
+Too many constructions in {0};Zu viele Gebäude in {0}
+Cannot place these units outside of the capital;Diese Einheiten können nur in der Hauptstadt platziert werden
+Can't place sea units on land;Seeeinheiten können nicht an Land platziert werden
+Not Enough Units To Upgrade or Be Consumed;Nicht genug Einheiten zum Aufwerten oder Verbrauchen
+Cannot place these units in {0} due to Unit Placement Restrictions on Territory Value;Diese Einheiten können wegen der Platzierungsbeschränkung nach Gebietswert nicht in {0} platziert werden
+Cannot place these units in {0} due to Unit Placement Restrictions;Diese Einheiten können wegen Platzierungsbeschränkungen nicht in {0} platziert werden
+Cannot place these units in {0} as territory is not originally owned;Diese Einheiten können nicht in {0} platziert werden, da das Gebiet nicht ursprünglich dir gehört
+You don't own {0};{0} gehört dir nicht
+Not enough new carriers to land all the fighters;Nicht genug neue Flugzeugträger, um alle Jäger landen zu lassen
+Can't place land units at sea;Landeinheiten können nicht auf See platziert werden
+Can't place in sea zone containing enemy units;In Seegebieten mit feindlichen Einheiten kann nicht platziert werden
+Can't place in sea zone that does not contain a unit owned by you;In Seegebieten ohne eigene Einheit kann nicht platziert werden
+Not enough resources;Nicht genug Ressourcen
+May not build any of this unit right now: {0};Diese Einheit darf derzeit nicht gebaut werden: {0}
+May only build {0} of {1} this turn, may only build {2} total;In diesem Zug dürfen nur {0} von {1} gebaut werden, insgesamt höchstens {2}
+Must finish {0} in {1} first;{0} in {1} muss zuerst beendet werden
+No pending battle in{0};Keine offene Schlacht in {0}
+Must complete {0} in {1} first;{0} in {1} muss zuerst abgeschlossen werden
+Edit actions can only be performed during players turn;Bearbeitungsaktionen sind nur während des Zugs eines Spielers möglich
+Edit mode is not enabled;Der Bearbeitungsmodus ist nicht aktiviert
+New {0} total is unchanged;Neue Gesamtmenge {0} ist unverändert
+New {0} total must not be negative;Neue Gesamtmenge {0} darf nicht negativ sein
+Can't add mixed nationality units to water;Einheiten verschiedener Nationen können nicht aufs Wasser gesetzt werden
+Can't add land units that can't be transported, to water;Nicht transportierbare Landeinheiten können nicht aufs Wasser gesetzt werden
+Can't add land units to water without enough transports;Landeinheiten können nicht aufs Wasser gesetzt werden, wenn nicht genug Transporter da sind
+Territory is start or end of a pending move;Das Gebiet ist Start oder Ziel einer ausstehenden Bewegung
+Territory is water and has no attachment;Das Gebiet ist Wasser und hat keine Eigenschaften
+No units selected;Keine Einheiten gewählt
+Cannot add air to water unless it can land on carriers;Lufteinheiten können nur dann aufs Wasser gesetzt werden, wenn sie auf Flugzeugträgern landen können
+Can't add more air units to water without sufficient space;Ohne ausreichend Platz können nicht mehr Lufteinheiten aufs Wasser gesetzt werden
+Can't add sea units to land;Seeeinheiten können nicht an Land gesetzt werden
+Can't remove transport without removing transported units;Ein Transporter kann nicht ohne seine transportierten Einheiten entfernt werden
+Can't remove transported units without removing transport;Transportierte Einheiten können nicht ohne ihren Transporter entfernt werden
+No tech selected;Keine Technologie gewählt
+No player selected;Kein Spieler gewählt
+Technology not enabled;Technologie ist nicht aktiviert
+Player has no Tech Attachment;Der Spieler hat keine Technologie-Eigenschaften
+Technology not available for this player;Technologie ist für diesen Spieler nicht verfügbar
+Player does not have this tech;Der Spieler hat diese Technologie nicht
+Cannot remove {0};{0} kann nicht entfernt werden
+Damage map is empty;Die Schadensliste ist leer
+Selected Territory does not contain all of the selected units;Das gewählte Gebiet enthält nicht alle gewählten Einheiten
+Not all units have the same owner;Nicht alle Einheiten haben denselben Besitzer
+Not all units have more than one total hitpoints;Nicht alle Einheiten haben mehr als einen Trefferpunkt
+Damage cannot be less than zero or equal to or greater than unit hitpoints (if you want to kill the unit, use remove unit);Der Schaden darf nicht kleiner als null und nicht gleich oder größer als die Trefferpunkte der Einheit sein (zum Töten der Einheit die Einheit entfernen)
+Game does not allow bombing damage;Das Spiel erlaubt keinen Bombenschaden
+Not all units can take bombing damage;Nicht alle Einheiten können Bombenschaden erleiden
+Damage cannot be less than zero or greater than the max damage of the unit;Der Schaden darf nicht kleiner als null und nicht größer als der Höchstschaden der Einheit sein
+Players are null;Spieler fehlen
+New Relationship is null;Neue Beziehung fehlt
+Adjacent territories to {0} cannot produce because:;Angrenzende Gebiete von {0} können nicht produzieren, weil:
+Must finish Battle in {0} first;Die Schlacht in {0} muss zuerst beendet werden
+Must complete Battle in {0} first;Die Schlacht in {0} muss zuerst abgeschlossen werden
+Must finish Air Battle in {0} first;Die Luftschlacht in {0} muss zuerst beendet werden
+Must complete Air Battle in {0} first;Die Luftschlacht in {0} muss zuerst abgeschlossen werden
+Must finish Air Raid in {0} first;Der Luftangriff in {0} muss zuerst beendet werden
+Must complete Air Raid in {0} first;Der Luftangriff in {0} muss zuerst abgeschlossen werden
+Must finish Bombing Raid in {0} first;Der Bombenangriff in {0} muss zuerst beendet werden
+Must complete Bombing Raid in {0} first;Der Bombenangriff in {0} muss zuerst abgeschlossen werden

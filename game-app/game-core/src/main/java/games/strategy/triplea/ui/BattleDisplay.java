@@ -353,7 +353,9 @@ public class BattleDisplay extends JPanel {
   }
 
   Optional<Territory> getRetreat(
-      final String message, final Collection<Territory> possible, final boolean submerge) {
+      final String englishMessage, final Collection<Territory> possible, final boolean submerge) {
+    // built by the game logic, eg "Russians retreat?"
+    final String message = Texts.message(englishMessage);
     Util.ensureNotOnEventDispatchThread();
     final String title;
     final Supplier<RetreatResult> supplier;
@@ -506,7 +508,7 @@ public class BattleDisplay extends JPanel {
                   selectFrom,
                   dependents,
                   count,
-                  message + " " + btnText + ".",
+                  Texts.message(message) + " " + btnText + ".",
                   hit,
                   defaultCasualties,
                   allowMultipleHitsPerUnit,
@@ -683,7 +685,7 @@ public class BattleDisplay extends JPanel {
   }
 
   void battleInfo(final String message, final String step) {
-    messageLabel.setText(message);
+    messageLabel.setText(Texts.message(message));
     setStep(step);
     casualties.setVisible(false);
   }

@@ -187,8 +187,12 @@ public class HeadedLaunchAction implements LaunchAction {
   @Override
   public boolean promptGameStop(String status, String title, @Nullable Path mapLocation) {
     // now tell the HOST, and see if they want to continue the game.
+    // the status is built by the game logic, eg "Russians achieve a military victory"
+    final String translatedStatus = Texts.message(status);
     String displayMessage =
-        mapLocation == null ? status : LocalizeHtml.localizeImgLinksInHtml(status, mapLocation);
+        mapLocation == null
+            ? translatedStatus
+            : LocalizeHtml.localizeImgLinksInHtml(translatedStatus, mapLocation);
     final String continueQuestion = Texts.t("Do you want to continue?");
     if (displayMessage.endsWith("</body>")) {
       displayMessage =
@@ -202,7 +206,7 @@ public class HeadedLaunchAction implements LaunchAction {
     return !EventThreadJOptionPane.showConfirmDialog(
         null,
         "<html>" + displayMessage + "</html>",
-        Texts.t("Continue Game?  ({0})", title),
+        Texts.t("Continue Game?  ({0})", Texts.message(title)),
         EventThreadJOptionPane.ConfirmDialogType.YES_NO);
   }
 

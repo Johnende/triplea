@@ -642,13 +642,17 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     bottomBar.setStatusAndClearIcon("");
   }
 
-  public void setStatusErrorMessage(final String msg) {
+  /** Shows a message of the game logic, eg why a move is not allowed, in the status bar. */
+  public void setStatusErrorMessage(final String englishMessage) {
+    final String msg = Texts.message(englishMessage);
     final Optional<Image> errorImage = mapPanel.getErrorImage();
     if (errorImage.isPresent()) bottomBar.setStatus(msg, errorImage.get());
     else bottomBar.setStatusAndClearIcon(msg);
   }
 
-  public void setStatusWarningMessage(final String msg) {
+  /** Shows a warning of the game logic in the status bar. */
+  public void setStatusWarningMessage(final String englishMessage) {
+    final String msg = Texts.message(englishMessage);
     final Optional<Image> warningImage = mapPanel.getWarningImage();
     if (warningImage.isPresent()) bottomBar.setStatus(msg, warningImage.get());
     else bottomBar.setStatusAndClearIcon(msg);
@@ -912,8 +916,9 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
 
   /** We do NOT want to block the next player from beginning their turn. */
   public void notifyErrorOffEdt(final String message) {
+    // built by the game logic in English
     final String displayMessage =
-        LocalizeHtml.localizeImgLinksInHtml(message, uiContext.getMapLocation());
+        LocalizeHtml.localizeImgLinksInHtml(Texts.message(message), uiContext.getMapLocation());
     showMessageDialogOffEdt(displayMessage, Texts.t("Error"), JOptionPane.ERROR_MESSAGE);
   }
 
@@ -1085,7 +1090,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
                 EventThreadJOptionPane.showMessageDialog(
                     null,
                     chooser,
-                    title,
+                    Texts.message(title),
                     JOptionPane.PLAIN_MESSAGE,
                     getUiContext().getCountDownLatchHandler());
               } while (chooser.getDice() == null);
@@ -1116,7 +1121,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
     final Supplier<SelectTerritoryComponent> action =
         () -> {
           var panel = new SelectTerritoryComponent(currentTerritory, candidates, mapPanel);
-          panel.setLabelText(unitMessage);
+          panel.setLabelText(Texts.message(unitMessage));
           return panel;
         };
     return Interruptibles.awaitResult(() -> SwingAction.invokeAndWaitResult(action))
@@ -1167,9 +1172,13 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
         && !getUiContext().getShowEndOfTurnReport()) {
       return;
     }
+    // built by the game logic in English; a notification of a trigger is a text of the map, maps
+    // are not translated
+    final String shownMessage =
+        title.equals(AbstractTriggerAttachment.NOTIFICATION) ? message : Texts.message(message);
     final String displayMessage =
-        LocalizeHtml.localizeImgLinksInHtml(message, uiContext.getMapLocation());
-    showMessageDialogOffEdt(displayMessage, title, JOptionPane.INFORMATION_MESSAGE);
+        LocalizeHtml.localizeImgLinksInHtml(shownMessage, uiContext.getMapLocation());
+    showMessageDialogOffEdt(displayMessage, Texts.message(title), JOptionPane.INFORMATION_MESSAGE);
   }
 
   /**
@@ -1501,7 +1510,7 @@ public final class TripleAFrame extends JFrame implements QuitHandler {
           mapPanel.centerOn(current);
           final JPanel panel = new JPanel();
           panel.setLayout(new BorderLayout());
-          final JLabel messageLabel = new JLabel(message);
+          final JLabel messageLabel = new JLabel(Texts.message(message));
           messageLabel.setFont(
               new Font(MapImage.FONT_FAMILY_DEFAULT, Font.ITALIC, UIScale.scale(12)));
           panel.add(messageLabel, BorderLayout.NORTH);

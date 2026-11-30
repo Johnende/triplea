@@ -508,7 +508,7 @@ public final class BattlePanel extends ActionPanel {
                   false,
                   allowMultipleHitsPerUnit,
                   getMap().getUiContext());
-          chooser.setTitle(message);
+          chooser.setTitle(Texts.message(message));
           if (isEditMode) {
             chooser.setMax(selectFrom.size());
           } else {

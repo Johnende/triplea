@@ -43,10 +43,22 @@ Im Code: `Texts.t("English text", args…)` für jeden sichtbaren Text. Kennunge
 Schritt-Namen, alles was gespeichert oder verglichen wird) bleiben englisch und werden nur bei der
 Anzeige übersetzt, z. B. mit `TranslatingListCellRenderer`.
 
-Bewusst englisch bleibt, was an andere Spieler oder Server geht oder im Spielstand landet:
-Chat-Nachrichten, Lobby-Kommentare, PBEM-Mails und Forenbeiträge (auch die Zugzusammenfassung),
-Einträge im Spielverlauf, Würfelserver-Anfragen. Ebenso Texte aus der Karte (Gebiete, Nationen,
-Meldungen) und Fehlermeldungen der Spiellogik, etwa warum ein Zug nicht erlaubt ist.
+Texte, die die Spiellogik selbst baut („Russians retreat?“, Einkommensübersicht, Schlachtschritte,
+warum ein Zug nicht erlaubt ist, Einträge im Spielverlauf), bleiben in der Spiellogik englisch: Sie
+gehen auch übers Netz und in den Spielstand. Übersetzt werden sie erst beim Anzeigen mit
+`Texts.message(text)`. Das erkennt den fertigen Satz an seiner Vorlage (`{0} retreat?;{0}: Rückzug?`)
+und nimmt Vorlagen nur aus Tabellen, deren Name mit `meldungen` beginnt (eingebaut:
+`texte/meldungen.csv`; eigene Meldungstabellen ebenso benennen). Die übrigen Tabellen haben
+Vorlagen der Oberfläche wie `{0} win`, die sonst auch Kartentexte treffen würden. HTML-Meldungen
+werden Stück für Stück zwischen den Tags übersetzt. Ein Satz ohne passende Vorlage bleibt englisch.
+
+**Karten werden nicht übersetzt.** Was eine Karte mitbringt (Namen von Nationen, Gebieten und
+Einheiten, Schrittnamen, Benachrichtigungen der Karte, Spielnotizen), bleibt, wie die Karte es
+liefert. Platzhalter in Vorlagen werden mit diesen Namen unverändert gefüllt. So funktioniert jede herunterladbare
+Karte ohne Anpassung; übersetzt ist der Kern des Spiels.
+
+Bewusst englisch bleibt außerdem, was an andere Spieler oder Server geht: Chat-Nachrichten,
+Lobby-Kommentare, PBEM-Mails und Forenbeiträge (auch die Zugzusammenfassung), Würfelserver-Anfragen.
 
 Prüfen: `python -I johnende\tools\uebersetzungen_pruefen.py` meldet Texte ohne deutsche Zeile,
 falsche Platzhalter, doppelte Zeilen und `Texts.t` in `static final`-Feldern.

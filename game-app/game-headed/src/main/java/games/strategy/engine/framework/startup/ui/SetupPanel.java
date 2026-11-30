@@ -21,6 +21,7 @@ import javax.swing.JPanel;
 import org.triplea.game.chat.ChatModel;
 import org.triplea.game.startup.SetupModel;
 import org.triplea.i18n.Texts;
+import org.triplea.i18n.TranslatingListCellRenderer;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 
@@ -140,6 +141,8 @@ public abstract class SetupPanel extends JPanel implements SetupModel {
     final PlayerTypes playerTypes = new PlayerTypes(HeadedPlayerTypes.getPlayerTypes());
     final JComboBox<String> setAllTypes = new JComboBox<>(playerTypes.getAvailablePlayerLabels());
     setAllTypes.insertItemAt(SET_ALL_DEFAULT_LABEL, 0);
+    // the entries are player types, they stay English as they are also identifiers
+    setAllTypes.setRenderer(new TranslatingListCellRenderer());
     setAllTypes.setSelectedIndex(-1);
     panel.add(
         setAllTypes,

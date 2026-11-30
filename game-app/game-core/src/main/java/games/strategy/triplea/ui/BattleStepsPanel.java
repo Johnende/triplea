@@ -57,34 +57,9 @@ class BattleStepsPanel extends JPanel {
         final int index,
         final boolean isSelected,
         final boolean cellHasFocus) {
-      final Object shown = value instanceof String step ? translate(step) : value;
+      // step names are built by the game logic, eg "Germans notify casualties"
+      final Object shown = value instanceof String step ? Texts.message(step) : value;
       return super.getListCellRendererComponent(list, shown, index, isSelected, cellHasFocus);
-    }
-
-    private static String translate(final String step) {
-      final String exact = Texts.t(step);
-      if (!exact.equals(step)) {
-        return exact;
-      }
-      for (final String suffix :
-          List.of(
-              " first strike units fire",
-              " select first strike casualties",
-              " select suicide casualties",
-              " select casualties",
-              " withdraw subs?",
-              " submerge subs?",
-              " withdraw?",
-              " fire")) {
-        if (step.endsWith(suffix) && step.length() > suffix.length()) {
-          final String translated =
-              Texts.t("{0}" + suffix, step.substring(0, step.length() - suffix.length()));
-          if (!translated.equals("{0}" + suffix)) {
-            return translated;
-          }
-        }
-      }
-      return step;
     }
   }
 

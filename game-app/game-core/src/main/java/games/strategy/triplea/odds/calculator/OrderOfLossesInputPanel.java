@@ -235,7 +235,7 @@ class OrderOfLossesInputPanel extends JPanel {
         final String unitName = OOL_ALL + OOL_AMOUNT_DESCRIPTOR + category.getType().getName();
         final String toolTipText =
             "<html>"
-                + Texts.t(category.getType().getName())
+                + category.getType().getName()
                 + ":  "
                 + uiContext
                     .getTooltipProperties()

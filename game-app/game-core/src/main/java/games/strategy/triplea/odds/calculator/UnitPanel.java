@@ -35,7 +35,7 @@ public class UnitPanel extends JPanel {
     final String toolTipText =
         Texts.t(
             "<html>{0}:  {1} cost, <br /> &nbsp;&nbsp;&nbsp;&nbsp; {2}</html>",
-            Texts.t(category.getType().getName()),
+            category.getType().getName(),
             costs.getInt(category.getType()),
             uiContext.getTooltipProperties().getTooltip(category.getType(), category.getOwner()));
     setCount(category.getUnits().size());

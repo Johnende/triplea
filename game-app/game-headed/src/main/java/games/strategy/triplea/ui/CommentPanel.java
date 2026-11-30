@@ -238,7 +238,7 @@ class CommentPanel extends JPanel {
               error = delegate.addComment(message);
             }
             if (error != null) {
-              doc.insertString(doc.getLength(), error + "\n", italic);
+              doc.insertString(doc.getLength(), Texts.message(error) + "\n", italic);
             }
           } catch (final BadLocationException e) {
             log.error("Failed to add comment", e);

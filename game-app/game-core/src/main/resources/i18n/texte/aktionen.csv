@@ -57,7 +57,6 @@ Attack units in {0}?;Einheiten in {0} angreifen?
 Attack;Angreifen
 Conduct naval bombard in {0}?;Seebeschuss in {0} durchführen?
 Bombard;Beschuss
-{0} select casualties;{0}: Verluste auswählen
 Roll Tech...;Technologie erforschen...
 No more available tech advances;Keine weiteren Technologien verfügbar
 Select the tech you want to roll for;Wähle die Technologie, für die du würfeln willst
@@ -116,35 +115,11 @@ Remain;Bleiben
 Casualties;Verluste
 Killed;Zerstört
 Damaged;Beschädigt
-Air attack non subs;Luftangriff auf Nicht-U-Boote
-Air defend non subs;Luftverteidigung gegen Nicht-U-Boote
 air vs non subs;Luft gegen Nicht-U-Boote
 first strike units;Erstschlag-Einheiten
-Land Paratroopers;Fallschirmjäger landen
-naval bombardment;Seebeschuss
-Naval bombardment;Seebeschuss
-Remove bombardment casualties;Beschuss-Verluste entfernen
-Remove casualties;Verluste entfernen
-Remove sneak attack casualties;Überraschungsangriffs-Verluste entfernen
-Remove unescorted transports;Unbegleitete Transporter entfernen
-Select naval bombardment casualties;Seebeschuss-Verluste auswählen
-Submerge subs against only air units;U-Boote vor reinen Lufteinheiten abtauchen
-Suicide and Munition units Attack;Selbstmord- und Munitionseinheiten greifen an
-Suicide and Munition units Defend;Selbstmord- und Munitionseinheiten verteidigen
 units;Einheiten
-Attackers Fire;Angreifer feuern
-Attackers Withdraw?;Angreifer ziehen sich zurück?
-Defenders Fire;Verteidiger feuern
-Defenders Withdraw?;Verteidiger ziehen sich zurück?
 Defender Launches Interceptors;Verteidiger startet Abfangjäger
 Strategic bombing raid;Strategischer Bombenangriff
-{0} first strike units fire;{0}: Erstschlag-Einheiten feuern
-{0} select first strike casualties;{0}: Erstschlag-Verluste auswählen
-{0} select suicide casualties;{0}: Selbstmord-Verluste auswählen
-{0} withdraw subs?;{0}: U-Boote zurückziehen?
-{0} submerge subs?;{0}: U-Boote abtauchen?
-{0} withdraw?;{0}: Rückzug?
-{0} fire;{0} feuert
 Wrong number of casualties selected;Falsche Anzahl Verluste gewählt
 Dice remaining: {0};Verbleibende Würfel: {0}
 Dice remaining:   ;Verbleibende Würfel:   

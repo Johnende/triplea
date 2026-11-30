@@ -93,7 +93,7 @@ class PlacePanel extends AbstractMovePanel implements GameDataChangeListener {
             if (production.isError()) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  production.getErrorMessage(),
+                  Texts.message(production.getErrorMessage()),
                   Texts.t("Cannot produce units"),
                   JOptionPane.INFORMATION_MESSAGE);
             }

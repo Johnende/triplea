@@ -141,7 +141,10 @@ public abstract class AbstractMovePanel extends ActionPanel {
     final String error = getMoveDelegate().undoMove(moveIndex);
     if (error != null && !suppressError) {
       JOptionPane.showMessageDialog(
-          getTopLevelAncestor(), error, Texts.t("Could not undo move"), JOptionPane.ERROR_MESSAGE);
+          getTopLevelAncestor(),
+          Texts.message(error),
+          Texts.t("Could not undo move"),
+          JOptionPane.ERROR_MESSAGE);
     } else {
       updateMoves();
     }
@@ -172,7 +175,10 @@ public abstract class AbstractMovePanel extends ActionPanel {
               "Could not undo any moves, check that the unit has moved and that you "
                   + "can undo the move normally");
       JOptionPane.showMessageDialog(
-          getTopLevelAncestor(), error, Texts.t("Could not undo move"), JOptionPane.ERROR_MESSAGE);
+          getTopLevelAncestor(),
+          Texts.message(error),
+          Texts.t("Could not undo move"),
+          JOptionPane.ERROR_MESSAGE);
       return;
     }
 

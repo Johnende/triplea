@@ -270,7 +270,7 @@ class EditPanel extends ActionPanel {
               if (result != null) {
                 JOptionPane.showMessageDialog(
                     getTopLevelAncestor(),
-                    result,
+                    Texts.message(result),
                     Texts.t("Could not perform edit"),
                     JOptionPane.ERROR_MESSAGE);
               }
@@ -300,7 +300,7 @@ class EditPanel extends ActionPanel {
               if (result != null) {
                 JOptionPane.showMessageDialog(
                     getTopLevelAncestor(),
-                    result,
+                    Texts.message(result),
                     Texts.t("Could not perform edit"),
                     JOptionPane.ERROR_MESSAGE);
               }
@@ -442,7 +442,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   selectedUnits.size() > 1
                       ? Texts.t("Could not remove units")
                       : Texts.t("Could not remove unit"),
@@ -495,7 +495,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   Texts.t("Could not perform edit"),
                   JOptionPane.ERROR_MESSAGE);
             }
@@ -596,7 +596,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   Texts.t("Could not perform edit"),
                   JOptionPane.ERROR_MESSAGE);
             }
@@ -656,7 +656,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   Texts.t("Could not perform edit"),
                   JOptionPane.ERROR_MESSAGE);
             }
@@ -727,7 +727,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   Texts.t("Could not perform edit"),
                   JOptionPane.ERROR_MESSAGE);
             }
@@ -801,7 +801,7 @@ class EditPanel extends ActionPanel {
             if (result != null) {
               JOptionPane.showMessageDialog(
                   getTopLevelAncestor(),
-                  result,
+                  Texts.message(result),
                   Texts.t("Could not perform edit"),
                   JOptionPane.ERROR_MESSAGE);
             }
@@ -868,7 +868,7 @@ class EditPanel extends ActionPanel {
                 if (result != null) {
                   JOptionPane.showMessageDialog(
                       getTopLevelAncestor(),
-                      result,
+                      Texts.message(result),
                       Texts.t("Could not perform edit"),
                       JOptionPane.ERROR_MESSAGE);
                 }
