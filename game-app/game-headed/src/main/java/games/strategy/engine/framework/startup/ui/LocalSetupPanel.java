@@ -35,6 +35,9 @@ public class LocalSetupPanel extends SetupPanel implements Observer {
 
   public LocalSetupPanel(final GameSelectorModel model) {
     gameSelectorModel = model;
+    cameraDiceCheckBox.setFont(
+        cameraDiceCheckBox.getFont().deriveFont(cameraDiceCheckBox.getFont().getSize2D() + 2));
+    cameraDiceCheckBox.setIconTextGap(8);
     cameraDiceCheckBox.setToolTipText(
         Texts.t("Roll real dice, recognized by a webcam or a phone connected as webcam"));
     layoutComponents();
@@ -56,7 +59,7 @@ public class LocalSetupPanel extends SetupPanel implements Observer {
               0,
               GridBagConstraints.WEST,
               GridBagConstraints.NONE,
-              new Insets(10, 5, 5, 0),
+              new Insets(18, 5, 5, 0),
               0,
               0));
     }

@@ -20,6 +20,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import org.triplea.game.chat.ChatModel;
 import org.triplea.game.startup.SetupModel;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 
@@ -70,11 +71,27 @@ public abstract class SetupPanel extends JPanel implements SetupModel {
     final Map<String, String> reloadSelections = GamePlayer.currentPlayers(data);
     final List<GamePlayer> players = data.getPlayerList().getPlayers();
 
+    panel.add(
+        LaunchScreenStyle.sectionTitle(Texts.t("Players")),
+        new GridBagConstraints(
+            0,
+            0,
+            GridBagConstraints.REMAINDER,
+            1,
+            0,
+            0,
+            GridBagConstraints.WEST,
+            GridBagConstraints.NONE,
+            new Insets(0, 5, 6, 0),
+            0,
+            0));
     int gridX = 0;
-    int gridY = 1;
+    // row 1: set all to, resource modifiers; row 2: column headings; then one row per player
+    int gridY = 2;
     if (!playersThatMayBeDisabled.isEmpty()
         || playersEnablementListing.containsValue(Boolean.FALSE)) {
       final JLabel enableLabel = new JLabel(bundle.getText("startup.SetupPanel.enable.Lbl"));
+      enableLabel.setForeground(LaunchScreenStyle.mutedText());
       panel.add(
           enableLabel,
           new GridBagConstraints(
@@ -218,6 +235,11 @@ public abstract class SetupPanel extends JPanel implements SetupModel {
             0));
     puIncomeBonusLabel.setVisible(false);
 
+    for (final JLabel heading :
+        List.of(nameLabel, typeLabel, allianceLabel, incomeLabel, puIncomeBonusLabel)) {
+      heading.setForeground(LaunchScreenStyle.mutedText());
+    }
+
     // Add players in the order they were defined in the XML
     for (final GamePlayer player : players) {
       final PlayerSelectorRow selector =
@@ -259,6 +281,23 @@ public abstract class SetupPanel extends JPanel implements SetupModel {
             }
           }
         });
+    // keeps the table in the top left corner however large the panel is
+    final JPanel filler = new JPanel();
+    filler.setOpaque(false);
+    panel.add(
+        filler,
+        new GridBagConstraints(
+            50,
+            5000,
+            1,
+            1,
+            1,
+            1,
+            GridBagConstraints.CENTER,
+            GridBagConstraints.BOTH,
+            new Insets(0, 0, 0, 0),
+            0,
+            0));
     SwingComponents.redraw(panel);
   }
 }

@@ -1,6 +1,7 @@
 package games.strategy.engine.framework.startup.ui.panels.main;
 
 import games.strategy.engine.framework.startup.launcher.ILauncher;
+import games.strategy.engine.framework.startup.ui.LaunchScreenStyle;
 import games.strategy.engine.framework.startup.ui.panels.main.game.selector.GameSelectorModel;
 import games.strategy.engine.framework.startup.ui.panels.main.game.selector.GameSelectorPanel;
 import games.strategy.engine.framework.ui.background.WaitWindow;
@@ -26,7 +27,13 @@ public class MainPanelBuilder {
   public MainPanel buildMainPanel(
       final HeadedServerSetupModel headedServerSetupModel,
       final GameSelectorModel gameSelectorModel) {
-    final GameSelectorPanel gameSelectorPanel = new GameSelectorPanel(gameSelectorModel);
+    // the entries of the game panel look like the entries of the main menu, a little smaller
+    final GameSelectorPanel gameSelectorPanel =
+        new GameSelectorPanel(
+            gameSelectorModel,
+            button ->
+                LaunchScreenStyle.cardEntry(
+                    button, button.getFont().deriveFont(button.getFont().getSize2D() + 3)));
     gameSelectorModel.addObserver(gameSelectorPanel);
 
     final MainPanel mainPanel =

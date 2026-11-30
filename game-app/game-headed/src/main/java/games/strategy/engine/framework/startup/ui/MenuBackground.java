@@ -28,9 +28,9 @@ import lombok.extern.slf4j.Slf4j;
  * once in the background; without a picture the menu shows a plain dark backdrop.
  */
 @Slf4j
-final class MenuBackground {
+public final class MenuBackground {
   /** Dark blue-grey the image is tinted towards and the fallback backdrop is painted in. */
-  static final Color BASE = new Color(0x0E, 0x12, 0x18);
+  public static final Color BASE = new Color(0x0E, 0x12, 0x18);
 
   static final String BUILT_IN = "/johnende/menue-hintergrund.jpg";
   static final List<String> USER_FILES = List.of("hintergrund.jpg", "hintergrund.png");
@@ -45,7 +45,7 @@ final class MenuBackground {
   private MenuBackground() {}
 
   /** The prepared backdrop, started on first use and shared by all menus. */
-  static synchronized CompletableFuture<Optional<BufferedImage>> image() {
+  public static synchronized CompletableFuture<Optional<BufferedImage>> image() {
     if (image == null) {
       image =
           CompletableFuture.supplyAsync(
@@ -143,7 +143,7 @@ final class MenuBackground {
   }
 
   /** Scales {@code source} to fill {@code width} x {@code height}, cropping what sticks out. */
-  static BufferedImage cover(final BufferedImage source, final int width, final int height) {
+  public static BufferedImage cover(final BufferedImage source, final int width, final int height) {
     final BufferedImage result = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
     final Graphics2D g = result.createGraphics();
     g.setRenderingHint(

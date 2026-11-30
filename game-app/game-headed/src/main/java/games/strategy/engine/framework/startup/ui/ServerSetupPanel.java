@@ -220,28 +220,28 @@ public class ServerSetupPanel extends SetupPanel implements IRemoteModelListener
     I18nResourceBundle bundle = I18nEngineFramework.get();
     if (playersAllowedToBeDisabled) {
       final JLabel enableLabel = new JLabel(bundle.getText("startup.SetupPanel.enable.Lbl"));
-      enableLabel.setForeground(Color.black);
+      enableLabel.setForeground(LaunchScreenStyle.mutedText());
       layout.setConstraints(enableLabel, enabledPlayerConstraints);
       players.add(enableLabel);
     }
     final JLabel nameLabel = new JLabel(bundle.getText("startup.SetupPanel.name.Lbl"));
-    nameLabel.setForeground(Color.black);
+    nameLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(nameLabel, nameConstraints);
     players.add(nameLabel);
     final JLabel playedByLabel = new JLabel(bundle.getText("startup.SetupPanel.player.Lbl"));
-    playedByLabel.setForeground(Color.black);
+    playedByLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(playedByLabel, playerConstraints);
     players.add(playedByLabel);
     final JLabel localLabel = new JLabel(bundle.getText("startup.SetupPanel.local.Lbl"));
-    localLabel.setForeground(Color.black);
+    localLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(localLabel, localConstraints);
     players.add(localLabel);
     final JLabel typeLabel = new JLabel(bundle.getText("startup.SetupPanel.type.Lbl"));
-    typeLabel.setForeground(Color.black);
+    typeLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(typeLabel, typeConstraints);
     players.add(typeLabel);
     final JLabel allianceLabel = new JLabel(bundle.getText("startup.SetupPanel.alliance.Lbl"));
-    allianceLabel.setForeground(Color.black);
+    allianceLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(allianceLabel, allianceConstraints);
     players.add(allianceLabel);
     if (playerRows.isEmpty()) {

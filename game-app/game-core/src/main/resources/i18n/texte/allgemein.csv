@@ -89,3 +89,7 @@ Settings;Einstellungen
 Error;Fehler
 Warning;Warnung
 Confirm;Bestätigen
+TripleA {0} · Java {1};TripleA {0} · Java {1}
+No game selected;Kein Spiel gewählt
+Round {0} · New game;Runde {0} · Neues Spiel
+Round {0} · {1};Runde {0} · {1}

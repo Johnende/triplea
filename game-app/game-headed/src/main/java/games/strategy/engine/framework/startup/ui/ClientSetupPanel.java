@@ -7,7 +7,6 @@ import games.strategy.engine.framework.startup.launcher.ILauncher;
 import games.strategy.engine.framework.startup.mc.ClientModel;
 import games.strategy.engine.framework.startup.mc.IRemoteModelListener;
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -128,22 +127,23 @@ public class ClientSetupPanel extends SetupPanel {
     I18nResourceBundle bundle = I18nEngineFramework.get();
     if (!anyPlayerAllowedToBeDisabled) {
       final JLabel enableLabel = new JLabel(bundle.getText("startup.SetupPanel.enable.Lbl"));
-      enableLabel.setForeground(Color.black);
+      enableLabel.setForeground(LaunchScreenStyle.mutedText());
       layout.setConstraints(enableLabel, enabledPlayerConstraints);
       players.add(enableLabel);
     }
     final JLabel nameLabel = new JLabel(bundle.getText("startup.SetupPanel.name.Lbl"));
-    nameLabel.setForeground(Color.black);
+    nameLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(nameLabel, nameConstraints);
     players.add(nameLabel);
     final JLabel playerLabel = new JLabel(bundle.getText("startup.SetupPanel.player.Lbl"));
-    playerLabel.setForeground(Color.black);
+    playerLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(playerLabel, playerConstraints);
     players.add(playerLabel);
     final JLabel playedByLabel = new JLabel("                    ");
     layout.setConstraints(playedByLabel, playConstraints);
     players.add(playedByLabel);
     final JLabel allianceLabel = new JLabel(bundle.getText("startup.SetupPanel.alliance.Lbl"));
+    allianceLabel.setForeground(LaunchScreenStyle.mutedText());
     layout.setConstraints(allianceLabel, allianceConstraints);
     players.add(allianceLabel);
     for (final PlayerRow row : playerRows) {
