@@ -1,11 +1,15 @@
 package games.strategy.engine.framework.startup.ui;
 
 import java.awt.AWTEvent;
+import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Container;
 import java.awt.Cursor;
+import java.awt.Font;
+import java.awt.GradientPaint;
 import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.Insets;
 import java.awt.KeyboardFocusManager;
 import java.awt.Toolkit;
@@ -20,6 +24,9 @@ import java.util.Arrays;
 import javax.swing.AbstractButton;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
+import javax.swing.JComponent;
+import javax.swing.JPanel;
+import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 import lombok.experimental.UtilityClass;
 
@@ -32,7 +39,11 @@ public class LaunchScreenStyle {
   /** The red of the TripleA logo, brightened to read well on dark and light themes. */
   static final Color HIGHLIGHT = new Color(0xE5, 0x39, 0x35);
 
+  /** Text of main menu entries, light on the dark backdrop. */
+  static final Color MENU_TEXT = new Color(0xD3, 0xD8, 0xE0);
+
   private static final String STYLED = "LaunchScreenStyle.styled";
+  private static final String MENU_ENTRY = "LaunchScreenStyle.menuEntry";
   private static final String KEYBOARD_FOCUS = "LaunchScreenStyle.keyboardFocus";
   // read and written on the event dispatch thread only
   private static boolean keyboardNavigationTracked;
@@ -63,6 +74,21 @@ public class LaunchScreenStyle {
         install(child);
       }
     }
+  }
+
+  /**
+   * A full-width, left-aligned entry of a main menu on the dark map backdrop: light text, and while
+   * highlighted a red bar on the left and a light band fading out to the right, the way the title
+   * screens of games do. The colors are fixed, the backdrop is dark in every theme.
+   */
+  public static JComponent menuEntry(final JButton button, final Font font) {
+    styleAsText(button);
+    button.putClientProperty(MENU_ENTRY, true);
+    button.setFont(font);
+    button.setHorizontalAlignment(SwingConstants.LEFT);
+    button.setBorder(BorderFactory.createEmptyBorder(7, 22, 7, 28));
+    updateHighlight(button);
+    return new MenuEntryRow(button);
   }
 
   /** Styles a menu entry: enlarged clickable text with markers either side while highlighted. */
@@ -132,6 +158,10 @@ public class LaunchScreenStyle {
   }
 
   private static void updateHighlight(final AbstractButton button) {
+    if (Boolean.TRUE.equals(button.getClientProperty(MENU_ENTRY))) {
+      button.setForeground(isHighlighted(button) ? Color.WHITE : MENU_TEXT);
+      return;
+    }
     // null falls back to the look and feel's text color
     button.setForeground(isHighlighted(button) ? HIGHLIGHT : null);
   }
@@ -140,6 +170,38 @@ public class LaunchScreenStyle {
     return button.isEnabled()
         && (button.getModel().isRollover()
             || Boolean.TRUE.equals(button.getClientProperty(KEYBOARD_FOCUS)));
+  }
+
+  /** Holds a menu entry and paints its highlight behind the text. */
+  private static final class MenuEntryRow extends JPanel {
+    private static final long serialVersionUID = -6630563117454390811L;
+    private static final int BAR_WIDTH = 4;
+    private static final Color BAND = new Color(255, 255, 255, 40);
+    private static final Color BAND_END = new Color(255, 255, 255, 0);
+
+    private final AbstractButton button;
+
+    MenuEntryRow(final AbstractButton button) {
+      super(new BorderLayout());
+      this.button = button;
+      setOpaque(false);
+      add(button);
+      button.addChangeListener(e -> repaint());
+      button.addPropertyChangeListener("foreground", e -> repaint());
+    }
+
+    @Override
+    protected void paintComponent(final Graphics g) {
+      if (!isHighlighted(button)) {
+        return;
+      }
+      final Graphics2D g2 = (Graphics2D) g.create();
+      g2.setPaint(new GradientPaint(0, 0, BAND, getWidth(), 0, BAND_END));
+      g2.fillRect(0, 0, getWidth(), getHeight());
+      g2.setColor(HIGHLIGHT);
+      g2.fillRect(0, 0, BAR_WIDTH, getHeight());
+      g2.dispose();
+    }
   }
 
   /** Leaves room either side of the text and draws a small arrow in it while highlighted. */

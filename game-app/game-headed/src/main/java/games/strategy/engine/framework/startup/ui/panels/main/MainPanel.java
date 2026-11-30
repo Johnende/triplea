@@ -54,6 +54,8 @@ public class MainPanel extends JPanel {
           .title(I18nEngineFramework.get().getText("startup.MainPanel.btn.Back.Lbl"))
           .build();
   private final Supplier<Optional<Runnable>> backAction;
+  private final Runnable quitAction;
+  private final JPanel buttonsPanel;
 
   private final JPanel gameSetupPanelHolder = new JPanelBuilder().borderLayout().build();
   private final JPanel mainPanel;
@@ -74,6 +76,7 @@ public class MainPanel extends JPanel {
       final Supplier<Optional<Runnable>> backAction) {
     this.gameSelectorPanel = gameSelectorPanel;
     this.backAction = backAction;
+    this.quitAction = quitAction;
     playButton.addActionListener(e -> launchAction.accept(this));
     backButton.addActionListener(e -> backAction.get().ifPresent(Runnable::run));
 
@@ -120,7 +123,7 @@ public class MainPanel extends JPanel {
       button.setText(button.getText().toUpperCase(Locale.ROOT));
       LaunchScreenStyle.styleAsMenuItem(button, NAVIGATION_FONT_INCREASE);
     }
-    final JPanel buttonsPanel =
+    buttonsPanel =
         new JPanelBuilder().borderEtched().add(playButton).add(backButton).add(quitButton).build();
     add(buttonsPanel, BorderLayout.SOUTH);
     setPreferredSize(initialSize);
@@ -158,6 +161,11 @@ public class MainPanel extends JPanel {
     gameSelectorPanel.setVisible(!isMenu);
     playButton.setVisible(!isMenu);
     backButton.setVisible(backAction.get().isPresent());
+    // a menu fills the window and shows back and quit as entries of its own
+    buttonsPanel.setVisible(!isMenu);
+    if (panel instanceof MenuPanel menu) {
+      menu.setNavigation(backAction.get().orElse(null), quitAction);
+    }
 
     gameSetupPanelHolder.removeAll();
     gameSetupPanelHolder.add(panel, BorderLayout.CENTER);
