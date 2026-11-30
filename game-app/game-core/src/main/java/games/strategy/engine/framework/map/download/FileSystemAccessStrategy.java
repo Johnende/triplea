@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import lombok.experimental.UtilityClass;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 @UtilityClass
@@ -17,10 +18,10 @@ class FileSystemAccessStrategy {
       final List<ManagedMap> toRemove,
       final Consumer<List<ManagedMap>> removeAction) {
     SwingComponents.promptUser(
-        "Remove Maps?",
-        "<html>Will remove "
-            + toRemove.size()
-            + " maps, are you sure? <br/>"
+        Texts.t("Remove Maps?"),
+        "<html>"
+            + Texts.t("Will remove {0} maps, are you sure?", toRemove.size())
+            + "<br/>"
             + formatMapList(toRemove, ManagedMap::getMapName)
             + "</html>",
         newRemoveMapAction(parentFrame, mapDeleteAction, toRemove, removeAction));
@@ -43,7 +44,10 @@ class FileSystemAccessStrategy {
 
       if (!deletes.isEmpty()) {
         removeActionListeners.accept(deletes);
-        final String message = newDialogMessage("Successfully removed.", deletes);
+        final String message =
+            deletes.size() == 1
+                ? Texts.t("Successfully removed 1 map")
+                : Texts.t("Successfully removed {0} maps", deletes.size());
         showDialog(parentFrame, message, deletes, ManagedMap::getMapName);
       }
     };
@@ -58,11 +62,6 @@ class FileSystemAccessStrategy {
     SwingComponents.newMessageDialog(
         parentFrame,
         "<html>" + message + "<br /> " + formatMapList(mapList, outputFunction) + "</html>");
-  }
-
-  private static String newDialogMessage(final String message, final List<ManagedMap> mapList) {
-    final String plural = mapList.size() != 1 ? "s" : "";
-    return message + " " + mapList.size() + " map" + plural;
   }
 
   private static String formatMapList(

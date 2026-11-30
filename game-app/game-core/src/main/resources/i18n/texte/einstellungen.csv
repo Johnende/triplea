@@ -25,3 +25,9 @@ Gespeichert:
 
 Nicht gespeichert:
 {1}"
+# Lobby-Auswahl, Anzeige gespeicherter Werte, Ordnerprüfung
+Latest Stable;Aktuelle stabile Version
+Other;Andere
+<default> ({0});<Standard> ({0})
+<unset>;<nicht gesetzt>
+Invalid path, does not exist or cannot be written (permissions): {0};Ungültiger Pfad, existiert nicht oder ist nicht beschreibbar (Berechtigungen): {0}

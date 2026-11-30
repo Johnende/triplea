@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.net.URI;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.swing.SwingComponents;
+import org.triplea.swing.SwingTexts;
 
 /** A wrapper class for opening Files & URLs using the Desktop API. */
 @Slf4j
@@ -42,9 +43,10 @@ public final class OpenFileUtility {
   private static void logDesktopApiMessage(final Component parentComponent, final String path) {
     SwingComponents.showDialog(
         parentComponent,
-        "Desktop API not supported",
-        "We're sorry, but it seems that your installed java version doesn't support the "
-            + "Desktop API required to open "
+        SwingTexts.t("Desktop API not supported"),
+        SwingTexts.t(
+                "We're sorry, but it seems that your installed java version doesn't support the "
+                    + "Desktop API required to open ")
             + path);
   }
 }

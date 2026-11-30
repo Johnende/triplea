@@ -4,7 +4,7 @@ Airborne Combat Move;Luftlande-Kampfbewegung
 Non Combat Move;Nicht-Kampfbewegung
 Combat Move;Kampfbewegung
 Undo All;Alles rückgängig
-Could not undo move;Zug konnte nicht rückgängig gemacht werden
+Could not undo move;Bewegung konnte nicht rückgängig gemacht werden
 Could not undo any moves, check that the unit has moved and that you can undo the move normally;Es konnte keine Bewegung rückgängig gemacht werden. Prüfe, ob sich die Einheit bewegt hat und ob du die Bewegung normal rückgängig machen kannst.
 Undo;Rückgängig
 Show;Zeigen
@@ -14,7 +14,7 @@ Are you sure you don't want to post?;Willst du wirklich nichts posten?
 Bypass post;Posten überspringen
 Turn Summary;Zugzusammenfassung
 Move Summary;Bewegungszusammenfassung
-Are you sure you do not want to move?;Willst du dich wirklich nicht bewegen?
+Are you sure you do not want to move?;Willst du wirklich keine Einheiten bewegen?
 End Move;Bewegung beenden
 Buy...;Kaufen...
 Change...;Ändern...
@@ -22,26 +22,26 @@ Buy;Kaufen
 {0} unit to be produced:;{0} Einheit wird produziert:
 {0} units to be produced:;{0} Einheiten werden produziert:
 Unplaced from previous rounds;Nicht platziert aus früheren Runden
-{0} production;{0} Produktion
-{0} production for bid;{0} Produktion für Gebot
+{0} production;{0}: Produktion
+{0} production for bid;{0}: Produktion für Gebot
 Are you sure you don't want to buy anything?;Willst du wirklich nichts kaufen?
 End Purchase;Kauf beenden
 You have purchased {0} units, and can only place {1} of them. Continue with purchase?;Du hast {0} Einheiten gekauft, kannst aber nur {1} davon platzieren. Mit dem Kauf fortfahren?
 Repair...;Reparieren...
 {0} unit to be repaired:;{0} Einheit wird repariert:
 {0} units to be repaired:;{0} Einheiten werden repariert:
-{0} repair;{0} Reparatur
-{0} repair for bid;{0} Reparatur für Gebot
+{0} repair;{0}: Reparatur
+{0} repair for bid;{0}: Reparatur für Gebot
 Are you sure you don't want to repair anything?;Willst du wirklich nichts reparieren?
 Cannot produce units;Einheiten können nicht produziert werden
 Place units in {0};Einheiten platzieren in {0}
-{0} place for bid;{0} Platzierung für Gebot
-{0} place;{0} Platzierung
+{0} place for bid;{0}: Platzierung für Gebot
+{0} place;{0}: Platzierung
 You have not placed all your units yet.  Are you sure you want to end your turn?;Du hast noch nicht alle Einheiten platziert. Willst du deinen Zug wirklich beenden?
 Confirm End Turn;Zugende bestätigen
 Units left to place:;Noch zu platzierende Einheiten:
 place;platzieren
-{0} battle;{0} Schlacht
+{0} battle;{0}: Schlacht
 {0} in {1}...;{0} in {1}...
 Battle;Schlacht
 Air Battle;Luftschlacht
@@ -67,7 +67,7 @@ Buy Tech Tokens...;Tech-Marken kaufen...
 Select which tech chart you want to roll for;Wähle die Technologietabelle, für die du würfeln willst
 Select chart;Tabelle wählen
 Purchase Tech Tokens;Tech-Marken kaufen
-{0} Tech Roll;{0} Technologie-Wurf
+{0} Tech Roll;{0}: Technologie-Wurf
 Select the number of tech rolls:;Anzahl der Technologie-Würfe wählen:
 Left to spend: {0};Übrig: {0}
 Select the number of tech tokens to purchase:;Anzahl der Tech-Marken zum Kaufen wählen:
@@ -79,18 +79,18 @@ Total Cost: {0};Gesamtkosten: {0}
 Current token count: {0};Aktuelle Markenanzahl: {0}
 Do Politics...;Politik betreiben...
 Political Actions;Politische Aktionen
-{0} Politics;{0} Politik
+{0} Politics;{0}: Politik
 Are you sure you don't want to do anything?;Willst du wirklich nichts tun?
 End Politics;Politik beenden
 Take Action...;Aktion ausführen...
 Actions and Operations;Aktionen und Operationen
-{0} Actions and Operations;{0} Aktionen und Operationen
+{0} Actions and Operations;{0}: Aktionen und Operationen
 End Actions;Aktionen beenden
 Select Units;Einheiten wählen
 Select Territory;Gebiet wählen
 You must pick an unowned land territory (will have a white highlight);Du musst ein herrenloses Landgebiet wählen (es wird weiß hervorgehoben)
 Must Pick An Unowned Land Territory;Herrenloses Landgebiet wählen
-{0} Pick Territory and Units;{0} Gebiet und Einheiten wählen
+{0} Pick Territory and Units;{0}: Gebiet und Einheiten wählen
 Must Pick An Unowned Territory;Herrenloses Gebiet wählen
 Invalid Units?!?;Ungültige Einheiten?!?
 Too Many Units?!?;Zu viele Einheiten?!?
@@ -114,7 +114,7 @@ Remain;Bleiben
 {0} select {1} casualties;{0}: {1} Verluste auswählen
 {0} select {1} casualty;{0}: {1} Verlust auswählen
 Casualties;Verluste
-Killed;Gefallen
+Killed;Zerstört
 Damaged;Beschädigt
 Air attack non subs;Luftangriff auf Nicht-U-Boote
 Air defend non subs;Luftverteidigung gegen Nicht-U-Boote
@@ -125,7 +125,7 @@ naval bombardment;Seebeschuss
 Naval bombardment;Seebeschuss
 Remove bombardment casualties;Beschuss-Verluste entfernen
 Remove casualties;Verluste entfernen
-Remove sneak attack casualties;Überraschungsangriff-Verluste entfernen
+Remove sneak attack casualties;Überraschungsangriffs-Verluste entfernen
 Remove unescorted transports;Unbegleitete Transporter entfernen
 Select naval bombardment casualties;Seebeschuss-Verluste auswählen
 Submerge subs against only air units;U-Boote vor reinen Lufteinheiten abtauchen
@@ -138,7 +138,7 @@ Defenders Fire;Verteidiger feuern
 Defenders Withdraw?;Verteidiger ziehen sich zurück?
 Defender Launches Interceptors;Verteidiger startet Abfangjäger
 Strategic bombing raid;Strategischer Bombenangriff
-{0} first strike units fire;{0} Erstschlag-Einheiten feuern
+{0} first strike units fire;{0}: Erstschlag-Einheiten feuern
 {0} select first strike casualties;{0}: Erstschlag-Verluste auswählen
 {0} select suicide casualties;{0}: Selbstmord-Verluste auswählen
 {0} withdraw subs?;{0}: U-Boote zurückziehen?

@@ -7,9 +7,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 class TextsTest {
 
@@ -68,6 +71,31 @@ class TextsTest {
   void withoutClientSettingsTheTextStaysEnglish() {
     assertThat(Texts.t("Yes")).isEqualTo("Yes");
     assertThat(Texts.t("Roll {0} of {1}", 1, 2)).isEqualTo("Roll 1 of 2");
+  }
+
+  @Test
+  void missingTextIsListedOnceAlsoWhenEarlierRunsListedIt(@TempDir final Path folder)
+      throws IOException {
+    final Path file = folder.resolve("fehlend_de.csv");
+    Files.writeString(file, "en;de\nAlready listed;\n\"A; B\";\n", StandardCharsets.UTF_8);
+
+    Texts.noteMissing(file, "de", "Already listed");
+    Texts.noteMissing(file, "de", "A; B");
+    Texts.noteMissing(file, "de", "New text");
+    Texts.noteMissing(file, "de", "New text");
+
+    final var rows = Csv.read(new StringReader(Files.readString(file, StandardCharsets.UTF_8)));
+    assertThat(rows.stream().map(List::getFirst))
+        .containsExactly("en", "Already listed", "A; B", "New text");
+  }
+
+  @Test
+  void missingTextFileStartsWithHeader(@TempDir final Path folder) throws IOException {
+    final Path file = folder.resolve("sprachen").resolve("fehlend_fr.csv");
+
+    Texts.noteMissing(file, "fr", "Yes");
+
+    assertThat(Files.readAllLines(file, StandardCharsets.UTF_8)).containsExactly("en;fr", "Yes;");
   }
 
   @Test

@@ -64,7 +64,10 @@ class LobbySelectionView
         Stream.of(LobbySelectionViewData.LobbyChoice.values())
             .map(
                 choice -> {
-                  final JRadioButton radioButton = new JRadioButton(choice.getDisplayString());
+                  final JRadioButton radioButton =
+                      new JRadioButton(Texts.t(choice.getDisplayString()));
+                  // the label is translated: remember the choice itself
+                  radioButton.putClientProperty(LobbySelectionViewData.LobbyChoice.class, choice);
                   buttonGroup.add(radioButton);
                   radioButton.addActionListener(
                       e ->
@@ -86,27 +89,29 @@ class LobbySelectionView
 
   /** Reads and returns data state of the UI components. */
   LobbySelectionViewData readDataState() {
-    final String selectedRadioButton =
+    final LobbySelectionViewData.LobbyChoice selectedChoice =
         radioButtons.stream()
             .filter(AbstractButton::isSelected)
             .findAny()
-            .map(AbstractButton::getText)
+            .map(LobbySelectionView::choiceOf)
             .orElseThrow();
 
     return LobbySelectionViewData.builder()
-        .selectedRadioButton(
-            LobbySelectionViewData.LobbyChoice.fromDisplayText(selectedRadioButton))
+        .selectedRadioButton(selectedChoice)
         .uriFieldValue(uriField.getText().trim())
         .uriFieldEnabled(uriField.isEnabled())
         .build();
   }
 
+  private static LobbySelectionViewData.LobbyChoice choiceOf(final AbstractButton radioButton) {
+    return (LobbySelectionViewData.LobbyChoice)
+        radioButton.getClientProperty(LobbySelectionViewData.LobbyChoice.class);
+  }
+
   private void updateUiToState(final LobbySelectionViewData uiData) {
     radioButtons.forEach(
-        radioButton -> {
-          final String currentSelection = uiData.getSelectedRadioButton().getDisplayString();
-          radioButton.setSelected(radioButton.getText().equals(currentSelection));
-        });
+        radioButton ->
+            radioButton.setSelected(choiceOf(radioButton) == uiData.getSelectedRadioButton()));
     uriField.setText(uiData.getUriFieldValue());
     uriField.setEnabled(uiData.getUriFieldEnabled());
   }

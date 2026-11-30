@@ -217,9 +217,12 @@ public final class SwingComponents {
 
   public static void newOpenUrlConfirmationDialog(
       final Component parentComponent, final String url) {
-    final String msg = "<html>Okay to open URL in a web browser?<br>" + url + "</html";
+    final String msg =
+        "<html>" + SwingTexts.t("Okay to open URL in a web browser?") + "<br>" + url + "</html>";
     SwingComponents.promptUser(
-        "Open external URL?", msg, () -> OpenFileUtility.openUrl(parentComponent, url));
+        SwingTexts.t("Open external URL?"),
+        msg,
+        () -> OpenFileUtility.openUrl(parentComponent, url));
   }
 
   /**
@@ -432,7 +435,7 @@ public final class SwingComponents {
    */
   public static JButton helpButton(final String helpWindowTitle, final String helpWindowText) {
     return new JButtonBuilder()
-        .title("Help")
+        .title(SwingTexts.t("Help"))
         .actionListener(
             () ->
                 new JDialogBuilder()

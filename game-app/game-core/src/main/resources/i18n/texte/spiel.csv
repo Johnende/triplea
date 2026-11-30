@@ -11,7 +11,7 @@ Account;Konto
 Update Email;E-Mail ändern
 Update Password;Passwort ändern
 Admin;Admin
-Open Toolbox;Werkzeugkasten öffnen
+Open Toolbox;Moderatoren-Werkzeuge öffnen
 Show Chat Times;Chat-Uhrzeiten anzeigen
 User Guide;Anleitung
 View Forums;Forum öffnen
@@ -43,10 +43,10 @@ Export Short Game Stats;Kurze Spielstatistik exportieren
 Export Full Game Stats;Vollständige Spielstatistik exportieren
 Export Setup Charts;Aufstellungsdiagramme exportieren
 Export Unit Charts;Einheitendiagramme exportieren
-Export Gameboard Picture;Spielbrett als Bild exportieren
+Export Gameboard Picture;Spielfeld als Bild exportieren
 Error: Existing XML file not found.;Fehler: Vorhandene XML-Datei nicht gefunden.
 Debug;Debug
-Hard AI;Schwere KI
+Hard AI;Schwer (KI)
 View;Ansicht
 Map Zoom;Kartenzoom
 Choose Map Zoom (%);Kartenzoom wählen (%)
@@ -55,7 +55,7 @@ Fit Height;Höhe anpassen
 Reset;Zurücksetzen
 Choose Map Zoom;Kartenzoom wählen
 Unit Size;Einheitengröße
-Show Map Blends;Kartenübergänge anzeigen
+Show Map Blends;Kartenüberblendungen anzeigen
 Show Units;Einheiten anzeigen
 Show Units in Status Bar;Einheiten in der Statusleiste anzeigen
 Map Font and Color;Kartenschrift und -farbe
@@ -68,7 +68,7 @@ Factory Damage Outline;Umrandung des Fabrikschadens
 Hit Damage Color;Farbe des Trefferschadens
 Hit Damage Outline;Umrandung des Trefferschadens
 Set Properties;Übernehmen
-Reset To Default;Auf Standard zurücksetzen
+Reset To Default;Standard wiederherstellen
 Show TerritoryEffects;Gebietseffekte anzeigen
 Lock Map;Karte sperren
 Flag Display;Flaggenanzeige
@@ -78,8 +78,8 @@ Large;Groß
 Show Comment Log;Kommentarprotokoll anzeigen
 Map Skins;Kartenskins
 Show Map Details;Kartendetails anzeigen
-Show Zoom Percentage;Zoomprozent anzeigen
-<html>Change the font and color of 'text' (not pictures) on the map. <br /><em>(Some people encounter problems with the color picker, and this <br />is a bug outside of TripleA, located in the 'look and feel' that <br />you are using. If you have an error come up, try switching to the <br />basic 'look and feel', then setting the color, then switching back.)</em></html>;<html>Ändere Schrift und Farbe des Textes (nicht der Bilder) auf der Karte. <br /><em>(Manche haben Probleme mit der Farbauswahl. Das ist ein Fehler <br />außerhalb von TripleA, im verwendeten Look-and-Feel. <br />Bei einem Fehler wechsle zum einfachen Look-and-Feel, <br />stelle die Farbe ein und wechsle dann zurück.)</em></html>
+Show Zoom Percentage;Zoomstufe anzeigen
+<html>Change the font and color of 'text' (not pictures) on the map. <br /><em>(Some people encounter problems with the color picker, and this <br />is a bug outside of TripleA, located in the 'look and feel' that <br />you are using. If you have an error come up, try switching to the <br />basic 'look and feel', then setting the color, then switching back.)</em></html>;<html>Ändere Schrift und Farbe des Textes (nicht der Bilder) auf der Karte. <br /><em>(Manche haben Probleme mit der Farbauswahl. Das ist ein Fehler <br />außerhalb von TripleA, im verwendeten Erscheinungsbild. <br />Bei einem Fehler wechsle zum einfachen Erscheinungsbild, <br />stelle die Farbe ein und wechsle dann zurück.)</em></html>
 Show history;Verlauf anzeigen
 Show current game;Aktuelles Spiel anzeigen
 Edit Mode;Bearbeitungsmodus
@@ -99,13 +99,13 @@ Nicht gespeicherte Spieldaten gehen verloren."
 Bomb/Escort;Bomben/Eskortieren
 Bomb;Bomben
 Bomb?;Bomben?
-Scramble;Abfangen
+Scramble;Alarmstart
 <html>Air units cannot land in:<ul> ;<html>Lufteinheiten können hier nicht landen:<ul> 
 End Move Phase;Bewegungsphase beenden
 Kill Planes;Flugzeuge opfern
 Keep Moving;Weiterbewegen
 Change Placement;Platzierung ändern
-Air cannot land;Luftlandung nicht möglich
+Air cannot land;Flugzeuge können nicht landen
 Units in the following territories will die: ;Einheiten in diesen Gebieten gehen verloren: 
 Done Moving;Bewegung beenden
 Units cannot fight;Einheiten können nicht kämpfen
@@ -117,15 +117,15 @@ Show Detailed Log;Detailprotokoll anzeigen
 Save Game at this point (BETA);Spiel an dieser Stelle speichern (BETA)
 Save Game from History;Spiel aus dem Verlauf speichern
 Move air units to carrier;Lufteinheiten auf Flugzeugträger verlegen
-Hotkey: CTRL+{0};Tastenkürzel: STRG+{0}
+Hotkey: CTRL+{0};Tastenkürzel: Strg+{0}
 {0} in {1};{0} in {1}
 Select bombing target in {0};Bombenziel wählen in {0}
 For Units: {0};Für Einheiten: {0}
 Select territory for air units to land, current territory is {0};Gebiet für die Landung der Lufteinheiten wählen, aktuelles Gebiet: {0}
 Select Units to Suicide Attack using {0};Einheiten für den Selbstmordangriff mit {0} wählen
 Select units to Suicide Attack using {0};Einheiten für den Selbstmordangriff mit {0} wählen
-Select units to scramble to {0};Einheiten zum Abfangen nach {0} wählen
-Scramble To: {0};Abfangen nach: {0}
+Select units to scramble to {0};Einheiten für den Alarmstart nach {0} wählen
+Scramble To: {0};Alarmstart nach: {0}
 From: {0};Von: {0}
 "
 You have {0} carrier on which planes can land";"
@@ -155,7 +155,7 @@ Battle Calculator (Ctrl-B);Schlachtrechner (Strg-B)
 Add Attackers (Ctrl-A);Angreifer hinzufügen (Strg-A)
 Add Defenders (Ctrl-D);Verteidiger hinzufügen (Strg-D)
  (Ctrl-F); (Strg-F)
-Water Territory;Wasserfläche
+Water Territory;Seezone
 Units: {0};Einheiten: {0}
 Add Comment;Kommentar hinzufügen
 You can only add comments during your turn;Du kannst nur in deinem Zug Kommentare hinzufügen
@@ -164,7 +164,7 @@ Find Territory;Gebiet suchen
 Player;Spieler
 Production;Produktion
 Units;Einheiten
-VC;Siegpunktstädte
+VC;Siegstädte
 VPs;Siegpunkte
 Techs;Technologien
 Tokens;Marken
@@ -195,7 +195,7 @@ Unit Help;Einheitenhilfe
 Calculating Data;Daten werden berechnet
 {0} Units;Einheiten: {0}
 <td>Unit</td><td>Name</td><td>Cost</td><td>Tool Tip</td>;<td>Einheit</td><td>Name</td><td>Kosten</td><td>Tooltip</td>
-<font size='+1'>Selecting Units</font><br>Clicking on a unit stack adds <u>1 unit</u> of the stack to the selection.<br><b>CTRL-click on a unit stack</b> selects <u>All units in the stack</u>.<br><b>Shift-click on a territory/sea zone</b> selects <u>All units in that zone</u>.<br><b>Click on a zone</b> (not a unit) to <u>choose the units</u> to select from that zone.<br><b>Alt-click on a unit stack</b> selects <u>10 units</u> in the stack.<br><br><font size='+1'> Deselecting Units</font><br><b>Escape</b> unselects <u>All selected units</u>.<br><b>Right click</b> on a unit stack deselects <u>1 unit</u> in the stack.<br><b>CTRL-Right click</b> on a unit stack to unselect <u>All units</u> in the stack.<br><b>Right click</b> (not on a unit) to deselect <u>the last selected unit</u>.<br><b>Alt-Right click</b> on a unit stack deselects <u>10 units</u> in the stack.<br><br><font size='+1'> Moving Units</font><br>After selecting units, simply click on the zone to move the units to.<br><b>CTRL-click</b> on a zone to select the zone <u>as a way point</u> :<br>units will take the shortest path through this zone to move to destination.<br><br><font size='+1'> Moving the Map on Screen</font><br>Parameters can be adjusted in menu Game><b>Engine Settings:</b> Map Scrolling.<br><b>Scroll the mouse wheel</b> to move the map vertically,<br><b>Hold Shift + Scroll the mouse wheel</b> to move the map horizontally.<br><b>Hold Right click</b> and move the mouse to <u>drag the map</u>.<br>Click the map (anywhere), <b>use the arrow keys</b> to move the map around,<br><b>CTRL + arrow</b> moves the map faster.<br><b>Click in the Minimap</b> at the top right of the screen, and Drag the mouse (or not).<br>Unless disabled, <b>moving the mouse near the edge</b> scrolls the map in that direction.<br><br><font size='+1'> Changing the Map Zoom</font><br><b>Menu View>Zoom</b> to select the desired zoom level (Maximum: 100%).<br><b>Hold CTRL</b> with -/+ or Scroll the Mouse Wheel.<br><br><font size='+1'> Other Tips</font><br>Press <b>F</b> to highlight <u>All units with movement left</u> (Move phases only).<br>Press <b>U</b> while mousing over a unit to <u>undo All moves by that unit</u>.<br>;<font size='+1'>Einheiten auswählen</font><br>Ein Klick auf einen Einheitenstapel fügt <u>1 Einheit</u> des Stapels zur Auswahl hinzu.<br><b>STRG-Klick auf einen Einheitenstapel</b> wählt <u>alle Einheiten des Stapels</u>.<br><b>Umschalt-Klick auf ein Gebiet/Meer</b> wählt <u>alle Einheiten in diesem Gebiet</u>.<br><b>Klick auf ein Gebiet</b> (nicht auf eine Einheit), um <u>die Einheiten auszuwählen</u>, die aus diesem Gebiet gewählt werden sollen.<br><b>Alt-Klick auf einen Einheitenstapel</b> wählt <u>10 Einheiten</u> des Stapels.<br><br><font size='+1'> Auswahl aufheben</font><br><b>Escape</b> hebt <u>die Auswahl aller Einheiten</u> auf.<br><b>Rechtsklick</b> auf einen Einheitenstapel entfernt <u>1 Einheit</u> des Stapels aus der Auswahl.<br><b>STRG-Rechtsklick</b> auf einen Einheitenstapel entfernt <u>alle Einheiten</u> des Stapels aus der Auswahl.<br><b>Rechtsklick</b> (nicht auf eine Einheit) entfernt <u>die zuletzt gewählte Einheit</u> aus der Auswahl.<br><b>Alt-Rechtsklick</b> auf einen Einheitenstapel entfernt <u>10 Einheiten</u> des Stapels aus der Auswahl.<br><br><font size='+1'> Einheiten bewegen</font><br>Klicke nach der Auswahl der Einheiten einfach auf das Gebiet, in das sie ziehen sollen.<br><b>STRG-Klick</b> auf ein Gebiet wählt es <u>als Zwischenstation</u> :<br>Die Einheiten nehmen den kürzesten Weg durch dieses Gebiet zum Ziel.<br><br><font size='+1'> Die Karte auf dem Bildschirm bewegen</font><br>Einstellungen findest du im Menü Spiel><b>Einstellungen:</b> Kartenscrollen.<br><b>Mausrad drehen</b> bewegt die Karte vertikal,<br><b>Umschalt + Mausrad drehen</b> bewegt die Karte horizontal.<br><b>Rechte Maustaste halten</b> und die Maus bewegen, um <u>die Karte zu ziehen</u>.<br>Klicke auf die Karte (irgendwo) und <b>nutze die Pfeiltasten</b>, um die Karte zu bewegen,<br><b>STRG + Pfeiltaste</b> bewegt die Karte schneller.<br><b>Klick in die Minikarte</b> oben rechts auf dem Bildschirm, optional mit gedrückter Maustaste ziehen.<br>Sofern nicht deaktiviert, scrollt die Karte, wenn du <b>die Maus an den Rand bewegst</b>, in diese Richtung.<br><br><font size='+1'> Den Kartenzoom ändern</font><br><b>Menü Ansicht>Kartenzoom</b>, um die gewünschte Zoomstufe zu wählen (Maximum: 100%).<br><b>STRG halten</b> und -/+ drücken oder das Mausrad drehen.<br><br><font size='+1'> Weitere Tipps</font><br>Drücke <b>F</b>, um <u>alle Einheiten mit verbleibender Bewegung</u> hervorzuheben (nur in Bewegungsphasen).<br>Drücke <b>U</b> über einer Einheit, um <u>alle Bewegungen dieser Einheit rückgängig zu machen</u>.<br>
+<font size='+1'>Selecting Units</font><br>Clicking on a unit stack adds <u>1 unit</u> of the stack to the selection.<br><b>CTRL-click on a unit stack</b> selects <u>All units in the stack</u>.<br><b>Shift-click on a territory/sea zone</b> selects <u>All units in that zone</u>.<br><b>Click on a zone</b> (not a unit) to <u>choose the units</u> to select from that zone.<br><b>Alt-click on a unit stack</b> selects <u>10 units</u> in the stack.<br><br><font size='+1'> Deselecting Units</font><br><b>Escape</b> unselects <u>All selected units</u>.<br><b>Right click</b> on a unit stack deselects <u>1 unit</u> in the stack.<br><b>CTRL-Right click</b> on a unit stack to unselect <u>All units</u> in the stack.<br><b>Right click</b> (not on a unit) to deselect <u>the last selected unit</u>.<br><b>Alt-Right click</b> on a unit stack deselects <u>10 units</u> in the stack.<br><br><font size='+1'> Moving Units</font><br>After selecting units, simply click on the zone to move the units to.<br><b>CTRL-click</b> on a zone to select the zone <u>as a way point</u> :<br>units will take the shortest path through this zone to move to destination.<br><br><font size='+1'> Moving the Map on Screen</font><br>Parameters can be adjusted in menu Game><b>Engine Settings:</b> Map Scrolling.<br><b>Scroll the mouse wheel</b> to move the map vertically,<br><b>Hold Shift + Scroll the mouse wheel</b> to move the map horizontally.<br><b>Hold Right click</b> and move the mouse to <u>drag the map</u>.<br>Click the map (anywhere), <b>use the arrow keys</b> to move the map around,<br><b>CTRL + arrow</b> moves the map faster.<br><b>Click in the Minimap</b> at the top right of the screen, and Drag the mouse (or not).<br>Unless disabled, <b>moving the mouse near the edge</b> scrolls the map in that direction.<br><br><font size='+1'> Changing the Map Zoom</font><br><b>Menu View>Zoom</b> to select the desired zoom level (Maximum: 100%).<br><b>Hold CTRL</b> with -/+ or Scroll the Mouse Wheel.<br><br><font size='+1'> Other Tips</font><br>Press <b>F</b> to highlight <u>All units with movement left</u> (Move phases only).<br>Press <b>U</b> while mousing over a unit to <u>undo All moves by that unit</u>.<br>;<font size='+1'>Einheiten auswählen</font><br>Ein Klick auf einen Einheitenstapel fügt <u>1 Einheit</u> des Stapels zur Auswahl hinzu.<br><b>Strg-Klick auf einen Einheitenstapel</b> wählt <u>alle Einheiten des Stapels</u>.<br><b>Umschalt-Klick auf ein Gebiet/eine Seezone</b> wählt <u>alle Einheiten in diesem Gebiet</u>.<br><b>Klick auf ein Gebiet</b> (nicht auf eine Einheit) öffnet eine <u>Auswahl der Einheiten</u> in diesem Gebiet.<br><b>Alt-Klick auf einen Einheitenstapel</b> wählt <u>10 Einheiten</u> des Stapels.<br><br><font size='+1'> Auswahl aufheben</font><br><b>Escape</b> hebt <u>die Auswahl aller Einheiten</u> auf.<br><b>Rechtsklick</b> auf einen Einheitenstapel entfernt <u>1 Einheit</u> des Stapels aus der Auswahl.<br><b>Strg-Rechtsklick</b> auf einen Einheitenstapel entfernt <u>alle Einheiten</u> des Stapels aus der Auswahl.<br><b>Rechtsklick</b> (nicht auf eine Einheit) entfernt <u>die zuletzt gewählte Einheit</u> aus der Auswahl.<br><b>Alt-Rechtsklick</b> auf einen Einheitenstapel entfernt <u>10 Einheiten</u> des Stapels aus der Auswahl.<br><br><font size='+1'> Einheiten bewegen</font><br>Klicke nach der Auswahl der Einheiten einfach auf das Gebiet, in das sie ziehen sollen.<br><b>Strg-Klick</b> auf ein Gebiet wählt es <u>als Zwischenstation</u> :<br>Die Einheiten nehmen den kürzesten Weg durch dieses Gebiet zum Ziel.<br><br><font size='+1'> Die Karte auf dem Bildschirm bewegen</font><br>Einstellungen findest du im Menü Spiel><b>Einstellungen:</b> Kartenscrollen.<br><b>Mausrad drehen</b> bewegt die Karte vertikal,<br><b>Umschalt + Mausrad drehen</b> bewegt die Karte horizontal.<br><b>Rechte Maustaste halten</b> und die Maus bewegen, um <u>die Karte zu ziehen</u>.<br>Klicke auf die Karte (irgendwo) und <b>nutze die Pfeiltasten</b>, um die Karte zu bewegen,<br><b>Strg + Pfeiltaste</b> bewegt die Karte schneller.<br><b>Klick in die Minikarte</b> oben rechts auf dem Bildschirm, optional mit gedrückter Maustaste ziehen.<br>Sofern nicht deaktiviert, scrollt die Karte, wenn du <b>die Maus an den Rand bewegst</b>, in diese Richtung.<br><br><font size='+1'> Den Kartenzoom ändern</font><br><b>Menü Ansicht>Kartenzoom</b>, um die gewünschte Zoomstufe zu wählen (Maximum: 100%).<br><b>Strg halten</b> und -/+ drücken oder das Mausrad drehen.<br><br><font size='+1'> Weitere Tipps</font><br>Drücke <b>F</b>, um <u>alle Einheiten mit verbleibender Bewegung</u> hervorzuheben (nur in Bewegungsphasen).<br>Drücke <b>U</b> über einer Einheit, um <u>alle Bewegungen dieser Einheit rückgängig zu machen</u>.<br>
 Movement/Selection;Bewegung/Auswahl
 Movement/Selection Help (Keyboard & Mouse);Hilfe zu Bewegung/Auswahl (Tastatur & Maus)
 All units have moved;Alle Einheiten wurden bewegt

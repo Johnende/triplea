@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 import lombok.experimental.UtilityClass;
 import org.triplea.http.client.lobby.maps.listing.MapDownloadItem;
+import org.triplea.i18n.Texts;
 import org.triplea.swing.SwingComponents;
 
 @UtilityClass
@@ -66,15 +67,17 @@ class UpdatedMapsCheck {
 
   private static void promptUserToUpdateMaps(final Collection<String> outOfDateMapNames) {
     final StringBuilder text = new StringBuilder();
-    text.append(
-        "<html>The following maps have updates available."
-            + "<br>Would you like to update them now?<br><ul>");
+    text.append("<html>")
+        .append(
+            Texts.t(
+                "The following maps have updates available.<br>Would you like to update them now?"))
+        .append("<br><ul>");
     for (final String mapName : outOfDateMapNames) {
       text.append("<li> ").append(mapName).append("</li>");
     }
     text.append("</ul></html>");
     SwingComponents.promptUser(
-        "Update Your Maps?",
+        Texts.t("Update Your Maps?"),
         text.toString(),
         () -> DownloadMapsWindow.showDownloadMapsWindowAndDownload(outOfDateMapNames));
   }

@@ -1,4 +1,5 @@
-"""Prüft die Übersetzungen: jeder Texts.t("...")-Text im Code braucht eine Zeile in den CSV-Tabellen.
+"""Prüft die Übersetzungen: jeder Texts.t("...")-Text im Code (auch SwingTexts.t in lib/) braucht
+eine Zeile in den CSV-Tabellen.
 
 Aufruf (im Repo-Hauptordner):  python johnende/tools/uebersetzungen_pruefen.py [sprache]
 
@@ -90,7 +91,9 @@ def string_constants(text):
 def code_texts():
     found = {}
     static_problems = []
-    for path in (ROOT / "game-app").rglob("*.java"):
+    # lib/: swing-lib übersetzt mit SwingTexts.t(...), das hier ebenfalls als Texts.t( erkannt wird
+    paths = [p for root in ("game-app", "lib") for p in (ROOT / root).rglob("*.java")]
+    for path in paths:
         if "/test/" in path.as_posix() or "\\test\\" in str(path):
             continue
         text = path.read_text(encoding="utf-8")

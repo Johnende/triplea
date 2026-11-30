@@ -43,7 +43,8 @@ public class MapDownloadSwingTable {
             .distinct()
             .collect(Collectors.toList());
 
-    columnNames.addAll(tagNames);
+    // the tag names come from the map server; they stay English in tagNames to look up the values
+    tagNames.stream().map(Texts::t).forEach(columnNames::add);
 
     table =
         JTableBuilder.<ManagedMap>builder()

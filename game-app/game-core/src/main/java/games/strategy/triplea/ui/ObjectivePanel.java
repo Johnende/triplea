@@ -283,7 +283,7 @@ class ObjectivePanel extends JPanel implements GameDataChangeListener {
             final String comment = formatStatus(satisfied, each);
             conditionsComments.put(entry.getKey(), comment);
           } else if (uses == 0) {
-            final String comment = satisfied ? "Used" : "used";
+            final String comment = satisfied ? Texts.t("Used") : Texts.t("used");
             conditionsComments.put(entry.getKey(), comment);
           } else {
             final String comment = uses + "" + formatStatus(satisfied, each);
@@ -297,7 +297,7 @@ class ObjectivePanel extends JPanel implements GameDataChangeListener {
             final String comment = satisfied ? (each > 1 ? "T" + each : "T") : "F";
             conditionsComments.put(entry.getKey(), comment);
           } else if (uses == 0) {
-            final String comment = satisfied ? "Used" : "used";
+            final String comment = satisfied ? Texts.t("Used") : Texts.t("used");
             conditionsComments.put(entry.getKey(), comment);
           } else {
             final String comment = uses + "" + formatStatus(satisfied, each);

@@ -8,9 +8,18 @@ Standard Deviation : {0};Standardabweichung : {0}
 Total rolls : {0};Würfe gesamt : {0}
 Total;Gesamt
 Null / Other;Keine / Sonstige
-{0} Combat;{0} Kampf
+{0} Combat;{0}: Kampf
 # Karte fehlt
 Download Map?;Karte herunterladen?
 "Map missing: {0}
 Would you like to download the map now?";"Karte fehlt: {0}
 Möchtest du die Karte jetzt herunterladen?"
+# Erweiterte Statistik, Konvoi-Beschriftungen auf der Karte, Ziele
+Resource: {0};Ressource: {0}
+TechAdvance: {0};Technologie: {0}
+UnitType: {0};Einheit: {0}
+{0} Blockade Route;Blockaderoute ({0})
+{0} Convoy Route;Konvoiroute ({0})
+{0} Convoy Center;Konvoizentrum ({0})
+Used;Verbraucht
+used;verbraucht

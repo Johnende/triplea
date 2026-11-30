@@ -215,7 +215,7 @@ Color blind friendly uses orange/blue instead of red/green.""") {
           List.of(RelationshipColorScheme.values()),
           Optional::of,
           Function.identity(),
-          RelationshipColorScheme::getDisplayName);
+          scheme -> Texts.t(scheme.getDisplayName()));
     }
   },
 

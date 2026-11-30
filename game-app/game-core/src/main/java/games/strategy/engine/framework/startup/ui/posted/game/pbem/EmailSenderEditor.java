@@ -15,6 +15,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.border.TitledBorder;
 import org.triplea.http.client.lobby.LobbyConstants;
 import org.triplea.i18n.Texts;
+import org.triplea.i18n.TranslatingListCellRenderer;
 import org.triplea.java.ViewModelListener;
 import org.triplea.swing.DocumentListenerBuilder;
 import org.triplea.swing.JButtonBuilder;
@@ -181,6 +182,8 @@ public class EmailSenderEditor implements ViewModelListener<EmailSenderEditorVie
           .build();
 
   public EmailSenderEditor(final Runnable readyCallback) {
+    // "Disabled" and "Generic SMTP" are stored in the settings: shown translated, kept English
+    emailProviderSelectionBox.setRenderer(new TranslatingListCellRenderer());
     viewModel.setValidatedFieldsChangedListener(readyCallback);
     this.viewModelChanged(viewModel);
 

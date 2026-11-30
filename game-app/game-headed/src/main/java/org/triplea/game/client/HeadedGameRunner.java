@@ -54,6 +54,7 @@ import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.map.description.file.MapDescriptionYamlGeneratorRunner;
 import org.triplea.swing.SwingAction;
+import org.triplea.swing.SwingTexts;
 import org.triplea.util.ExitStatus;
 
 /** Runs a headed game client. */
@@ -86,6 +87,8 @@ public final class HeadedGameRunner {
     final Locale uiLocale = Texts.currentLocale();
     Locale.setDefault(Locale.Category.DISPLAY, uiLocale);
     JComponent.setDefaultLocale(uiLocale);
+    // the few texts of swing-lib itself (help button, confirmations)
+    SwingTexts.setTranslator(english -> Texts.t(english));
   }
 
   public static void initializeLookAndFeel() {

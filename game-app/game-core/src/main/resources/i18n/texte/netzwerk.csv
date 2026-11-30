@@ -8,7 +8,7 @@ Confirm Password:;Passwort bestätigen:
 Passwords must match;Die Passwörter müssen übereinstimmen
 Password is too short;Das Passwort ist zu kurz
 Username:;Benutzername:
-Click to create an account and login;Klicken, um ein Konto zu erstellen und dich anzumelden
+Click to create an account and login;Klicke, um ein Konto zu erstellen und dich anzumelden
 Email must be valid;Die E-Mail-Adresse ist ungültig
 You must enter an email;Du musst eine E-Mail-Adresse eingeben
 You must enter a password;Du musst ein Passwort eingeben
@@ -98,8 +98,8 @@ Moderators;Moderatoren
 Maps;Karten
 Moderator Toolbox;Moderatoren-Werkzeuge
 Ban Player From Game;Spieler aus dem Spiel sperren
-No remote players;Keine entfernten Spieler
-No Remote Players;Keine entfernten Spieler
+No remote players;Keine Netzwerkspieler
+No Remote Players;Keine Netzwerkspieler
 Select player to ban;Spieler zum Sperren wählen
 Remove Player;Spieler rauswerfen
 Select player to remove;Spieler zum Rauswerfen wählen
@@ -123,7 +123,7 @@ Disconnect {0}?;{0} rauswerfen?
 Confirm Disconnect;Rauswurf bestätigen
 Ban {0};{0} sperren
 Ban {0}?;{0} sperren?
-{0} has joined;{0} ist beigetreten
+{0} has joined;{0} ist dem Chat beigetreten
 {0} has left;{0} hat den Chat verlassen
 Minutes;Minuten
 Hours;Stunden

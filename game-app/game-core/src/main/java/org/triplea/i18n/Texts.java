@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.Reader;
 import java.io.StringReader;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -14,6 +15,7 @@ import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
@@ -21,6 +23,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
@@ -51,6 +54,10 @@ public final class Texts {
   private static final String INDEX = "/i18n/index.txt";
 
   private static final Set<String> reportedMissing = ConcurrentHashMap.newKeySet();
+
+  /** Per {@code fehlend_<code>.csv}: the texts it lists. Guarded by {@code Texts.class}. */
+  private static final Map<Path, Set<String>> listedMissing = new HashMap<>();
+
   @Nullable private static volatile Translations translations;
   @Nullable private static volatile String languageInUse;
 
@@ -281,31 +288,56 @@ public final class Texts {
   }
 
   private static void reportMissing(final String language, final String english) {
-    if (!reportedMissing.add(language + '\u0000' + english)) {
+    // only while the game runs (fixLanguageForThisRun was called): tests on a German system would
+    // otherwise write unit names of their test maps into the player's folder
+    if (languageInUse == null || !reportedMissing.add(language + '\u0000' + english)) {
       return;
     }
     userFolder()
         .ifPresent(
-            folder -> {
-              try {
-                Files.createDirectories(folder);
-                final Path file = folder.resolve("fehlend_" + language + ".csv");
-                final boolean isNew = !Files.exists(file);
-                final String line =
-                    (isNew ? "en;" + language + System.lineSeparator() : "")
-                        + Csv.quote(english)
-                        + ";"
-                        + System.lineSeparator();
-                Files.writeString(
-                    file,
-                    line,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND);
-              } catch (final IOException e) {
-                log.debug("Could not note missing translation", e);
-              }
-            });
+            folder ->
+                noteMissing(folder.resolve("fehlend_" + language + ".csv"), language, english));
+  }
+
+  /**
+   * Appends {@code english} to the list of missing texts in {@code file}, unless an earlier run
+   * already listed it there.
+   */
+  @VisibleForTesting
+  static synchronized void noteMissing(
+      final Path file, final String language, final String english) {
+    try {
+      final Set<String> listed = listedMissing.computeIfAbsent(file, Texts::readListedMissing);
+      if (!listed.add(english)) {
+        return;
+      }
+      Files.createDirectories(file.toAbsolutePath().getParent());
+      final String line =
+          (Files.exists(file) ? "" : "en;" + language + System.lineSeparator())
+              + Csv.quote(english)
+              + ";"
+              + System.lineSeparator();
+      Files.writeString(
+          file, line, StandardCharsets.UTF_8, StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+    } catch (final IOException | UncheckedIOException e) {
+      log.debug("Could not note missing translation", e);
+    }
+  }
+
+  /** The English texts {@code file} already lists, empty if it does not exist yet. */
+  private static Set<String> readListedMissing(final Path file) {
+    if (!Files.exists(file)) {
+      return new HashSet<>();
+    }
+    try {
+      return Csv.read(new StringReader(Files.readString(file, StandardCharsets.UTF_8))).stream()
+          .skip(1)
+          .filter(row -> !row.isEmpty())
+          .map(List::getFirst)
+          .collect(Collectors.toCollection(HashSet::new));
+    } catch (final IOException e) {
+      throw new UncheckedIOException(e);
+    }
   }
 
   /** All loaded tables merged; later files win. */

@@ -97,8 +97,18 @@ class StatPanel extends JPanel implements GameDataChangeListener {
       case "VC" -> Texts.t("VC");
       case "VPs" -> Texts.t("VPs");
       case "Techs" -> Texts.t("Techs");
-      default -> statName;
+      default -> extendedStatHeader(statName);
     };
+  }
+
+  /** "Resource: Oil" etc. of the extended stats; the part after the colon comes from the map. */
+  private static String extendedStatHeader(final String statName) {
+    for (final String prefix : List.of("Resource", "TechAdvance", "UnitType")) {
+      if (statName.startsWith(prefix + ": ")) {
+        return Texts.t(prefix + ": {0}", statName.substring(prefix.length() + 2));
+      }
+    }
+    return statName;
   }
 
   @Override

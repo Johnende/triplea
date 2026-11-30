@@ -33,6 +33,7 @@ import java.util.concurrent.TimeUnit;
 import javax.annotation.Nullable;
 import lombok.extern.slf4j.Slf4j;
 import org.triplea.game.server.GameRelayServer;
+import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.java.ThreadRunner;
 import org.triplea.lobby.common.GameDescription;
@@ -323,10 +324,9 @@ public class ServerLauncher implements ILauncher {
     stopGame();
 
     final String message =
-        "Connection lost to:"
-            + node.getName()
-            + " game is over.  Game saved to:"
-            + f.getFileName().toString();
+        Texts.t(
+            "Connection lost to: {0}. The game is over. Game saved to: {1}",
+            node.getName(), f.getFileName().toString());
     launchAction.onEnd(message);
   }
 

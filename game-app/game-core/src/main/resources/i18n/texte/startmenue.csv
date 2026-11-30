@@ -1,10 +1,10 @@
 en;de
 Error communicating with lobby;Fehler bei der Verbindung zur Lobby
-Reset to Saved;Gespeicherte laden
+Reset to Saved;Änderungen verwerfen
 Reset to Default;Standard wiederherstellen
 Results;Ergebnis
 AI;KI
-Battle Simulator;Kampfsimulator
+Battle Simulator;Schlachtrechner
 Combat;Kampf
 Game;Spiel
 Map Scrolling;Kartenscrollen
@@ -13,8 +13,8 @@ UI Theme;Oberflächendesign
 Folders;Ordner
 Testing;Tests
 Play by Forum/Email;Spiel per Forum/E-Mail
-AI Move Pause Duration;KI-Zugpause
-Time (in milliseconds) between AI moves;Zeit (in Millisekunden) zwischen den Zügen der KI
+AI Move Pause Duration;KI-Bewegungspause
+Time (in milliseconds) between AI moves;Zeit (in Millisekunden) zwischen den Bewegungen der KI
 AI Combat Step Pause Duration;KI-Kampfschrittpause
 Time (in milliseconds) between AI combat steps;Zeit (in Millisekunden) zwischen den Kampfschritten der KI
 Arrow Key Scroll Speed;Scrollgeschwindigkeit (Pfeiltasten)
@@ -37,7 +37,7 @@ When set to false, the confirm casualty button has to always be clicked.";"Wenn 
 Wenn inaktiv, muss immer auf die Schaltfläche zum Bestätigen geklickt werden."
 AA flyover warning;Warnung bei Flak-Überflug
 Warn about AA firing when moving over territories with AA defense;Warnen, wenn Flak feuert, während du über Gebiete mit Flak-Abwehr ziehst
-Scramble warning;Warnung vor Abfangjägern
+Scramble warning;Alarmstart-Warnung
 Warn about potential scrambling planes when you attack a territory;Warnen, wenn beim Angriff auf ein Gebiet möglicherweise Flugzeuge aufsteigen
 "Language of the user interface. Takes effect after restarting TripleA.
 More languages: add a column to a CSV file in the folder 'sprachen' of your TripleA user folder.";"Sprache der Benutzeroberfläche. Wirkt nach einem Neustart von TripleA.
@@ -47,8 +47,10 @@ Look and Feel;Erscheinungsbild
 WARNING: restart all running TripleA instances after changing this setting to avoid system instability.";"Ändert das Oberflächendesign von TripleA.
 WARNUNG: Starte nach dieser Änderung alle laufenden TripleA-Instanzen neu, um Instabilitäten zu vermeiden."
 Relationship Colors;Beziehungsfarben
+Standard (red / green);Standard (Rot / Grün)
+Color blind friendly (orange / blue);Farbenblindenfreundlich (Orange / Blau)
 "War/allied/neutral colors in the politics panel and status bar.
-Color blind friendly uses orange/blue instead of red/green.";"Farben für Krieg/Verbündet/Neutral im Politik-Fenster und in der Statusleiste.
+Color blind friendly uses orange/blue instead of red/green.";"Farben für Krieg/Verbündet/Neutral in der Politik-Übersicht und in der Statusleiste.
 Farbenblindenfreundlich nutzt Orange/Blau statt Rot/Grün."
 UI Font & Size Scale (%);Schrift- & Größenskalierung (%)
 "Scales the whole UI - fonts and component sizes - by this percentage. 100 is the default size; increase it for larger, more readable text.";"Skaliert die ganze Oberfläche - Schriften und Elementgrößen - um diesen Prozentwert. 100 ist die Standardgröße; erhöhe den Wert für größeren, besser lesbaren Text."
@@ -78,8 +80,8 @@ All players in the same game must have it set to the same value. Restart to full
 Alle Spieler eines Spiels müssen denselben Wert eingestellt haben. Neustart nötig, um vollständig zu aktivieren"
 Use Websocket Network (Beta);Websocket-Netzwerk nutzen (Beta)
 Toggles whether to use in-development websocket network;Schaltet um, ob das in Entwicklung befindliche Websocket-Netzwerk genutzt wird
-Use bounded-context battle calculator (Beta);Neuen Kampfrechner nutzen (Beta)
-"Toggles the in-development engine-free battle odds calculator. Off by default; still under development. Takes effect the next time the battle calculator is opened.";"Schaltet den neuen, engine-freien Rechner für Kampfwahrscheinlichkeiten um. Standardmäßig aus; noch in Entwicklung. Wirkt beim nächsten Öffnen des Kampfrechners."
+Use bounded-context battle calculator (Beta);Neuen Schlachtrechner nutzen (Beta)
+"Toggles the in-development engine-free battle odds calculator. Off by default; still under development. Takes effect the next time the battle calculator is opened.";"Schaltet den neuen, engine-freien Rechner für Kampfwahrscheinlichkeiten um. Standardmäßig aus; noch in Entwicklung. Wirkt beim nächsten Öffnen des Schlachtrechners."
 Do Not Redraw Map;Karte nicht neu zeichnen
 "Toggles whether to completely redraw the map when a technology is discovered. Default is fully redraw. No redraw makes the ""flash"" you see disappear when a tech is added.";"Schaltet um, ob die Karte beim Entdecken einer Technologie komplett neu gezeichnet wird. Standard ist komplettes Neuzeichnen. Ohne Neuzeichnen verschwindet das ""Flackern"", das bei neuer Technologie zu sehen ist."
 Lobby URI Override;Lobby-URI überschreiben
@@ -103,8 +105,8 @@ Use System Settings;Systemeinstellungen verwenden
 Use These Settings:;Diese Einstellungen verwenden:
 Proxy Host:;Proxy-Host:
 Proxy Port:;Proxy-Port:
-True;Wahr
-False;Falsch
+True;Ja
+False;Nein
 Production (default);Produktion (Standard)
 Custom;Benutzerdefiniert
 Email Server;E-Mail-Server
@@ -176,3 +178,18 @@ Click this button to remove the maps selected above from your computer. %s;Entfe
 Click this button to download and install the maps selected above. %s;Lädt die oben ausgewählten Karten herunter und installiert sie. %s
 You can select multiple maps by holding control or shift while clicking map names.;Du kannst mehrere Karten auswählen, indem du beim Klicken Strg oder Umschalt gedrückt hältst.
 Map;Karte
+# Spaltenköpfe der Kartenliste (Namen der Karten-Tags vom Kartenserver)
+Quality;Qualität
+Year,Genre;Jahr, Genre
+Spaces;Gebiete
+# Startprüfungen, Karten entfernen, weitere Spielertypen
+Welcome to TripleA;Willkommen bei TripleA
+<html>Would you like to download the tutorial map?<br><br>(You can always download it later using the Download Maps<br>command if you don't want to do it now.)</html>;<html>Möchtest du die Tutorial-Karte herunterladen?<br><br>(Du kannst sie auch später über „Karten herunterladen“<br>holen, wenn du das jetzt nicht möchtest.)</html>
+The following maps have updates available.<br>Would you like to update them now?;Für die folgenden Karten gibt es Updates.<br>Möchtest du sie jetzt aktualisieren?
+Update Your Maps?;Karten aktualisieren?
+Remove Maps?;Karten entfernen?
+Will remove {0} maps, are you sure?;{0} Karten werden entfernt. Bist du sicher?
+Successfully removed 1 map;1 Karte entfernt
+Successfully removed {0} maps;{0} Karten entfernt
+FlowField (AI);FlowField (KI)
+Hard Beta (AI);Schwer Beta (KI)

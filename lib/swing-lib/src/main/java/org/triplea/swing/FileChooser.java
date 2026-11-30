@@ -93,9 +93,9 @@ public class FileChooser {
         JOptionPane.showConfirmDialog(
             parent,
             MessageFormat.format(
-                "A file named \"{0}\" already exists. Do you want to replace it?",
+                SwingTexts.t("A file named \"{0}\" already exists. Do you want to replace it?"),
                 path.getFileName()),
-            "Confirm Save",
+            SwingTexts.t("Confirm Save"),
             JOptionPane.YES_NO_OPTION,
             JOptionPane.WARNING_MESSAGE);
     return result == JOptionPane.YES_OPTION;

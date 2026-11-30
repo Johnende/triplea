@@ -3,6 +3,7 @@ package games.strategy.triplea.settings;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
+import org.triplea.i18n.Texts;
 
 final class PathClientSetting extends ClientSetting<Path> {
   PathClientSetting(final String name) {
@@ -27,8 +28,9 @@ final class PathClientSetting extends ClientSetting<Path> {
   public Optional<String> validateValue(final Path value) {
     if (!Files.exists(value) || !Files.isWritable(value)) {
       return Optional.of(
-          "Invalid path, does not exist or cannot be written (permissions): "
-              + value.toAbsolutePath());
+          Texts.t(
+              "Invalid path, does not exist or cannot be written (permissions): {0}",
+              value.toAbsolutePath()));
     } else {
       return Optional.empty();
     }

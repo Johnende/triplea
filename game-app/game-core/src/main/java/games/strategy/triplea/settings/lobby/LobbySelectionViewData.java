@@ -46,13 +46,6 @@ class LobbySelectionViewData implements ViewData {
           .orElse(OTHER);
     }
 
-    static LobbyChoice fromDisplayText(final String selectedRadioButton) {
-      return Arrays.stream(values())
-          .filter(choice -> choice.getDisplayString().equals(selectedRadioButton))
-          .findAny()
-          .orElse(LobbyChoice.PROD);
-    }
-
     LobbySelectionViewData toLobbySelectionViewData() {
       return LobbySelectionViewData.builder()
           .selectedRadioButton(this)

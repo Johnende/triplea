@@ -103,8 +103,8 @@ final class SaveFunction {
       final ValueSensitivity valueSensitivity) {
     if ((value == null) || Objects.deepEquals(value, defaultValue)) {
       return (defaultValue != null)
-          ? ("<default> (" + toDisplayString(defaultValue, null, valueSensitivity) + ")")
-          : "<unset>";
+          ? Texts.t("<default> ({0})", toDisplayString(defaultValue, null, valueSensitivity))
+          : Texts.t("<unset>");
     } else if (value instanceof String) {
       return toDisplayString((String) value, valueSensitivity);
     } else if (value instanceof char[]) {

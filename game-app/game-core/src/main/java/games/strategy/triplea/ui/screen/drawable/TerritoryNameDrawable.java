@@ -17,6 +17,7 @@ import java.awt.Rectangle;
 import java.util.List;
 import java.util.Optional;
 import javax.annotation.Nullable;
+import org.triplea.i18n.Texts;
 
 /** Draws the name, comments, and production value for the associated territory. */
 public class TerritoryNameDrawable extends AbstractDrawable {
@@ -69,17 +70,19 @@ public class TerritoryNameDrawable extends AbstractDrawable {
           drawComments = true;
           if (ta.getConvoyAttached().isEmpty()) {
             commentText =
-                MyFormatter.defaultNamedToTextList(
+                Texts.t(
+                    "{0} Blockade Route",
+                    MyFormatter.defaultNamedToTextList(
                         TerritoryAttachment.getWhatTerritoriesThisIsUsedInConvoysFor(
-                            territory, data))
-                    + " Blockade Route";
+                            territory, data)));
           } else {
             commentText =
-                MyFormatter.defaultNamedToTextList(ta.getConvoyAttached()) + " Convoy Route";
+                Texts.t(
+                    "{0} Convoy Route", MyFormatter.defaultNamedToTextList(ta.getConvoyAttached()));
           }
         } else if (ta.getProduction() > 0 && optionalOriginalOwner.isPresent()) {
           drawComments = true;
-          commentText = optionalOriginalOwner.get().getName() + " Convoy Center";
+          commentText = Texts.t("{0} Convoy Center", optionalOriginalOwner.get().getName());
         }
       }
       if (!drawComments && !showSeaNames) {
