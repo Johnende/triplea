@@ -4,11 +4,19 @@ import games.strategy.engine.data.GameData;
 import games.strategy.engine.framework.lookandfeel.LookAndFeel;
 import games.strategy.triplea.delegate.DiceRoll;
 import games.strategy.triplea.delegate.Die;
+import java.awt.BasicStroke;
+import java.awt.Component;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
+import java.awt.Insets;
+import java.awt.RenderingHints;
+import java.awt.geom.RoundRectangle2D;
 import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.Box;
+import javax.swing.Icon;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -32,7 +40,8 @@ public class DicePanel extends JPanel {
     this.uiContext = uiContext;
     this.data = data;
     setLayout(new GridBagLayout());
-    setBorder(BorderFactory.createEmptyBorder(8, 16, 0, 0));
+    setOpaque(false);
+    setBorder(BorderFactory.createEmptyBorder(2, 4, 0, 0));
   }
 
   void setDiceRollForBombing(final List<Die> dice, final int cost) {
@@ -48,7 +57,7 @@ public class DicePanel extends JPanel {
     final String hitsString = colorizeHitString(diceRoll.getHits());
     add(
         new JLabel(
-            Texts.t("<html><b><font style='font-size:120%'>Total hits: {0}", hitsString),
+            Texts.t("<html><b><font style='font-size:150%'>Total hits: {0}", hitsString),
             SwingConstants.LEFT));
     add(new JSeparator());
 
@@ -82,6 +91,8 @@ public class DicePanel extends JPanel {
     constraints.fill = GridBagConstraints.HORIZONTAL;
     constraints.weightx = 1;
     constraints.gridx = 0;
+    // a heading starts a new group of dice
+    constraints.insets = new Insets(component instanceof JLabel ? 10 : 0, 0, 0, 0);
     add(component, constraints);
   }
 
@@ -96,12 +107,53 @@ public class DicePanel extends JPanel {
 
   private JComponent create(final List<Die> dice) {
     final JPanel dicePanel = new JPanel();
-    dicePanel.setBorder(BorderFactory.createEmptyBorder(2, 0, 2, 0));
-    dicePanel.setLayout(new WrapLayout(WrapLayout.LEFT, 2, 2));
+    dicePanel.setOpaque(false);
+    dicePanel.setBorder(BorderFactory.createEmptyBorder(4, 0, 2, 0));
+    dicePanel.setLayout(new WrapLayout(WrapLayout.LEFT, 6, 4));
     for (final Die die : dice) {
       final int roll = die.getValue() + 1;
-      dicePanel.add(new JLabel(uiContext.getDiceImageFactory().getDieIcon(roll, die.getType())));
+      dicePanel.add(
+          new JLabel(
+              new DieTile(
+                  uiContext.getDiceImageFactory().getDieIcon(roll, die.getType()),
+                  die.getType() == Die.DieType.HIT)));
     }
     return dicePanel;
+  }
+
+  /**
+   * A die on a light rounded tile, so the dark dice of the maps read on a dark window too; a hit
+   * gets a ring in the hit color.
+   */
+  private record DieTile(Icon die, boolean hit) implements Icon {
+    private static final int PADDING = 4;
+
+    @Override
+    public void paintIcon(final Component c, final Graphics g, final int x, final int y) {
+      final Graphics2D g2 = (Graphics2D) g.create();
+      g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+      final RoundRectangle2D tile =
+          new RoundRectangle2D.Float(
+              x + 1f, y + 1f, getIconWidth() - 2f, getIconHeight() - 2f, 10, 10);
+      g2.setColor(BattleStyle.dieTile());
+      g2.fill(tile);
+      if (hit) {
+        g2.setColor(BattleStyle.hit());
+        g2.setStroke(new BasicStroke(2.5f));
+        g2.draw(tile);
+      }
+      g2.dispose();
+      die.paintIcon(c, g, x + PADDING, y + PADDING);
+    }
+
+    @Override
+    public int getIconWidth() {
+      return die.getIconWidth() + 2 * PADDING;
+    }
+
+    @Override
+    public int getIconHeight() {
+      return die.getIconHeight() + 2 * PADDING;
+    }
   }
 }

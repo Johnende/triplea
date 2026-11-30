@@ -27,16 +27,21 @@ import games.strategy.triplea.util.UnitOwner;
 import games.strategy.triplea.util.UnitSeparator;
 import games.strategy.ui.Util;
 import java.awt.BorderLayout;
+import java.awt.Color;
 import java.awt.Component;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
-import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
+import java.awt.RenderingHints;
 import java.awt.Window;
 import java.awt.event.ActionEvent;
+import java.awt.geom.RoundRectangle2D;
+import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -52,8 +57,9 @@ import java.util.stream.StreamSupport;
 import javax.annotation.Nullable;
 import javax.swing.AbstractAction;
 import javax.swing.Action;
-import javax.swing.Box;
+import javax.swing.BorderFactory;
 import javax.swing.BoxLayout;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
@@ -66,7 +72,6 @@ import javax.swing.ScrollPaneConstants;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.EtchedBorder;
 import javax.swing.table.TableCellRenderer;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -85,8 +90,8 @@ import org.triplea.swing.key.binding.SwingKeyBinding;
 public class BattleDisplay extends JPanel {
   private static final long serialVersionUID = -7939993104972562765L;
 
-  private static final int MY_WIDTH = 100;
-  private static final int MY_HEIGHT = 100;
+  private static final int MY_WIDTH = 112;
+  private static final int MY_HEIGHT = 112;
 
   @VisibleForTesting final JButton actionButton = new JButton();
   private final GamePlayer defender;
@@ -238,6 +243,7 @@ public class BattleDisplay extends JPanel {
         UnitSeparator.getSortedUnitCategories(killedUnits, gameData, uiContext.getMapData());
     for (final UnitCategory category : unitCategories) {
       final JPanel panel = new JPanel();
+      panel.setOpaque(false);
       JLabel unit = uiContext.newUnitImageLabel(category.getType(), category.getOwner());
       panel.add(unit);
       panel.add(new JLabel("x " + category.getUnits().size()));
@@ -508,7 +514,7 @@ public class BattleDisplay extends JPanel {
                   selectFrom,
                   dependents,
                   count,
-                  Texts.message(message) + " " + btnText + ".",
+                  Texts.message(message).strip() + " " + btnText + ".",
                   hit,
                   defaultCasualties,
                   allowMultipleHitsPerUnit,
@@ -544,110 +550,66 @@ public class BattleDisplay extends JPanel {
     return casualtyDetails.get();
   }
 
+  /**
+   * Cards over the window: above, each side with its units on the scale of their strength, the
+   * territory between them; in the middle the steps of the battle and the dice; below the
+   * casualties so far and the button for the next action. Colors, fonts and spacing come from
+   * {@link BattleStyle}, a theme can change them.
+   */
   private void initLayout() {
+    final int gap = BattleStyle.gap();
     final int unitIconHeight = uiContext.getUnitImageFactory().getUnitImageHeight();
-    final JPanel attackerUnits = new JPanel();
-    attackerUnits.setLayout(new BoxLayout(attackerUnits, BoxLayout.Y_AXIS));
-    attackerUnits.add(getPlayerComponent(attacker));
-    attackerUnits.add(Box.createGlue());
     final JTable attackerTable = new BattleTable(attackerModel, unitIconHeight);
-    attackerUnits.add(attackerTable);
-    attackerUnits.add(attackerTable.getTableHeader());
-    final JPanel defenderUnits = new JPanel();
-    defenderUnits.setLayout(new BoxLayout(defenderUnits, BoxLayout.Y_AXIS));
-    defenderUnits.add(getPlayerComponent(defender));
-    defenderUnits.add(Box.createGlue());
     final JTable defenderTable = new BattleTable(defenderModel, unitIconHeight);
-    defenderUnits.add(defenderTable);
-    defenderUnits.add(defenderTable.getTableHeader());
-    final JPanel north = new JPanel();
-    north.setLayout(new BoxLayout(north, BoxLayout.X_AXIS));
-    north.add(attackerUnits);
-    north.add(getTerritoryComponent());
-    north.add(defenderUnits);
-    messagePanel.setLayout(new BorderLayout());
-    messagePanel.add(messageLabel, BorderLayout.CENTER);
+    final JPanel north = new JPanel(new GridBagLayout());
+    north.setOpaque(false);
+    north.add(
+        sideCard(attacker, attackerTable, BattleStyle.attacker()),
+        cell(0, 1.0, new Insets(0, 0, 0, gap)));
+    north.add(getTerritoryComponent(), cell(1, 0.0, new Insets(0, 0, 0, gap)));
+    north.add(
+        sideCard(defender, defenderTable, BattleStyle.defender()),
+        cell(2, 1.0, new Insets(0, 0, 0, 0)));
+
     steps = new BattleStepsPanel();
     uiContext.addShutdownHook(steps::wakeAll);
-    steps.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
+    final BattleStyle.Card stepsCard = new BattleStyle.Card(new BorderLayout(), null);
+    stepsCard.add(BattleStyle.sectionTitle(Texts.t("Battle steps")), BorderLayout.NORTH);
+    stepsCard.add(steps, BorderLayout.CENTER);
 
     dicePanel = new DicePanel(uiContext, gameData);
     final JScrollPane diceScroll = new JScrollPane(dicePanel);
     diceScroll.setBorder(null);
+    diceScroll.setOpaque(false);
+    diceScroll.getViewport().setOpaque(false);
     diceScroll.setHorizontalScrollBarPolicy(ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
     diceScroll.setVerticalScrollBarPolicy(ScrollPaneConstants.VERTICAL_SCROLLBAR_AS_NEEDED);
-
     final JPanel actionPanel = new ScrollableJPanel();
+    actionPanel.setOpaque(false);
     actionPanel.setLayout(new BorderLayout());
     actionPanel.add(diceScroll, BorderLayout.CENTER);
-    casualties.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
     casualties.setVisible(false);
     actionPanel.add(casualties, BorderLayout.SOUTH);
+    final BattleStyle.Card diceCard = new BattleStyle.Card(new BorderLayout(), null);
+    diceCard.add(actionPanel, BorderLayout.CENTER);
 
-    final JPanel diceAndSteps = new JPanel();
-    diceAndSteps.setLayout(new BorderLayout());
-    diceAndSteps.add(steps, BorderLayout.WEST);
-    diceAndSteps.add(actionPanel, BorderLayout.CENTER);
+    final JPanel middle = new JPanel(new BorderLayout(gap, 0));
+    middle.setOpaque(false);
+    middle.setBorder(new EmptyBorder(gap, 0, gap, 0));
+    middle.add(stepsCard, BorderLayout.WEST);
+    middle.add(diceCard, BorderLayout.CENTER);
 
-    casualtiesInstantPanelAttacker.setLayout(new FlowLayout(FlowLayout.LEFT, 2, 2));
-    casualtiesInstantPanelAttacker.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
-    casualtiesInstantPanelAttacker.add(labelNoneAttacker);
-    casualtiesInstantPanelDefender.setLayout(new FlowLayout(FlowLayout.LEFT, 2, 2));
-    casualtiesInstantPanelDefender.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
-    casualtiesInstantPanelDefender.add(labelNoneDefender);
-    final JPanel instantCasualtiesPanel = new JPanel();
-    instantCasualtiesPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED));
-    instantCasualtiesPanel.setLayout(new GridBagLayout());
-    final JLabel casualtiesLabel = new JLabel(Texts.t("Casualties"), SwingConstants.CENTER);
-    casualtiesLabel.setFont(
-        getPlayerComponent(attacker).getFont().deriveFont(Font.BOLD, UIScale.scale(14f)));
-    instantCasualtiesPanel.add(
-        casualtiesLabel,
-        new GridBagConstraints(
-            0,
-            0,
-            2,
-            1,
-            1.0d,
-            1.0d,
-            GridBagConstraints.CENTER,
-            GridBagConstraints.BOTH,
-            new Insets(0, 0, 0, 0),
-            0,
-            0));
-    instantCasualtiesPanel.add(
-        casualtiesInstantPanelAttacker,
-        new GridBagConstraints(
-            0,
-            2,
-            1,
-            1,
-            1.0d,
-            1.0d,
-            GridBagConstraints.CENTER,
-            GridBagConstraints.BOTH,
-            new Insets(0, 0, 0, 0),
-            0,
-            0));
-    instantCasualtiesPanel.add(
-        casualtiesInstantPanelDefender,
-        new GridBagConstraints(
-            1,
-            2,
-            1,
-            1,
-            1.0d,
-            1.0d,
-            GridBagConstraints.CENTER,
-            GridBagConstraints.BOTH,
-            new Insets(0, 0, 0, 0),
-            0,
-            0));
-    diceAndSteps.add(instantCasualtiesPanel, BorderLayout.SOUTH);
+    final JPanel bottom = new JPanel(new BorderLayout(0, gap));
+    bottom.setOpaque(false);
+    bottom.add(casualtiesSoFarCard(), BorderLayout.CENTER);
+    styleActionButton();
+    bottom.add(actionButton, BorderLayout.SOUTH);
+
     setLayout(new BorderLayout());
+    setBorder(new EmptyBorder(BattleStyle.padding()));
     add(north, BorderLayout.NORTH);
-    add(diceAndSteps, BorderLayout.CENTER);
-    add(actionButton, BorderLayout.SOUTH);
+    add(middle, BorderLayout.CENTER);
+    add(bottom, BorderLayout.SOUTH);
     actionButton.setEnabled(false);
     setDefaultWidths(defenderTable);
     setDefaultWidths(attackerTable);
@@ -661,6 +623,95 @@ public class BattleDisplay extends JPanel {
                 .ifPresent(a -> a.actionPerformed(null)));
   }
 
+  private static GridBagConstraints cell(final int x, final double weight, final Insets insets) {
+    return new GridBagConstraints(
+        x, 0, 1, 1, weight, 1.0, GridBagConstraints.CENTER, GridBagConstraints.BOTH, insets, 0, 0);
+  }
+
+  /** A side of the battle: flag and name in a bar of its color, its units on the dice scale. */
+  private JComponent sideCard(final GamePlayer player, final JTable table, final Color color) {
+    final BattleStyle.Card card =
+        new BattleStyle.Card(new BorderLayout(0, BattleStyle.gap() / 2), color);
+    final JLabel name = new JLabel(player.getName());
+    name.setFont(BattleStyle.titleFont(name.getFont()));
+    name.setIcon(flag(player));
+    name.setIconTextGap(10);
+    card.add(name, BorderLayout.NORTH);
+    final JPanel units = new JPanel(new BorderLayout());
+    units.setOpaque(false);
+    units.add(table, BorderLayout.CENTER);
+    units.add(table.getTableHeader(), BorderLayout.SOUTH);
+    card.add(units, BorderLayout.CENTER);
+    return card;
+  }
+
+  /** The flag of the side, about as high as its name. */
+  private Icon flag(final GamePlayer player) {
+    final Image flag = uiContext.getFlagImageFactory().getFlag(player);
+    final int height = 22;
+    final int width = Math.max(1, flag.getWidth(null) * height / Math.max(1, flag.getHeight(null)));
+    return new ImageIcon(flag.getScaledInstance(width, height, Image.SCALE_SMOOTH));
+  }
+
+  /** The units each side lost so far, the attacker's left, the defender's right. */
+  private JComponent casualtiesSoFarCard() {
+    final BattleStyle.Card card = new BattleStyle.Card(new GridBagLayout(), null);
+    final GridBagConstraints title = cellConstraints(0, 0, 2);
+    card.add(BattleStyle.sectionTitle(Texts.t("Casualties")), title);
+    for (final JLabel none : List.of(labelNoneAttacker, labelNoneDefender)) {
+      none.setForeground(BattleStyle.muted());
+    }
+    sideOfCasualties(casualtiesInstantPanelAttacker, labelNoneAttacker, BattleStyle.attacker());
+    sideOfCasualties(casualtiesInstantPanelDefender, labelNoneDefender, BattleStyle.defender());
+    final GridBagConstraints left = cellConstraints(0, 1, 1);
+    left.insets = new Insets(0, 0, 0, BattleStyle.gap());
+    card.add(casualtiesInstantPanelAttacker, left);
+    card.add(casualtiesInstantPanelDefender, cellConstraints(1, 1, 1));
+    return card;
+  }
+
+  private static void sideOfCasualties(final JPanel panel, final JLabel none, final Color color) {
+    panel.setLayout(new FlowLayout(FlowLayout.LEFT, 6, 2));
+    panel.setOpaque(false);
+    // a thin line in the color of the side, like the bar of its card above
+    panel.setBorder(
+        BorderFactory.createCompoundBorder(
+            BorderFactory.createMatteBorder(0, 3, 0, 0, color),
+            BorderFactory.createEmptyBorder(2, 8, 2, 0)));
+    panel.add(none);
+  }
+
+  private static GridBagConstraints cellConstraints(final int x, final int y, final int width) {
+    return new GridBagConstraints(
+        x,
+        y,
+        width,
+        1,
+        1.0,
+        0.0,
+        GridBagConstraints.WEST,
+        GridBagConstraints.HORIZONTAL,
+        new Insets(0, 0, 0, 0),
+        0,
+        0);
+  }
+
+  /** The main action of the window, eg selecting casualties: the accent button of the theme. */
+  private void styleActionButton() {
+    actionButton.setFont(
+        actionButton.getFont().deriveFont(Font.BOLD, actionButton.getFont().getSize2D() + 2));
+    // FlatLaf: filled with the accent color of the theme while enabled; other looks ignore it
+    actionButton.putClientProperty(
+        "FlatLaf.style",
+        "margin: 10,24,10,24; arc: 12;"
+            + " background: $Button.default.background;"
+            + " foreground: $Button.default.foreground;"
+            + " hoverBackground: $Button.default.hoverBackground;"
+            + " pressedBackground: $Button.default.pressedBackground;"
+            + " borderColor: $Button.default.borderColor;"
+            + " focusedBorderColor: $Button.default.focusedBorderColor");
+  }
+
   /** Shorten columns with no units. */
   private static void setDefaultWidths(final JTable table) {
     for (int column = 0; column < table.getColumnCount(); column++) {
@@ -669,7 +720,8 @@ public class BattleDisplay extends JPanel {
         hasData |= (table.getValueAt(row, column) != BattleModel.TableData.NULL);
       }
       if (!hasData) {
-        table.getColumnModel().getColumn(column).setPreferredWidth(8);
+        // still wide enough for the die face in the head of the column
+        table.getColumnModel().getColumn(column).setPreferredWidth(28);
       }
     }
   }
@@ -701,13 +753,22 @@ public class BattleDisplay extends JPanel {
     return player;
   }
 
+  /** The territory as on the map, with rounded corners, and its name below. */
   private JComponent getTerritoryComponent() {
-    final Image finalImage = Util.newImage(MY_WIDTH, MY_HEIGHT, true);
+    final BufferedImage finalImage =
+        new BufferedImage(MY_WIDTH, MY_HEIGHT, BufferedImage.TYPE_INT_ARGB);
     final Image territory = mapPanel.getTerritoryImage(battleLocation);
-    final Graphics g = finalImage.getGraphics();
+    final Graphics2D g = finalImage.createGraphics();
+    g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+    g.setClip(new RoundRectangle2D.Float(0, 0, MY_WIDTH, MY_HEIGHT, 12, 12));
     g.drawImage(territory, 0, 0, MY_WIDTH, MY_HEIGHT, this);
     g.dispose();
-    return new JLabel(new ImageIcon(finalImage));
+    final BattleStyle.Card card = new BattleStyle.Card(new BorderLayout(0, 6), null);
+    card.add(new JLabel(new ImageIcon(finalImage)), BorderLayout.CENTER);
+    final JLabel name = new JLabel(battleLocation.getName(), SwingConstants.CENTER);
+    name.setForeground(BattleStyle.muted());
+    card.add(name, BorderLayout.SOUTH);
+    return card;
   }
 
   private static final class BattleTable extends JTable {
@@ -716,16 +777,52 @@ public class BattleDisplay extends JPanel {
     BattleTable(final BattleModel model, final int unitIconHeight) {
       super(model);
       setDefaultRenderer(Object.class, new Renderer());
-      setRowHeight(unitIconHeight + 5);
-      setBackground(new JButton().getBackground());
-      setShowHorizontalLines(false);
+      setRowHeight(unitIconHeight + 8);
+      // lies on its card
+      setOpaque(false);
+      setShowGrid(false);
+      setIntercellSpacing(new Dimension(0, 0));
+      setFocusable(false);
+      setRowSelectionAllowed(false);
       getTableHeader().setReorderingAllowed(false);
-      // getTableHeader().setResizingAllowed(false);
+      getTableHeader().setOpaque(false);
+      getTableHeader().setDefaultRenderer(new DieFaceHeader());
+      getTableHeader()
+          .setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, BattleStyle.cardBorder()));
+    }
+  }
+
+  /** The heads of the columns, the strength the units there hit at, as faces of a die. */
+  private static final class DieFaceHeader implements TableCellRenderer {
+    private final JLabel face = new JLabel();
+
+    DieFaceHeader() {
+      face.setHorizontalAlignment(SwingConstants.CENTER);
+      face.setBorder(BorderFactory.createEmptyBorder(6, 0, 2, 0));
+    }
+
+    @Override
+    public Component getTableCellRendererComponent(
+        final JTable table,
+        final Object value,
+        final boolean isSelected,
+        final boolean hasFocus,
+        final int row,
+        final int column) {
+      // column 0 holds units without strength
+      face.setIcon(column == 0 ? null : new BattleStyle.DieFace(column));
+      return face;
     }
   }
 
   private static final class Renderer implements TableCellRenderer {
     final JLabel stamp = new JLabel();
+
+    Renderer() {
+      stamp.setHorizontalAlignment(SwingConstants.CENTER);
+      stamp.setFont(stamp.getFont().deriveFont(Font.BOLD));
+      stamp.setIconTextGap(4);
+    }
 
     @Override
     public Component getTableCellRendererComponent(
@@ -751,6 +848,9 @@ public class BattleDisplay extends JPanel {
     CasualtyNotificationPanel(final UiContext uiContext) {
       this.uiContext = uiContext;
       setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+      setOpaque(false);
+      killed.setOpaque(false);
+      damaged.setOpaque(false);
       add(killed);
       add(damaged);
     }
@@ -805,6 +905,7 @@ public class BattleDisplay extends JPanel {
       UnitSeparator.sortUnitCategories(unitCategories, gameData);
       for (final UnitCategory category : unitCategories) {
         final JPanel panel = new JPanel();
+        panel.setOpaque(false);
         final ImageIcon unitImage =
             uiContext
                 .getUnitImageFactory()

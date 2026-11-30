@@ -83,7 +83,7 @@ public class CasualtySelection {
     }
 
     final JScrollPane chooserScrollPane = new JScrollPane(chooser);
-    chooserScrollPane.setBorder(BorderFactory.createEmptyBorder(1, 1, 1, 1));
+    chooserScrollPane.setBorder(BorderFactory.createEmptyBorder(6, 2, 6, 2));
     optionPane =
         new JOptionPane(chooserScrollPane, JOptionPane.PLAIN_MESSAGE, JOptionPane.OK_CANCEL_OPTION);
 

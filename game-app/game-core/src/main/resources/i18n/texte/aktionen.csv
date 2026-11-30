@@ -124,7 +124,7 @@ Wrong number of casualties selected;Falsche Anzahl Verluste gewählt
 Dice remaining: {0};Verbleibende Würfel: {0}
 Dice remaining:   ;Verbleibende Würfel:   
 Cost: {0};Kosten: {0}
-<html><b><font style='font-size:120%'>Total hits: {0};<html><b><font style='font-size:120%'>Treffer gesamt: {0}
+<html><b><font style='font-size:150%'>Total hits: {0};<html><b><font style='font-size:150%'>Treffer gesamt: {0}
 1 die;1 Würfel
 1 hit;1 Treffer
 {0} hits;{0} Treffer
