@@ -6,52 +6,42 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import javax.imageio.ImageIO;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 class MenuBackgroundTest {
-  @TempDir Path maps;
+  @TempDir Path userFolder;
 
   @Test
-  void withoutMapsThereIsNoBackdrop() {
-    assertThat(MenuBackground.render(maps, 640)).isEmpty();
-  }
-
-  @Test
-  void mapsWithTooFewTilesAreLeftOut() throws IOException {
-    writeMap("tiny", 4, 3, Color.WHITE);
-
-    assertThat(MenuBackground.render(maps, 640)).isEmpty();
-  }
-
-  @Test
-  void aBrightMapIsDarkenedToA16To9Backdrop() throws IOException {
-    writeMap("bright", 8, 5, new Color(0xF0, 0xF0, 0xE0));
-
-    final BufferedImage backdrop = MenuBackground.render(maps, 640).orElseThrow();
+  void theBuiltInPhotoIsUsedWithoutAPictureOfThePlayer() {
+    final BufferedImage backdrop = MenuBackground.render(userFolder, 640).orElseThrow();
 
     assertThat(backdrop.getWidth()).isEqualTo(640);
     assertThat(backdrop.getHeight()).isEqualTo(360);
-    assertThat(meanBrightness(backdrop)).isLessThan(0.4f);
+    assertThat(MenuBackground.class.getResource(MenuBackground.BUILT_IN)).isNotNull();
   }
 
-  private void writeMap(final String name, final int tilesX, final int tilesY, final Color color)
-      throws IOException {
-    final Path baseTiles = maps.resolve(name).resolve("map").resolve("baseTiles");
-    Files.createDirectories(baseTiles);
-    final BufferedImage tile = new BufferedImage(256, 256, BufferedImage.TYPE_INT_RGB);
-    final Graphics2D g = tile.createGraphics();
+  @Test
+  void aPictureOfThePlayerIsUsedAndDarkened() throws IOException {
+    writePicture("hintergrund.png", new Color(0xF0, 0xF0, 0xE0));
+
+    final BufferedImage backdrop = MenuBackground.render(userFolder, 640).orElseThrow();
+
+    assertThat(backdrop.getHeight()).isEqualTo(360);
+    assertThat(meanBrightness(backdrop)).isLessThan(0.4f);
+    // a plain light picture stays plain: the built-in photo would show structure
+    assertThat(backdrop.getRGB(10, 10)).isEqualTo(backdrop.getRGB(600, 300));
+  }
+
+  private void writePicture(final String name, final Color color) throws IOException {
+    final BufferedImage picture = new BufferedImage(800, 450, BufferedImage.TYPE_INT_RGB);
+    final Graphics2D g = picture.createGraphics();
     g.setColor(color);
-    g.fillRect(0, 0, 256, 256);
+    g.fillRect(0, 0, 800, 450);
     g.dispose();
-    for (int x = 0; x < tilesX; x++) {
-      for (int y = 0; y < tilesY; y++) {
-        ImageIO.write(tile, "png", baseTiles.resolve(x + "_" + y + ".png").toFile());
-      }
-    }
+    ImageIO.write(picture, "png", userFolder.resolve(name).toFile());
   }
 
   private static float meanBrightness(final BufferedImage image) {

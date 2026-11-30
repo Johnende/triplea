@@ -41,10 +41,10 @@ import org.triplea.config.product.ProductVersionReader;
 
 /**
  * A screen of navigation entries that leads to other screens, laid out like the title screen of a
- * game: a backdrop made from one of the installed maps, the logo and a left-aligned column of
- * entries of equal width, large {@code primary} ones, then smaller {@code secondary} ones and last
- * the back and quit entries. It never starts a game, so the main panel shows neither the game
- * selector nor its own button bar alongside it.
+ * game: a darkened photo as backdrop, the logo and a left-aligned column of entries of equal width,
+ * large {@code primary} ones, then smaller {@code secondary} ones and last the back and quit
+ * entries. It never starts a game, so the main panel shows neither the game selector nor its own
+ * button bar alongside it.
  */
 public abstract class MenuPanel extends SetupPanel {
   private static final long serialVersionUID = -2349834562085738722L;
