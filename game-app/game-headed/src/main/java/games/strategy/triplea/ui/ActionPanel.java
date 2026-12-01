@@ -4,6 +4,7 @@ import games.strategy.engine.data.GameData;
 import games.strategy.engine.data.GamePlayer;
 import games.strategy.triplea.ui.panels.map.MapPanel;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.io.Serial;
 import java.util.concurrent.CountDownLatch;
 import javax.swing.BorderFactory;
@@ -19,6 +20,7 @@ import org.triplea.i18n.Texts;
 import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.JLabelBuilder;
 import org.triplea.swing.SwingComponents;
+import org.triplea.swing.WrapLayout;
 
 /** Abstract superclass for all action panels. */
 public abstract class ActionPanel extends JPanel {
@@ -65,13 +67,40 @@ public abstract class ActionPanel extends JPanel {
     return new JLabelBuilder().border(BorderFactory.createEmptyBorder(0, 5, 0, 0)).build();
   }
 
-  protected static JPanel createButtonsPanel(JButton... buttons) {
-    JPanel buttonsPanel = new JPanel();
-    buttonsPanel.setLayout(new BoxLayout(buttonsPanel, BoxLayout.X_AXIS));
-    for (JButton button : buttons) {
+  /**
+   * The buttons side by side; those that do not fit the width of the panel move to the next row
+   * instead of being cut off (long translations, narrow side panel).
+   */
+  protected static JPanel createButtonsPanel(final JButton... buttons) {
+    final JPanel buttonsPanel = new ButtonsPanel();
+    for (final JButton button : buttons) {
       buttonsPanel.add(button);
     }
     return buttonsPanel;
+  }
+
+  /** Wraps its buttons and is never taller than they need, so it does not take spare height. */
+  private static final class ButtonsPanel extends JPanel {
+    @Serial private static final long serialVersionUID = 4925617374851539542L;
+
+    ButtonsPanel() {
+      super(new WrapLayout(FlowLayout.LEFT, 0, 0));
+    }
+
+    @Override
+    public Dimension getMaximumSize() {
+      return new Dimension(Integer.MAX_VALUE, getPreferredSize().height);
+    }
+
+    @Override
+    public void setBounds(final int x, final int y, final int width, final int height) {
+      final boolean widthChanged = width != getWidth();
+      super.setBounds(x, y, width, height);
+      if (widthChanged) {
+        // the height depends on the width: let the parent ask again once this layout is done
+        SwingUtilities.invokeLater(this::revalidate);
+      }
+    }
   }
 
   /**
