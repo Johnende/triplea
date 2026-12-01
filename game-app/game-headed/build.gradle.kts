@@ -31,8 +31,6 @@ dependencies {
     implementation(project(":java-extras"))
     implementation(project(":swing-lib"))
     implementation(project(":websocket-client"))
-    implementation(libs.opencv)
-    implementation(libs.flatlaf.fonts.inter)
     testImplementation(project(":test-common"))
 }
 
@@ -145,4 +143,11 @@ tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJ
     // eg: "2.6+105234" in "lobby-server-2.6+50370c.jar"
     archiveVersion.set(releaseVersion)
     archiveClassifier.set("")
+}
+
+// Fork (johnende): its own dependencies live in this block, not in gradle/libs.versions.toml, which
+// upstream changes very often, so that upstream updates do not conflict with them.
+dependencies {
+    implementation("org.openpnp:opencv:4.9.0-0") // real dice via camera: image recognition
+    implementation("com.formdev:flatlaf-fonts-inter:4.1") // Inter font of the TripleA Dark theme
 }
