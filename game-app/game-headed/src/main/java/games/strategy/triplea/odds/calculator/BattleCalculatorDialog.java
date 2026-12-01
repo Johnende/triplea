@@ -23,6 +23,7 @@ import javax.swing.WindowConstants;
 import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.WindowAdapterFactory;
+import org.triplea.swing.WindowBounds;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
 
@@ -97,6 +98,7 @@ public class BattleCalculatorDialog extends JDialog {
       dialog.setLocation(lastPosition);
     }
     dialog.setLocationRelativeTo(null); // center on screen
+    WindowBounds.remember(dialog, "battleCalculator");
     dialog.setVisible(true);
     // On some desktop environments, there is an odd behaviour: The new battle calculator dialog is
     // not put at the front if the last user-interaction was to move the window of an already

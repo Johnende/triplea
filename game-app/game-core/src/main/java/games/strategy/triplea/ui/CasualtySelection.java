@@ -25,6 +25,7 @@ import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 import javax.swing.JScrollPane;
 import org.triplea.i18n.Texts;
+import org.triplea.swing.WindowBounds;
 
 /**
  * drives the casualty selection process:
@@ -115,6 +116,7 @@ public class CasualtySelection {
                         : 0)),
             Math.min(availHeight, size.height)));
 
+    WindowBounds.remember(dialog, "casualties");
     dialog.setVisible(true);
     final Object option = optionPane.getValue();
     final int ioption = option instanceof Integer ? (Integer) option : -1;

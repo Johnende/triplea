@@ -39,6 +39,7 @@ import org.triplea.swing.JButtonBuilder;
 import org.triplea.swing.SwingAction;
 import org.triplea.swing.SwingComponents;
 import org.triplea.swing.WindowAdapterFactory;
+import org.triplea.swing.WindowBounds;
 import org.triplea.swing.jpanel.JPanelBuilder;
 
 /** UI for fighting battles. */
@@ -66,6 +67,7 @@ public final class BattlePanel extends ActionPanel {
     battleWindow.addWindowListener(
         WindowAdapterFactory.activatedAndClosed(
             () -> Optional.ofNullable(battleDisplay).ifPresent(BattleDisplay::takeFocus), null));
+    WindowBounds.remember(battleWindow, "battle");
   }
 
   /**
@@ -305,6 +307,7 @@ public final class BattlePanel extends ActionPanel {
               || localPlayers.playing(attacker)
               || localPlayers.playing(defender)) {
             battleWindow.setLocationRelativeTo(battleWindow);
+            WindowBounds.restore(battleWindow, "battle");
             battleWindow.setVisible(true);
             SwingComponents.redraw(battleWindow);
             battleWindow.toFront();

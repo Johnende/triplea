@@ -41,6 +41,7 @@ import org.triplea.i18n.Texts;
 import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.SwingAction;
+import org.triplea.swing.WindowBounds;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
 
@@ -110,6 +111,7 @@ class ProductionRepairPanel extends JPanel {
     this.calculateLimits();
     dialog.pack();
     dialog.setLocationRelativeTo(parent);
+    WindowBounds.remember(dialog, "repair");
     SwingUtilities.invokeLater(() -> done.requestFocusInWindow());
     dialog.setVisible(true);
     dialog.dispose();

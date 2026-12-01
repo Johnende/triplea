@@ -50,6 +50,7 @@ import org.jetbrains.annotations.NonNls;
 import org.triplea.i18n.Texts;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.SwingAction;
+import org.triplea.swing.WindowBounds;
 import org.triplea.swing.jpanel.GridBagConstraintsBuilder;
 import org.triplea.swing.jpanel.GridBagConstraintsFill;
 import org.triplea.swing.key.binding.ButtonDownMask;
@@ -115,6 +116,7 @@ class ProductionPanel extends JPanel {
     this.calculateLimits();
     dialog.pack();
     dialog.setLocationRelativeTo(parent);
+    WindowBounds.remember(dialog, "production");
     // making the dialog visible will block until it is closed
     dialog.setVisible(true);
     dialog.dispose();

@@ -60,6 +60,7 @@ import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 import javax.swing.BorderFactory;
 import javax.swing.JCheckBox;
+import javax.swing.JDialog;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -73,6 +74,7 @@ import org.triplea.java.collections.CollectionUtils;
 import org.triplea.java.collections.IntegerMap;
 import org.triplea.swing.CollapsiblePanel;
 import org.triplea.swing.JLabelBuilder;
+import org.triplea.swing.WindowBounds;
 import org.triplea.swing.jpanel.JPanelBuilder;
 import org.triplea.swing.key.binding.KeyCode;
 import org.triplea.swing.key.binding.SwingKeyBinding;
@@ -1287,17 +1289,15 @@ public class MovePanel extends AbstractMovePanel {
   }
 
   public boolean notConfirmedUnitChooserDialog(final UnitChooser chooser, final String title) {
-    final int option =
-        JOptionPane.showOptionDialog(
-            getTopLevelAncestor(),
-            chooser,
-            title,
-            JOptionPane.OK_CANCEL_OPTION,
-            JOptionPane.PLAIN_MESSAGE,
-            null,
-            null,
-            null);
-    return option != JOptionPane.OK_OPTION;
+    // as JOptionPane.showOptionDialog, but the dialog opens where the player last left it
+    final JOptionPane pane =
+        new JOptionPane(chooser, JOptionPane.PLAIN_MESSAGE, JOptionPane.OK_CANCEL_OPTION);
+    final JDialog dialog = pane.createDialog(getTopLevelAncestor(), title);
+    WindowBounds.remember(dialog, "unitChooser");
+    pane.selectInitialValue();
+    dialog.setVisible(true);
+    dialog.dispose();
+    return !Integer.valueOf(JOptionPane.OK_OPTION).equals(pane.getValue());
   }
 
   private Predicate<Unit> getUnloadableMatch(final Route route, final Collection<Unit> units) {

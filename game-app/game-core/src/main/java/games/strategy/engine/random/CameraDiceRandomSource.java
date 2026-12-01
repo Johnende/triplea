@@ -38,6 +38,7 @@ import javax.swing.event.DocumentListener;
 import org.triplea.i18n.Texts;
 import org.triplea.java.Interruptibles;
 import org.triplea.swing.SwingAction;
+import org.triplea.swing.WindowBounds;
 
 /**
  * Random source for local games played with real dice: every roll opens a dialog that shows the
@@ -231,6 +232,7 @@ public class CameraDiceRandomSource implements IRandomSource {
       updateState();
       pack();
       setLocationRelativeTo(owner);
+      WindowBounds.remember(this, "cameraDice");
     }
 
     /**
