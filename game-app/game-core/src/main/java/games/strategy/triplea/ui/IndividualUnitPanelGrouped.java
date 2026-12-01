@@ -102,11 +102,9 @@ public class IndividualUnitPanelGrouped extends JPanel {
   private void layoutEntries() {
     this.setLayout(new GridBagLayout());
     final Insets nullInsets = new Insets(0, 0, 0, 0);
-    final Dimension buttonSize = new Dimension(80, 20);
+    // the look and feel's size: a fixed small size made them hard to hit with the mouse
     final JButton selectNoneButton = new JButton(Texts.t("None"));
-    selectNoneButton.setPreferredSize(buttonSize);
     final JButton autoSelectButton = new JButton(Texts.t("Max"));
-    autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,
         new GridBagConstraints(
@@ -190,7 +188,7 @@ public class IndividualUnitPanelGrouped extends JPanel {
               0.5,
               GridBagConstraints.CENTER,
               GridBagConstraints.NONE,
-              nullInsets,
+              new Insets(6, 0, 0, 0),
               0,
               0));
     }

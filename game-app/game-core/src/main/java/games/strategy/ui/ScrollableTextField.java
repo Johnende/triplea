@@ -1,7 +1,6 @@
 package games.strategy.ui;
 
-import games.strategy.engine.framework.system.SystemProperties;
-import games.strategy.triplea.EngineImageLoader;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Insets;
 import java.awt.event.ActionEvent;
@@ -11,7 +10,6 @@ import javax.swing.AbstractAction;
 import javax.swing.Action;
 import javax.swing.BoxLayout;
 import javax.swing.Icon;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JPanel;
 import org.triplea.swing.IntTextField;
@@ -25,12 +23,6 @@ import org.triplea.swing.IntTextFieldChangeListener;
 public class ScrollableTextField extends JPanel {
   private static final long serialVersionUID = 6940592988573672224L;
 
-  private static boolean imagesLoaded;
-  private static Icon up;
-  private static Icon down;
-  private static Icon max;
-  private static Icon min;
-
   private final IntTextField text;
   private final JButton upButton;
   private final JButton downButton;
@@ -39,15 +31,10 @@ public class ScrollableTextField extends JPanel {
   private final List<ScrollableTextFieldListener> listeners = new ArrayList<>();
 
   public ScrollableTextField(final int minVal, final int maxVal) {
-    loadImages();
     text = new IntTextField(minVal, maxVal);
     setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
     add(text);
-    Insets inset = new Insets(0, 0, 0, 0);
-    if (SystemProperties.isMac()) {
-      inset = new Insets(2, 0, 2, 0);
-    }
-    upButton = new JButton(up);
+    upButton = newArrowButton(ArrowIcon.UP);
     final Action incrementAction =
         new AbstractAction("inc") {
           private static final long serialVersionUID = 2125871167112459475L;
@@ -61,9 +48,7 @@ public class ScrollableTextField extends JPanel {
           }
         };
     upButton.addActionListener(incrementAction);
-    upButton.setMargin(inset);
-    downButton = new JButton(down);
-    downButton.setMargin(inset);
+    downButton = newArrowButton(ArrowIcon.DOWN);
     final Action decrementAction =
         new AbstractAction("dec") {
           private static final long serialVersionUID = 787758939168986726L;
@@ -77,8 +62,7 @@ public class ScrollableTextField extends JPanel {
           }
         };
     downButton.addActionListener(decrementAction);
-    maxButton = new JButton(max);
-    maxButton.setMargin(inset);
+    maxButton = newArrowButton(ArrowIcon.MAX);
     final Action maxAction =
         new AbstractAction("max") {
           private static final long serialVersionUID = -3899827439573519512L;
@@ -92,8 +76,7 @@ public class ScrollableTextField extends JPanel {
           }
         };
     maxButton.addActionListener(maxAction);
-    minButton = new JButton(min);
-    minButton.setMargin(inset);
+    minButton = newArrowButton(ArrowIcon.MIN);
     final Action minAction =
         new AbstractAction("min") {
           private static final long serialVersionUID = 5785321239855254848L;
@@ -117,20 +100,23 @@ public class ScrollableTextField extends JPanel {
     maxMin.add(minButton);
     add(upDown);
     add(maxMin);
+    // the field as high as the two buttons beside it
+    text.setPreferredSize(
+        new Dimension(text.getPreferredSize().width, upDown.getPreferredSize().height));
     final IntTextFieldChangeListener textListener = field -> notifyListeners();
     text.addChangeListener(textListener);
     setWidgetActivation();
   }
 
-  private static synchronized void loadImages() {
-    if (imagesLoaded) {
-      return;
-    }
-    up = new ImageIcon(EngineImageLoader.loadImage("images", "up.gif"));
-    down = new ImageIcon(EngineImageLoader.loadImage("images", "down.gif"));
-    max = new ImageIcon(EngineImageLoader.loadImage("images", "max.gif"));
-    min = new ImageIcon(EngineImageLoader.loadImage("images", "min.gif"));
-    imagesLoaded = true;
+  /**
+   * A button with room around its arrow, so it is easy to hit with the mouse. Like the buttons of a
+   * spinner it does not take the focus from the field.
+   */
+  private static JButton newArrowButton(final Icon icon) {
+    final JButton button = new JButton(icon);
+    button.setMargin(new Insets(2, 5, 2, 5));
+    button.setFocusable(false);
+    return button;
   }
 
   public void setMax(final int max) {

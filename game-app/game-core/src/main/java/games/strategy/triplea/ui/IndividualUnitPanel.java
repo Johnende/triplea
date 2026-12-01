@@ -4,7 +4,6 @@ import games.strategy.engine.data.Unit;
 import games.strategy.triplea.image.UnitImageFactory.ImageKey;
 import games.strategy.ui.ScrollableTextField;
 import games.strategy.ui.ScrollableTextFieldListener;
-import java.awt.Dimension;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
@@ -163,11 +162,9 @@ public class IndividualUnitPanel extends JPanel {
   private void layoutEntries() {
     this.setLayout(new GridBagLayout());
     final Insets nullInsets = new Insets(0, 0, 0, 0);
-    final Dimension buttonSize = new Dimension(80, 20);
+    // the look and feel's size: a fixed small size made them hard to hit with the mouse
     final JButton selectNoneButton = new JButton(Texts.t("None"));
-    selectNoneButton.setPreferredSize(buttonSize);
     final JButton autoSelectButton = new JButton(Texts.t("Max"));
-    autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,
         new GridBagConstraints(
@@ -201,7 +198,7 @@ public class IndividualUnitPanel extends JPanel {
               0.5,
               GridBagConstraints.EAST,
               GridBagConstraints.NONE,
-              nullInsets,
+              new Insets(6, 0, 0, 0),
               0,
               0));
       rowIndex++;

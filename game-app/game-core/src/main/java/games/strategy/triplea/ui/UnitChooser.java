@@ -284,9 +284,8 @@ public final class UnitChooser extends JPanel {
     title.setWrapStyleWord(true);
     title.setVisible(false);
     final Insets emptyInsets = new Insets(0, 0, 0, 0);
-    final Dimension buttonSize = new Dimension(80, 20);
+    // the look and feel's size: a fixed small size made it hard to hit with the mouse
     autoSelectButton = new JButton(Texts.t("All"));
-    autoSelectButton.setPreferredSize(buttonSize);
     add(
         title,
         new GridBagConstraints(
@@ -325,7 +324,7 @@ public final class UnitChooser extends JPanel {
             0.5,
             GridBagConstraints.EAST,
             GridBagConstraints.NONE,
-            emptyInsets,
+            new Insets(6, 0, 0, 0),
             0,
             0));
     rowIndex++;
