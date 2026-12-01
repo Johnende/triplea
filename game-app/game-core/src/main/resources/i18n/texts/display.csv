@@ -1,5 +1,5 @@
 en;de
-# Würfelstatistik
+# Dice statistics
 {0} was rolled {1} times;{0} wurde {1}-mal gewürfelt
 Average roll : {0};Durchschnittswurf : {0}
 Median : {0};Median : {0}
@@ -9,12 +9,12 @@ Total rolls : {0};Würfe gesamt : {0}
 Total;Gesamt
 Null / Other;Keine / Sonstige
 {0} Combat;{0}: Kampf
-# Karte fehlt
+# Map missing
 Download Map?;Karte herunterladen?
 "Map missing: {0}
 Would you like to download the map now?";"Karte fehlt: {0}
 Möchtest du die Karte jetzt herunterladen?"
-# Erweiterte Statistik, Konvoi-Beschriftungen auf der Karte, Ziele
+# Extended statistics, convoy labels on the map, objectives
 Resource: {0};Ressource: {0}
 TechAdvance: {0};Technologie: {0}
 UnitType: {0};Einheit: {0}

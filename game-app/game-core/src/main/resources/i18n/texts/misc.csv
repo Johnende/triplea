@@ -67,7 +67,7 @@ Shows a preview of the error report;Zeigt eine Vorschau des Fehlerberichts
 Closes this window;Schließt dieses Fenster
 You may submit up to {0} error reports per day.<br/>Please describe the error, where and how it happened:;Du kannst pro Tag bis zu {0} Fehlerberichte einreichen.<br/>Bitte beschreibe den Fehler, wo und wie er aufgetreten ist:
 An unexpected error occurred!;Ein unerwarteter Fehler ist aufgetreten!
-# Texte aus swing-lib (SwingTexts)
+# Texts from swing-lib (SwingTexts)
 Okay to open URL in a web browser?;Diese Adresse im Webbrowser öffnen?
 Open external URL?;Externe Adresse öffnen?
 "A file named ""{0}"" already exists. Do you want to replace it?";Eine Datei „{0}“ gibt es schon. Möchtest du sie ersetzen?

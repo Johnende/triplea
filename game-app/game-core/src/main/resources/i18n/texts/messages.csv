@@ -1,8 +1,8 @@
 en;de
-# Vorlagen für Texte, die die Spiellogik baut und erst beim Anzeigen übersetzt werden
-# (Texts.message). {0}, {1} ... sind Namen aus der Karte (Spieler, Gebiete, Einheiten)
-# oder Zahlen; sie bleiben, wie die Karte sie liefert.
-# Namen der Schlachtschritte (Schrittliste im Schlachtfenster)
+# Templates for texts the game logic builds; they are translated only when shown
+# (Texts.message). {0}, {1} ... are names from the map (players, territories, units)
+# or numbers; they stay as the map provides them.
+# Names of the battle steps (step list in the battle window)
 {0} select casualties;{0}: Verluste auswählen
 naval bombardment;Seebeschuss
 Naval bombardment;Seebeschuss
@@ -130,7 +130,7 @@ Hits from air vs non subs {0} suicide {1},;Treffer durch Luft gegen Nicht-U-Boot
 {0} retreated;{0}: Rückzug
 {0} retreated to {1};{0}: Rückzug nach {1}
 {0} submerged;{0}: abgetaucht
-# Fragen und Meldungen während der Schlacht
+# Questions and notices during a battle
 Hits from naval bombardment,;Treffer durch Seebeschuss,
 Hits from naval bombardment suicide,;Treffer durch Seebeschuss (Selbstmord),
 Select {0} casualties from {1} fire in {2};{0} Verluste durch {1}-Feuer in {2} auswählen
@@ -150,7 +150,7 @@ Select territory for air units to land. (Current territory is {0}): {1};Gebiet f
 Hits from units,;Treffer durch Einheiten,
 Hits from first strike units,;Treffer durch Erstschlag-Einheiten,
 Hits from air vs non subs,;Treffer durch Luft gegen Nicht-U-Boote,
-# Meldungen der Spiellogik (Einkommen, Politik, Technologie, Sieg, Auslöser ...)
+# Game logic notices (income, politics, technology, victory, triggers ...)
 Income Summary for {0};Einkommensübersicht für {0}
 "{0} collect {1}; end with {2}";{0} erhält {1} und hat danach {2}
 "{0} collect {1} ({2} lost to blockades); end with {3}";{0} erhält {1} ({2} durch Blockaden verloren) und hat danach {3}
@@ -286,7 +286,7 @@ Rockets in {0} do {1} damage for each rocket;Raketen in {0} richten {1} Schaden 
 Rolling for Kamikaze Suicide Attack on unit: {0};Würfeln für Kamikaze-Selbstmordangriff auf Einheit: {0}
 Rolling for remainder in Kamikaze Suicide Attack on unit: {0};Würfeln für den Rest beim Kamikaze-Selbstmordangriff auf Einheit: {0}
 Bombing raid in {0} rolls: {1} and costs: {2} {3}.;Bombenangriff in {0} würfelt: {1} und kostet: {2} {3}.
-# Fehlermeldungen beim Ziehen, Platzieren, Kaufen und Bearbeiten
+# Errors when moving, placing, purchasing and editing
 Transport has already unloaded units in a previous phase;Der Transporter hat in einer früheren Phase bereits Einheiten entladen
 Transport may not unload to friendly territories until after combat is resolved;Der Transporter darf erst nach Abschluss der Kämpfe in freundlichen Gebieten entladen
 Enemy Submarine Preventing Unescorted Amphibious Assault Landing;Ein feindliches U-Boot verhindert die Landung eines unbegleiteten amphibischen Angriffs

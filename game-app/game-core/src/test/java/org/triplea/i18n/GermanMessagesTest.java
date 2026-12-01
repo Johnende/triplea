@@ -14,7 +14,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 /**
  * Texts the game logic builds, translated with the built-in German tables of the game logic ({@code
- * meldungen*.csv}), as {@link Texts#message} does.
+ * messages*.csv}), as {@link Texts#message} does.
  */
 class GermanMessagesTest {
   private static MessageTemplates german;
@@ -23,7 +23,7 @@ class GermanMessagesTest {
   static void loadBuiltInTables() throws IOException {
     final Map<String, String> texts = new HashMap<>();
     for (final String file : read("/i18n/index.txt").lines().toList()) {
-      if (file.strip().startsWith("texte/meldungen")) {
+      if (file.strip().startsWith("texts/messages")) {
         texts.putAll(
             Texts.parse(new StringReader(read("/i18n/" + file.strip())))
                 .getOrDefault("de", Map.of()));

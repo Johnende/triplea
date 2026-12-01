@@ -32,7 +32,7 @@ public final class MenuBackground {
   /** Dark blue-grey the image is tinted towards and the fallback backdrop is painted in. */
   public static final Color BASE = new Color(0x0E, 0x12, 0x18);
 
-  static final String BUILT_IN = "/johnende/menue-hintergrund.jpg";
+  static final String BUILT_IN = "/johnende/menu-background.jpg";
   static final List<String> USER_FILES = List.of("hintergrund.jpg", "hintergrund.png");
 
   private static final float SATURATION_FACTOR = 0.7f;

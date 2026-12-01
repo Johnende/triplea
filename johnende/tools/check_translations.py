@@ -1,15 +1,16 @@
-"""Prüft die Übersetzungen: jeder Texts.t("...")-Text im Code (auch SwingTexts.t in lib/) braucht
-eine Zeile in den CSV-Tabellen.
+"""Checks the translations: every Texts.t("...") text in the code (also SwingTexts.t in lib/) needs a
+row in the CSV tables.
 
-Aufruf (im Repo-Hauptordner):  python johnende/tools/uebersetzungen_pruefen.py [sprache]
+Usage (in the repository root):  python johnende/tools/check_translations.py [language]
 
-Meldet
-- Texte im Code ohne Übersetzung in der Sprache (Standard: de),
-- CSV-Zeilen, deren englischer Text nirgends im Code vorkommt (Tippfehler / veraltet),
-- Platzhalter {0}/%s, die in der Übersetzung fehlen oder dazukommen,
-- doppelte englische Texte mit unterschiedlicher Übersetzung,
-- Texts.t(...) in static-final-Feldern (werden zu früh übersetzt).
-Rückgabewert 1, wenn etwas gefunden wurde.
+Reports
+- texts in the code without a translation into the language (default: de),
+- placeholders {0}/%s that the translation lacks or adds,
+- English texts listed twice with different translations,
+- Texts.t(...) in static final fields (translated too early).
+Also counts CSV rows whose English text does not appear literally in the code (for information:
+unit names and the like are translated through variables).
+Exit code 1 if something was found.
 """
 
 import csv
@@ -91,7 +92,7 @@ def string_constants(text):
 def code_texts():
     found = {}
     static_problems = []
-    # lib/: swing-lib übersetzt mit SwingTexts.t(...), das hier ebenfalls als Texts.t( erkannt wird
+    # lib/: swing-lib translates with SwingTexts.t(...), which is matched as Texts.t( as well
     paths = [p for root in ("game-app", "lib") for p in (ROOT / root).rglob("*.java")]
     for path in paths:
         if "/test/" in path.as_posix() or "\\test\\" in str(path):
@@ -147,7 +148,7 @@ def csv_rows():
             en = row[0]
             tr = row[col] if col < len(row) else ""
             if en in rows and rows[en][0] != tr and tr:
-                problems.append(f"doppelt mit anderer Übersetzung: {en!r} ({rows[en][1]} / {name})")
+                problems.append(f"listed twice, translated differently: {en!r} ({rows[en][1]} / {name})")
             if tr or en not in rows:
                 rows[en] = (tr, name)
     return rows, problems
@@ -163,11 +164,11 @@ def main():
         if tr and not placeholders_fit(en, tr):
             placeholder.append(f"{name}: {en!r} -> {tr!r}")
 
-    print(f"Texte im Code: {len(code)}, Zeilen mit '{LANG}': {sum(1 for v in rows.values() if v[0])}")
+    print(f"Texts in the code: {len(code)}, rows with '{LANG}': {sum(1 for v in rows.values() if v[0])}")
     sections = [
-        ("Ohne Übersetzung", [f"{t!r}  ({', '.join(sorted(code[t]))[:120]})" for t in missing]),
-        ("Platzhalter passen nicht", placeholder),
-        ("Doppelt", problems),
+        ("Not translated", [f"{t!r}  ({', '.join(sorted(code[t]))[:120]})" for t in missing]),
+        ("Placeholders do not match", placeholder),
+        ("Listed twice", problems),
         ("Texts.t in static final", static_problems),
     ]
     bad = False
@@ -178,7 +179,7 @@ def main():
             for item in items:
                 print("  " + item)
     # unused rows are only informative (unit names etc. are translated via variables)
-    print(f"\n(Info) CSV-Zeilen ohne wörtliches Vorkommen im Code: {len(unused)}")
+    print(f"\n(Info) CSV rows whose English text is not literally in the code: {len(unused)}")
     return 1 if bad else 0
 
 

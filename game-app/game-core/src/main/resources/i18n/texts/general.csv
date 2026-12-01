@@ -1,5 +1,5 @@
 en;de
-# Startbildschirm (aus den bisherigen ui_*.properties)
+# Start screen (from the former ui_*.properties)
 Back;Zurück
 Network...;Netzwerk...
 Play;Spielen
@@ -49,7 +49,7 @@ Start a game on this computer.<br/>You can play against a friend sitting beside 
 User Guide & Help;Anleitung & Hilfe
 Port:;Port:
 Use;Nutzen
-# Eigene Funktionen
+# Fork features
 Real dice via camera;Echte Würfel per Kamera
 Roll real dice, recognized by a webcam or a phone connected as webcam;Mit echten Würfeln würfeln, erkannt per Webcam oder als Webcam angeschlossenem Handy
 Real dice;Echte Würfel
@@ -73,7 +73,7 @@ Camera {0} delivers no picture.;Kamera {0} liefert kein Bild.
 Image recognition (OpenCV) could not be loaded.;Bilderkennung (OpenCV) konnte nicht geladen werden.
 Full screen on/off (F11);Vollbild an/aus (F11)
 Sprache / Language;Sprache / Language
-# Allgemeine Knöpfe
+# Common buttons
 OK;OK
 Cancel;Abbrechen
 Close;Schließen

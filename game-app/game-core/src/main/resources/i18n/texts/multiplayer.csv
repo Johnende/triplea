@@ -75,7 +75,7 @@ Connecting to lobby...;Verbindung zur Lobby wird hergestellt ...
 Set Lobby Comment...;Lobby-Kommentar festlegen ...
 Not connected to Lobby;Nicht mit der Lobby verbunden
 Edit the comments for the game;Kommentare zum Spiel bearbeiten
-# E-Mail-Anbieter, Verbindungsabbruch
+# Email providers, connection lost
 Disabled;Deaktiviert
 Generic SMTP;Beliebiger SMTP-Server
 Connection lost to: {0}. The game is over. Game saved to: {1};Verbindung zu {0} verloren. Das Spiel ist beendet. Spielstand gespeichert unter: {1}

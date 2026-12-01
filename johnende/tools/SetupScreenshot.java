@@ -11,25 +11,24 @@ import javax.swing.SwingUtilities;
 import org.triplea.game.client.HeadedGameRunner;
 
 /**
- * Rendert den Einzelspieler-Bildschirm (oder mit "menu" das Startmenü) unsichtbar in ein PNG, mit
- * den echten Klassen des installierten Spiels. So lassen sich Layout und Farben prüfen, ohne den
- * Bildschirm zu steuern.
+ * Renders the single player screen (or with "menu" the start menu) off screen into a PNG, with the
+ * real classes of the installed game, to check layout and colors without driving the screen.
  *
- * <p>Aufruf (JDK mit Compiler, nicht die mitgelieferte Laufzeit; Arbeitsverzeichnis C:\TripleA):
+ * <p>Usage (a JDK with compiler, not the bundled runtime; working directory C:\TripleA):
  *
  * <pre>
  * java --enable-native-access=ALL-UNNAMED -cp bin\triplea.jar ^
- *     C:\TripleA-Code\johnende\tools\SetupFoto.java ausgabe.png 1366 768 [menu] [hell]
+ *     path\to\johnende\tools\SetupScreenshot.java out.png 1366 768 [menu] [light]
  * </pre>
  *
- * "hell" schaltet auf FlatLightLaf um.
+ * "light" switches to FlatLightLaf.
  */
-public class SetupFoto {
+public class SetupScreenshot {
   public static void main(String[] a) throws Exception {
     HeadedGameRunner.initializeClientSettingAndLogging();
     HeadedGameRunner.initializeLookAndFeel();
     final java.util.List<String> flags = java.util.List.of(a).subList(3, a.length);
-    if (flags.contains("hell")) {
+    if (flags.contains("light")) {
       SwingUtilities.invokeAndWait(() -> {
         try { javax.swing.UIManager.setLookAndFeel("com.formdev.flatlaf.FlatLightLaf"); }
         catch (Exception e) { throw new RuntimeException(e); }

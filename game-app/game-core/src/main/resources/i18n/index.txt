@@ -1,16 +1,17 @@
-# Eingebaute Übersetzungstabellen (unter /i18n/). Eigene Sprachen/Texte: *.csv in
-# %USERPROFILE%\triplea\sprachen ablegen, Spalte 1 = en, jede weitere Spalte = eine Sprache.
-texte/allgemein.csv
-texte/startmenue.csv
-texte/spiel.csv
-texte/aktionen.csv
-texte/netzwerk.csv
-texte/sonstiges.csv
-texte/schlachtrechner.csv
-texte/einstellungen.csv
-texte/bearbeiten.csv
-texte/spielzug.csv
-texte/anzeige.csv
-texte/mehrspieler.csv
-texte/rahmen.csv
-texte/meldungen.csv
+# Built-in translation tables (below /i18n/), read in this order; a later table wins.
+# Players add languages or texts with *.csv files in %USERPROFILE%\triplea\sprachen:
+# column 1 = en, every further column = one language.
+texts/general.csv
+texts/start_menu.csv
+texts/game.csv
+texts/actions.csv
+texts/network.csv
+texts/misc.csv
+texts/battle_calculator.csv
+texts/settings.csv
+texts/edit.csv
+texts/moves.csv
+texts/display.csv
+texts/multiplayer.csv
+texts/framework.csv
+texts/messages.csv

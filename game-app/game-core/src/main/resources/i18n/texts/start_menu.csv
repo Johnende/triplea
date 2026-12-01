@@ -178,11 +178,11 @@ Click this button to remove the maps selected above from your computer. %s;Entfe
 Click this button to download and install the maps selected above. %s;Lädt die oben ausgewählten Karten herunter und installiert sie. %s
 You can select multiple maps by holding control or shift while clicking map names.;Du kannst mehrere Karten auswählen, indem du beim Klicken Strg oder Umschalt gedrückt hältst.
 Map;Karte
-# Spaltenköpfe der Kartenliste (Namen der Karten-Tags vom Kartenserver)
+# Column headers of the map list (names of the map tags from the map server)
 Quality;Qualität
 Year,Genre;Jahr, Genre
 Spaces;Gebiete
-# Startprüfungen, Karten entfernen, weitere Spielertypen
+# Start-up checks, removing maps, more player types
 Welcome to TripleA;Willkommen bei TripleA
 <html>Would you like to download the tutorial map?<br><br>(You can always download it later using the Download Maps<br>command if you don't want to do it now.)</html>;<html>Möchtest du die Tutorial-Karte herunterladen?<br><br>(Du kannst sie auch später über „Karten herunterladen“<br>holen, wenn du das jetzt nicht möchtest.)</html>
 The following maps have updates available.<br>Would you like to update them now?;Für die folgenden Karten gibt es Updates.<br>Möchtest du sie jetzt aktualisieren?

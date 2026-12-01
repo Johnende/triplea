@@ -247,13 +247,16 @@ public final class Texts {
   }
 
   /**
-   * Tables named {@code meldungen*.csv} hold the texts and templates of the game logic, the only
+   * Tables named {@code messages*.csv} hold the texts and templates of the game logic, the only
    * ones {@link #message} uses: the other tables have templates of the user interface, such as "{0}
-   * win", that would also match texts a map brings.
+   * win", that would also match texts a map brings. Players' tables named {@code meldungen*.csv}
+   * (the earlier name) count as well.
    */
   private static TableKind tableKind(final String fileName) {
     final String name = fileName.substring(fileName.lastIndexOf('/') + 1).toLowerCase(Locale.ROOT);
-    return name.startsWith("meldungen") ? TableKind.GAME_LOGIC : TableKind.USER_INTERFACE;
+    return name.startsWith("messages") || name.startsWith("meldungen")
+        ? TableKind.GAME_LOGIC
+        : TableKind.USER_INTERFACE;
   }
 
   private enum TableKind {

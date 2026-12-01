@@ -25,7 +25,7 @@ Gespeichert:
 
 Nicht gespeichert:
 {1}"
-# Lobby-Auswahl, Anzeige gespeicherter Werte, Ordnerprüfung
+# Lobby choice, display of saved values, folder check
 Latest Stable;Aktuelle stabile Version
 Other;Andere
 <default> ({0});<Standard> ({0})

@@ -1,9 +1,11 @@
 /*
- * TripleA.exe: startet bin\triplea.jar mit der mitgelieferten Java-Laufzeit aus runtime\.
+ * TripleA.exe: starts bin\triplea.jar with the bundled Java runtime from runtime\.
  *
- * Bauen (MinGW-w64, z. B. aus Strawberry Perl):
+ * Build (MinGW-w64, e.g. from Strawberry Perl; build-package.ps1 does this):
  *   windres launcher.rc -O coff -o launcher.res
  *   gcc -O2 -municode -mwindows launcher.c launcher.res -o TripleA.exe
+ *
+ * The error messages are shown to players and stay German, like the rest of what players read.
  */
 #include <windows.h>
 #include <stdio.h>

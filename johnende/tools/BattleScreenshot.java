@@ -32,25 +32,24 @@ import javax.swing.SwingUtilities;
 import org.triplea.game.client.HeadedGameRunner;
 
 /**
- * Rendert das Schlachtfenster (und den Dialog „Verluste auswählen“) unsichtbar in PNGs, mit den
- * echten Klassen des installierten Spiels und der Standardkarte. So lassen sich Layout und Farben
- * prüfen, ohne ein Spiel zu spielen.
+ * Renders the battle window (and the "select casualties" dialog) off screen into PNGs, with the real
+ * classes of the installed game and the default map, to check layout and colors without playing.
  *
- * <p>Aufruf (JDK mit Compiler; Arbeitsverzeichnis C:\TripleA):
+ * <p>Usage (a JDK with compiler, working directory C:\TripleA):
  *
  * <pre>
  * java --enable-native-access=ALL-UNNAMED -cp bin\triplea.jar ^
- *     C:\TripleA-Code\johnende\tools\SchlachtFoto.java schlacht.png dialog.png [1500 880] [hell]
+ *     path\to\johnende\tools\BattleScreenshot.java battle.png dialog.png [1500 880] [light]
  * </pre>
  *
- * <p>"hell" schaltet auf FlatLightLaf um.
+ * <p>"light" switches to FlatLightLaf.
  */
-public class SchlachtFoto {
+public class BattleScreenshot {
   public static void main(final String[] a) throws Exception {
     HeadedGameRunner.initializeClientSettingAndLogging();
     HeadedGameRunner.initializeLookAndFeel();
-    // "hell": the light look and feel instead of the chosen one
-    if (List.of(a).contains("hell")) {
+    // "light": the light look and feel instead of the chosen one
+    if (List.of(a).contains("light")) {
       SwingUtilities.invokeAndWait(
           () -> {
             try {
@@ -169,7 +168,8 @@ public class SchlachtFoto {
                 new Class<?>[] {DiceRoll.class, String.class},
                 roll,
                 "Germans select casualties"));
-    // the button as in the game while the player has to choose
+    // the button as in the game while the player has to choose (sample texts as the German
+    // interface shows them)
     SwingUtilities.invokeAndWait(
         () -> {
           try {
