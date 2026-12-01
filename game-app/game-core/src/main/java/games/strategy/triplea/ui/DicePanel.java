@@ -4,6 +4,7 @@ import games.strategy.engine.data.GameData;
 import games.strategy.engine.framework.lookandfeel.LookAndFeel;
 import games.strategy.triplea.delegate.DiceRoll;
 import games.strategy.triplea.delegate.Die;
+import games.strategy.triplea.image.DrawnDie;
 import java.awt.BasicStroke;
 import java.awt.Component;
 import java.awt.Graphics;
@@ -112,17 +113,19 @@ public class DicePanel extends JPanel {
     dicePanel.setLayout(new WrapLayout(WrapLayout.LEFT, 6, 4));
     for (final Die die : dice) {
       final int roll = die.getValue() + 1;
+      final Icon icon = uiContext.getDiceImageFactory().getDieIcon(roll, die.getType());
+      // drawn dice already have the theme's colors; the maps' images need a light background
       dicePanel.add(
           new JLabel(
-              new DieTile(
-                  uiContext.getDiceImageFactory().getDieIcon(roll, die.getType()),
-                  die.getType() == Die.DieType.HIT)));
+              icon instanceof DrawnDie
+                  ? icon
+                  : new DieTile(icon, die.getType() == Die.DieType.HIT)));
     }
     return dicePanel;
   }
 
   /**
-   * A die on a light rounded tile, so the dark dice of the maps read on a dark window too; a hit
+   * A die image of the map on a light rounded tile, so dark dice read on a dark window too; a hit
    * gets a ring in the hit color.
    */
   private record DieTile(Icon die, boolean hit) implements Icon {

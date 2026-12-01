@@ -57,7 +57,10 @@ class BattleStyle {
     return color("currentStepBackground", dark() ? new Color(0x262B34) : new Color(0xE4E7EC));
   }
 
-  /** The tile the dice lie on, light so the black dice of the maps read on a dark window. */
+  /**
+   * The tile under a map's own dice images, light so black dice read on a dark window. Drawn dice
+   * have their own colors, see {@link games.strategy.triplea.image.DrawnDie}.
+   */
   static Color dieTile() {
     return color("dieTileBackground", new Color(0xE6E9EE));
   }
