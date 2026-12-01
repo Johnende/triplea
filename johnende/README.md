@@ -1,26 +1,27 @@
-# TripleA – Fork von Johnende
+# TripleA – fork by Johnende
 
-Dieser Fork ist das normale [TripleA](https://github.com/triplea-game/triplea) mit ein paar
-eigenen Funktionen obendrauf. Alles andere kommt unverändert vom Original und wird von dort
-übernommen.
+This fork is the regular [TripleA](https://github.com/triplea-game/triplea) with a few features of
+its own on top. Everything else comes unchanged from upstream and is merged from there (see
+[UPSTREAM.md](UPSTREAM.md)).
 
-## Eigene Funktionen
+## Fork features
 
-| Funktion | Was sie tut | Wo im Code |
+| Feature | What it does | Where in the code |
 |---|---|---|
-| **Echte Würfel per Kamera** | Im Spielstart den Haken „Echte Würfel per Kamera“ setzen. Bei jedem Wurf zeigt ein Fenster das Kamerabild (Webcam oder Handy als Webcam), die Würfel werden erkannt und übernommen. | `game-core/.../engine/random/CameraDiceRandomSource.java`, `DiceCamera.java`; `game-headed/.../org/triplea/game/client/dice/` |
-| **Würfeln wie am Brett** | Pro Angriffs- bzw. Verteidigungswert ein eigener Wurf, stärkste Gruppe zuerst (erst Panzer mit 3, dann alles mit 2, dann Soldaten mit 1). Das Würfelfenster zeigt, für wen gerade gewürfelt wird und bei welchen Augen getroffen wird. | `game-core/.../delegate/dice/calculator/RolledDice.java` |
-| **Design „TripleA Dark“** | Dunkles Standard-Design mit warmem Akzent und der Schrift Inter. Die alten FlatLaf-Designs bleiben wählbar. | `game-headed/.../ui/swing/laf/TripleaDarkLaf.java` + `.properties` |
-| **Sprachen** | Sprache unter Einstellungen → „Sprache / Language“ (gilt nach Neustart). Übersetzungen sind CSV-Tabellen, beliebig erweiterbar, siehe unten. Eingebaut: Englisch, Deutsch. | `game-core/.../org/triplea/i18n/Texts.java`, `game-core/src/main/resources/i18n/` |
-| **Startmenü wie im Spiel** | Linksbündiges Menü mit Logo, Einträge gleich breit, Hover mit rotem Balken; „Zurück“ und „Beenden“ stehen in der Liste. Hintergrund ist ein abgedunkeltes Foto vom Omaha Beach, Juni 1944 (U.S. Navy, NARA 80-G-45714, gemeinfrei, über Wikimedia Commons). Eigenes Bild: `hintergrund.jpg` oder `hintergrund.png` in `%USERPROFILE%\triplea\` ablegen. Größen richten sich nach der Fensterhöhe. | `game-headed/.../startup/ui/MenuPanel.java`, `MenuBackground.java`, `LaunchScreenStyle.java` |
-| **Spielstart-Bildschirm** | Zwei Karten über dem gedimmten Foto: links die gewählte Karte mit Vorschaubild, Spielname, Runde und den Einträgen Spiel wählen / Spielstand / Karten / Spieloptionen; rechts die Spieler mit Nationsflagge, Typ-Auswahl und farbigem Bündnis-Chip. Unten Zurück links, Beenden und der rote Spielen-Knopf rechts. Bei wenig Platz wird erst die linke Karte schmaler und ihr Vorschaubild kleiner (Laptop-Fenster bleiben ohne Scrollen nebeneinander), erst in sehr schmalen Fenstern stehen die Karten untereinander; Farben folgen dem gewählten Design (hell/dunkel). Gilt auch für Netzwerk- und PBEM/PBF-Bildschirme. | `game-headed/.../panels/main/MainPanel.java` (CardsLayout), `game-core/.../selector/GameSelectorPanel.java`, `SetupPanel.java`, `PlayerSelectorRow.java`, `LaunchScreenStyle.java` |
-| **Schlachtfenster** | Karten statt grauer Rahmen: oben je Seite Flagge, Name und Einheiten auf der Würfelskala (Würfelaugen statt Zahlen) mit Farbbalken (Angreifer rot, Verteidiger blau), dazwischen das Gebiet; links der Ablauf als Zeitleiste (erledigt Haken, aktuell fett mit Punkt); Würfel gezeichnet in den Farben des Themes und scharf bei jeder Bildschirmskalierung, Treffer als roter Würfel (bringt eine Karte eigene Würfelbilder mit, liegen sie auf hellen Kacheln, Treffer mit rotem Ring); unten die Verluste je Seite und ein Akzent-Knopf für die nächste Aktion. Farben, Abstände und Schriftgrößen stellt das Theme ein (`TripleA.Battle.*` in `TripleaDarkLaf.properties`), andere Designs bekommen passende Standardwerte. Vorschau ohne Spiel: `johnende/tools/SchlachtFoto.java`. | `game-core/.../ui/BattleDisplay.java`, `BattleStyle.java`, `BattleStepsPanel.java`, `DicePanel.java` |
-| **Vollbild** | Randlos über den ganzen Bildschirm, F11 oder Ansicht → Vollbild schaltet um, wird gemerkt. | `game-headed/.../framework/ui/FullScreen.java` |
-| **Windows-Paket** | Portabler Ordner mit `TripleA.exe`, mitgelieferter Java-Laufzeit und Assets, ohne Installation. | `johnende/windows/` |
+| **Real dice via camera** | Tick "Real dice via camera" (German: „Echte Würfel per Kamera“) when starting a game. On every roll a window shows the camera picture (webcam or a phone as webcam); the dice are recognized and taken over. | `game-core/.../engine/random/CameraDiceRandomSource.java`, `DiceCamera.java`; `game-headed/.../org/triplea/game/client/dice/` |
+| **Rolling like on the board** | One roll per attack or defense value, strongest group first (tanks at 3, then everything at 2, then infantry at 1). The dice window shows whom the roll is for and which pips hit. | `game-core/.../delegate/dice/calculator/RolledDice.java` |
+| **"TripleA Dark" theme** | Dark default theme with a warm accent and the Inter font. The old FlatLaf themes can still be chosen. | `game-headed/.../ui/swing/laf/TripleaDarkLaf.java` + `.properties` |
+| **Languages** | Language under Settings → "Sprache / Language" (takes effect after a restart). Translations are CSV tables that anyone can extend, see below. Built in: English, German. | `game-core/.../org/triplea/i18n/Texts.java`, `game-core/src/main/resources/i18n/` |
+| **Start menu like a game** | Left-aligned menu with logo, entries of equal width, hover with a red bar; "Back" and "Exit" are part of the list. The background is a darkened photo of Omaha Beach, June 1944 (U.S. Navy, NARA 80-G-45714, public domain, via Wikimedia Commons). Own picture: put `hintergrund.jpg` or `hintergrund.png` into `%USERPROFILE%\triplea\`. Sizes follow the window height. | `game-headed/.../startup/ui/MenuPanel.java`, `MenuBackground.java`, `LaunchScreenStyle.java` |
+| **Game start screen** | Two cards over the dimmed photo: on the left the chosen map with preview, game name, round and the entries choose game / saved game / maps / game options; on the right the players with nation flag, type choice and a colored alliance chip. At the bottom Back on the left, Exit and the red Play button on the right. With little room the left card gets narrower and its preview smaller first (laptop windows keep both side by side without scrolling); only very narrow windows stack the cards. Colors follow the chosen theme (light/dark). Also used by the network and PBEM/PBF screens. | `game-headed/.../panels/main/MainPanel.java` (CardsLayout), `game-core/.../selector/GameSelectorPanel.java`, `SetupPanel.java`, `PlayerSelectorRow.java`, `LaunchScreenStyle.java` |
+| **Battle window** | Cards instead of grey frames: at the top per side the flag, name and units on the dice scale (pips instead of numbers) with a color bar (attacker red, defender blue), the territory in between; on the left the steps as a timeline (done: check mark, current: bold with a dot); dice drawn in the theme's colors and sharp at every display scaling, hits as red dice (a map's own dice images lie on light tiles, hits with a red ring); at the bottom the casualties per side and an accent button for the next action. Colors, spacing and font sizes come from the theme (`TripleA.Battle.*` in `TripleaDarkLaf.properties`); other themes get matching defaults. Preview without playing: `johnende/tools/BattleScreenshot.java`. | `game-core/.../ui/BattleDisplay.java`, `BattleStyle.java`, `BattleStepsPanel.java`, `DicePanel.java` |
+| **Full screen** | Borderless over the whole screen; F11 or View → Full screen toggles it, and it is remembered. | `game-headed/.../framework/ui/FullScreen.java` |
+| **Windows remember where they were** | Purchase, repair, battle window, battle calculator, select casualties, units to move and camera dice open where and as large as they were last time, also after a restart. Never smaller than their content; if the monitor is gone, they open as before. | `lib/swing-lib/.../WindowBounds.java` |
+| **Windows package** | Portable folder with `TripleA.exe`, the bundled Java runtime and the assets, no installation. | `johnende/windows/` |
 
-## Sprachen und Übersetzungen
+## Languages and translations
 
-Eine Übersetzung ist eine CSV-Tabelle (UTF-8, Trenner `;`, Excel/LibreOffice geht):
+A translation is a CSV table (UTF-8, separator `;`, Excel/LibreOffice work):
 
 ```
 en;de;fr
@@ -28,78 +29,79 @@ Play;Spielen;Jouer
 Move {0} units;{0} Einheiten bewegen;Déplacer {0} unités
 ```
 
-- Spalte 1 `en` ist der englische Text genau so, wie er im Code steht (er ist der Schlüssel).
-- Jede weitere Spalte ist eine Sprache, die Überschrift ist der Sprachcode (`de`, `fr`, `es` …).
-  **Neue Spalte = neue Sprache**, sie erscheint automatisch in der Sprachauswahl.
-- `{0}`, `{1}` sind Platzhalter, `%s` bleibt wie im Englischen (oder `%1$s`, wenn die Reihenfolge
-  in der Übersetzung anders ist).
-- Eingebaute Tabellen: `game-app/game-core/src/main/resources/i18n/texte/*.csv`, eingetragen in
+- Column 1 `en` is the English text exactly as it is in the code (it is the key).
+- Every further column is a language; its header is the language code (`de`, `fr`, `es` …).
+  **New column = new language**; it shows up in the language choice automatically.
+- `{0}`, `{1}` are placeholders; `%s` stays as in English (or `%1$s` if the translation needs
+  another order).
+- Built-in tables: `game-app/game-core/src/main/resources/i18n/texts/*.csv`, listed in
   `i18n/index.txt`.
-- Eigene Tabellen ohne Neubauen: `*.csv` in `%USERPROFILE%\triplea\sprachen\` ablegen. Sie
-  ergänzen oder überschreiben die eingebauten Texte.
-- Was noch fehlt, schreibt das Spiel beim Spielen nach `sprachen\fehlend_<code>.csv` (zweite Spalte
-  leer). Ausfüllen, umbenennen (z. B. `meine.csv`), neu starten.
+- Players' tables without rebuilding: put `*.csv` into `%USERPROFILE%\triplea\sprachen\`. They add
+  to or override the built-in texts.
+- What is still missing, the game writes while playing to `sprachen\fehlend_<code>.csv` (second
+  column empty). Fill it in, rename it (e.g. `meine.csv`), restart.
 
-Im Code: `Texts.t("English text", args…)` für jeden sichtbaren Text. Kennungen (Spielertypen,
-Schritt-Namen, alles was gespeichert oder verglichen wird) bleiben englisch und werden nur bei der
-Anzeige übersetzt, z. B. mit `TranslatingListCellRenderer`.
+In the code: `Texts.t("English text", args…)` for every visible text. Identifiers (player types,
+step names, everything that is saved or compared) stay English and are only translated for display,
+e.g. with `TranslatingListCellRenderer`.
 
-Texte, die die Spiellogik selbst baut („Russians retreat?“, Einkommensübersicht, Schlachtschritte,
-warum ein Zug nicht erlaubt ist, Einträge im Spielverlauf), bleiben in der Spiellogik englisch: Sie
-gehen auch übers Netz und in den Spielstand. Übersetzt werden sie erst beim Anzeigen mit
-`Texts.message(text)`. Das erkennt den fertigen Satz an seiner Vorlage (`{0} retreat?;{0}: Rückzug?`)
-und nimmt Vorlagen nur aus Tabellen, deren Name mit `meldungen` beginnt (eingebaut:
-`texte/meldungen.csv`; eigene Meldungstabellen ebenso benennen). Die übrigen Tabellen haben
-Vorlagen der Oberfläche wie `{0} win`, die sonst auch Kartentexte treffen würden. HTML-Meldungen
-werden Stück für Stück zwischen den Tags übersetzt. Ein Satz ohne passende Vorlage bleibt englisch.
+Texts the game logic builds itself ("Russians retreat?", income summary, battle steps, why a move
+is not allowed, history entries) stay English in the game logic: they also go over the network and
+into the saved game. They are translated only when shown, with `Texts.message(text)`. It recognizes
+the finished sentence by its template (`{0} retreat?;{0}: Rückzug?`) and takes templates only from
+tables whose name starts with `messages` (built in: `texts/messages.csv`; players' tables named
+`meldungen*.csv`, the earlier name, count as well). The other tables have user interface templates
+such as `{0} win` that would also match texts of a map. HTML messages are translated piece by piece
+between the tags. A sentence without a matching template stays English.
 
-**Karten werden nicht übersetzt.** Was eine Karte mitbringt (Namen von Nationen, Gebieten und
-Einheiten, Schrittnamen, Benachrichtigungen der Karte, Spielnotizen), bleibt, wie die Karte es
-liefert. Platzhalter in Vorlagen werden mit diesen Namen unverändert gefüllt. So funktioniert jede herunterladbare
-Karte ohne Anpassung; übersetzt ist der Kern des Spiels.
+**Maps are not translated.** What a map brings (names of nations, territories and units, step
+names, the map's notifications, game notes) stays as the map provides it. Placeholders in templates
+are filled with these names unchanged. That way every downloadable map works without changes; what
+is translated is the core of the game.
 
-Bewusst englisch bleibt außerdem, was an andere Spieler oder Server geht: Chat-Nachrichten,
-Lobby-Kommentare, PBEM-Mails und Forenbeiträge (auch die Zugzusammenfassung), Würfelserver-Anfragen.
+Also deliberately English is what goes to other players or servers: chat messages, lobby comments,
+PBEM mails and forum posts (including the turn summary), dice server requests.
 
-Prüfen: `python -I johnende\tools\uebersetzungen_pruefen.py` meldet Texte ohne deutsche Zeile,
-falsche Platzhalter, doppelte Zeilen und `Texts.t` in `static final`-Feldern.
+Check: `python -I johnende\tools\check_translations.py` reports texts without a German row, wrong
+placeholders, duplicate rows and `Texts.t` in `static final` fields.
 
-## Bauen
+## Building
 
-Voraussetzung: JDK 25 (z. B. die JBR aus PhpStorm oder Temurin 25), siehe auch
-[AGENTS.md](../AGENTS.md).
+Requires JDK 25 (e.g. the JBR of a JetBrains IDE or Temurin 25), see also [AGENTS.md](../AGENTS.md).
 
 ```powershell
-$env:JAVA_HOME = 'C:\Program Files\JetBrains\PhpStorm 2026.1.4\jbr'
+$env:JAVA_HOME = 'C:\Tools\jdk25'
 .\gradlew.bat :game-headed:run
 ```
 
-Das Repo nicht nach `%USERPROFILE%\triplea` klonen: Dort legt das Spiel Spielstände, Karten, Log
-und den Ordner `sprachen` ab (außer es gibt `Dokumente\triplea`).
+Do not clone the repository into `%USERPROFILE%\triplea`: the game keeps saved games, maps, the
+log and the folder `sprachen` there (unless `Documents\triplea` exists).
 
-### Windows-Paket
+### Windows package
 
 ```powershell
-.\johnende\windows\paket-bauen.ps1               # baut build\windows\TripleA + TripleA-Windows.zip
-.\johnende\windows\paket-bauen.ps1 -Installieren # und spielt es nach C:\TripleA ein
+.\johnende\windows\build-package.ps1            # builds build\windows\TripleA + TripleA-Windows.zip
+.\johnende\windows\build-package.ps1 -Install   # and installs it to C:\TripleA
 ```
 
-Das Skript sucht selbst, was es braucht, und zeigt am Anfang, was es gefunden hat:
+The script finds what it needs and shows what it found at the start:
 
-- **JDK 25:** `JAVA_HOME`, die JBR einer JetBrains-IDE, `C:\Tools\jdk25` oder Eclipse Adoptium.
-- **Java-Laufzeit fürs Paket:** `C:\TripleA\runtime`; gibt es die nicht, baut es sie einmal mit
-  jlink aus dem JDK (`build\windows\runtime`).
-- **MinGW-w64 für den Starter:** `gcc` im PATH, Strawberry Perl oder WinLibs
+- **JDK 25:** `JAVA_HOME`, the JBR of a JetBrains IDE, `C:\Tools\jdk25` or Eclipse Adoptium.
+- **Java runtime for the package:** `C:\TripleA\runtime`; if it does not exist, the script cuts one
+  from the JDK with jlink once (`build\windows\runtime`).
+- **MinGW-w64 for the launcher:** `gcc` on the PATH, Strawberry Perl or WinLibs
   (`winget install BrechtSanders.WinLibs.POSIX.UCRT`).
 
-Mit `-JavaHome`, `-Runtime` und `-MingwBin` lässt sich jeder Pfad auch selbst angeben.
-Spielstände und Karten liegen in `%USERPROFILE%\triplea` und werden nicht angefasst.
+`-JavaHome`, `-Runtime`, `-MingwBin` and `-Target` set any path explicitly. Saved games and maps
+live in `%USERPROFILE%\triplea` and are not touched. The players' readme in the package,
+`johnende/windows/LIESMICH.txt`, is German on purpose.
 
-## Original-TripleA nachziehen
+## Merging upstream TripleA
 
 ```powershell
-git fetch upstream
-git merge upstream/main
+.\johnende\tools\update-from-upstream.ps1 -Preview   # what is new, what would conflict
+.\johnende\tools\update-from-upstream.ps1            # merge and check
 ```
 
-(`upstream` = `https://github.com/triplea-game/triplea.git`)
+Workflow, resolving conflicts and the rules that keep upstream updates easy:
+[UPSTREAM.md](UPSTREAM.md).

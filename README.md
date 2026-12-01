@@ -1,7 +1,8 @@
 # TripleA: Open Source Strategy Game Engine
 
-> **Fork von Johnende:** normales TripleA plus echte Würfel per Kamera, Würfeln wie am Brett
-> und das Design „TripleA Dark“. Details, Bauen und Windows-Paket: [johnende/README.md](johnende/README.md)
+> **Fork by Johnende:** regular TripleA plus real dice via camera, rolling like on the board, the
+> "TripleA Dark" theme and a German user interface. Details, building and the Windows package:
+> [johnende/README.md](johnende/README.md)
 
 ![Game Board Screenshot](https://user-images.githubusercontent.com/12397753/36015523-a4e28a24-0d23-11e8-84c0-c4bd0ee19ce0.png)
 
