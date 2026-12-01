@@ -78,7 +78,9 @@ public class WindowBounds {
   }
 
   /**
-   * Places and sizes {@code window} as it was saved under {@code name}; does nothing if unknown.
+   * Places and sizes {@code window} as it was saved under {@code name}. If nothing is saved yet,
+   * the window stays where it is, but shrunk and moved onto the screen: on a small screen (a 720p
+   * laptop) a window packed to its content can otherwise reach below the task bar.
    */
   public static void restore(final Window window, final String name) {
     if (GraphicsEnvironment.isHeadless()) {
@@ -86,7 +88,10 @@ public class WindowBounds {
     }
     Optional.ofNullable(preferences().get(name, null))
         .flatMap(WindowBounds::parse)
+        .or(() -> Optional.of(window.getBounds()))
         .flatMap(saved -> fit(saved, window.getSize(), usableScreens()))
+        // unchanged bounds are not set again, which could undo a maximized state
+        .filter(bounds -> !bounds.equals(window.getBounds()))
         .ifPresent(window::setBounds);
   }
 
